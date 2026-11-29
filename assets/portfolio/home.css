@@ -1,6 +1,9 @@
 :root{--mrz-gold:#efb979;--mrz-cream:#f6e7ce;--mrz-dark:#1a130f}
 html[lang=fa] .pf-en,html[lang=en] .pf-fa,html[data-lang=fa] .pf-en,html[data-lang=en] .pf-fa{display:none!important}
 .pf-mark{--metal-ink:#f8e5c7;--metal-dim:#dec2a1;--metal-line:#705131;--metal-edge:#321f15;--metal-surface:#201510;margin-block:0 clamp(1.25rem,3vw,2.5rem)}
+/* Home hero: name, role and CTAs come first; the emblem follows them. */
+.hero .hero-t:first-child{margin-top:0}
+.hero .pf-mark{margin-block:clamp(1.75rem,4vw,3rem) 0}
 html[data-theme=light] .pf-mark{--metal-ink:#4e2b11;--metal-dim:#64432b;--metal-line:#ba8c5c;--metal-edge:#ead0af;--metal-surface:#f4e1c7}
 .pf-mark .mrz-object{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;width:100%;height:clamp(230px,min(33vw,45svh),410px);touch-action:pan-y;cursor:grab;border:1px solid var(--metal-line);border-radius:clamp(.5rem,1.5vw,1rem);background:radial-gradient(ellipse at 54% 40%,var(--metal-edge),var(--metal-surface) 70%);color:var(--metal-ink);outline-offset:5px}
 .mrz-object:active{cursor:grabbing}
