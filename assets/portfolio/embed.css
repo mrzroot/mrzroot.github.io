@@ -1,7 +1,7 @@
 @font-face{font-family:Vazirmatn;src:url('/assets/fonts/Vazirmatn-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
 html[lang=fa] .atlas-embedded .pf-en,html[lang=en] .atlas-embedded .pf-fa,html[data-lang=fa] .atlas-embedded .pf-en,html[data-lang=en] .atlas-embedded .pf-fa{display:none!important}
 .atlas-embedded,.atlas-embedded *, .atlas-embedded *::before,.atlas-embedded *::after{box-sizing:border-box}
-.atlas-embedded{--flavor:hsl(var(--exhibit-hue) 77% 72%);--ambient:hsl(var(--exhibit-hue) 36% 19%);--screen:hsl(var(--exhibit-hue) 16% 11%);--surface:#171612;--line:#675849;--ink:#fff7e8;--muted:#ddcdb7;--board:color-mix(in srgb,var(--ambient) 77%,var(--surface));width:min(100% - 1.6rem,70rem);padding:clamp(.85rem,3vw,1.6rem);margin:clamp(1rem,4vw,3rem) auto;background:var(--screen);border:1px solid var(--line);border-radius:.5rem;color:var(--ink);text-align:start}
+.atlas-embedded{--flavor:hsl(var(--exhibit-hue) 77% 72%);--ambient:hsl(var(--exhibit-hue) 36% 19%);--screen:hsl(var(--exhibit-hue) 16% 11%);--surface:#171612;--line:#675849;--ink:#fff7e8;--muted:#ddcdb7;--board:color-mix(in srgb,var(--ambient) 77%,var(--surface));grid-column:1/-1;width:min(100% - 1.6rem,70rem);padding:clamp(.85rem,3vw,1.6rem);margin:clamp(1rem,4vw,3rem) auto;background:var(--screen);border:1px solid var(--line);border-radius:.5rem;color:var(--ink);text-align:start}
 .atlas-embedded h2{margin:0;color:var(--ink);font:inherit;font-weight:750;letter-spacing:normal}
 .atlas-embedded button,.atlas-embedded input{font:inherit}
 .atlas-embedded a{color:inherit;text-underline-offset:.18em}
