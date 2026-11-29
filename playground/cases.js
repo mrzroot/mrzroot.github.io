@@ -311,3 +311,24 @@ addCase('achievement-lab', 'showcase', 'film', '#e8aee3',
   [['Inspect the events in order','رویدادها را به‌ترتیب بررسی کن'],['Look only at the final badge','فقط نشان نهایی را نگاه کن']],
   [['The timeline identifies the people and decisions involved at each stage.','خط زمانی افراد و تصمیم‌های هر مرحله را روشن می‌کند.'],['A final badge is less informative about how the work progressed.','نشان نهایی دربارهٔ مسیر پیشرفت کار جزئیات کمتری دارد.']],
   [['Pull request','Review pending'],['Opened','Reviewed','Merged'],['Badge','History unseen']]);
+
+addCase("gharardad-khan", "language", "paper", "#e0486b",
+  ["Spot one-sided contract clauses before signing","بندهای پرخطر قرارداد را پیش از امضا ببین"],
+  ["A residential lease includes unilateral landlord termination and requires vacating before deposit return.","اجاره‌نامه بند فسخ یک‌طرفه موجر و تخلیه پیش از استرداد ودیعه دارد."],
+  [["Scan clauses & apply balanced wording","بندها را بررسی و متن اصلاحی جایگزین کن"],["Sign the standard form as-is","فرم آماده را بدون بررسی امضا کن"]],
+  [["Offline Persian rules highlight the risk and provide copyable balanced replacement text.","موتور آفلاین فارسی ریسک را علامت می‌زند و متن جایگزین منصفانه و قابل کپی می‌دهد."],["Signing leaves the tenant exposed to sudden eviction and delayed deposit return.","امضای متن خام مستأجر را در معرض تخلیه ناگهانی و تأخیر در عودت ودیعه می‌گذارد."]],
+  [["unilateral termination","eviction before deposit"],["balanced mutual notice","concurrent deposit return"],["one-sided risk","signed unchecked"]]);
+
+addCase("darooyar", "language", "pulse", "#5ed3c6",
+  ["Check medication interactions & space daily doses","تداخل داروها را ببین و نوبت روزانه بساز"],
+  ["An elderly regimen combines Plavix with Omeprazole and takes Levothyroxine together with Calcium and Iron.","در نسخه سالمند، پلاویکس کنار امپرازول است و لووتیروکسین هم‌زمان با کلسیم و قرص آهن مصرف می‌شود."],
+  [["Check interactions & separate absorption slots","تداخل‌ها را بسنج و نوبت‌های جذب را جدا کن"],["Take all morning pills together","همه قرص‌های صبح را یک‌جا مصرف کن"]],
+  [["Flags the Plavix+Omeprazole interaction and spaces Levothyroxine 4 hours away from Calcium and Iron in a printable chart.","تداخل پلاویکس و امپرازول را هشدار می‌دهد و لووتیروکسین ناشتا را با فاصله ۴ ساعته از کلسیم و آهن در جدول چاپی می‌چیند."],["Absorption drops sharply and key cardiovascular protection may be weakened.","جذب داروی تیروئید به‌شدت کاهش می‌یابد و اثر محافظتی داروی قلب ممکن است تضعیف شود."]],
+  [["Plavix + Omeprazole","Thyroid + Iron + Calcium"],["Pantoprazole note","4h spaced schedule"],["concurrent morning dose","absorption conflict"]]);
+
+addCase("kare-badi", "language", "paper", "#7cb695",
+  ["Turn Persian notices into dated reminders","پیام و اطلاعیه را به یادآور تبدیل کن"],
+  ["A school or administrative SMS hides a deadline, location, and required documents inside a long paragraph.","یک پیامک مدرسه یا اطلاعیه اداری، مهلت، محل مراجعه و مدارک لازم را لابه‌لای متن پنهان کرده است."],
+  [["Extract action, Jalali date & source line","اقدام، تاریخ شمسی و جمله منبع را استخراج کن"],["Leave it buried in chat history","در تاریخچه پیام‌ها رهایش کن"]],
+  [["Shows the exact task, deadline, and documents with one-tap source highlighting and calendar export.","اقدام، مهلت و مدارک را با هایلایت جمله منبع و خروجی تقویم شمسی آماده می‌کند."],["The deadline is easy to miss or a required document is forgotten on the visit day.","مهلت به‌راحتی فراموش می‌شود یا یکی از مدارک روز مراجعه جا می‌ماند."]],
+  [["long SMS notice","deadline buried"],["action + Jalali date","calendar reminder"],["unread message","missed deadline"]]);

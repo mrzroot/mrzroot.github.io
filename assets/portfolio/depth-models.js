@@ -1,6 +1,9 @@
 // Each entry pairs a project-specific object with the parts a visitor can inspect.
 // The highlighted parts correspond to the initial state and the two outcomes in its case.
 export const models = {
+  'gharardad-khan': ['balance', '350', 'Risky clause|Balanced fix|Fair contract', 'بند پرخطر|متن اصلاحی|قرارداد متعادل', '0|012|0', 'Spot one-sided clauses in Persian contracts and replace them before signing.', 'بندهای یک‌طرفه قرارداد را پیش از امضا پیدا کن و با متن متعادل جایگزین کن.'],
+  darooyar: ['signal', '172', 'Active meds|Interaction check|Spaced schedule', 'داروهای مصرفی|بررسی تداخل|برنامه ۵ نوبته', '0|012|02', 'Check drug interactions and separate conflicting absorption times across the day.', 'تداخل‌های دارویی را بررسی کن و نوبت‌های تداخل جذبی را در طول روز جدا کن.'],
+  'kare-badi': ['timeline', '152', 'Persian notice|Extracted date|Calendar reminder', 'متن اطلاعیه|مهلت شمسی|یادآور تقویم', '0|012|0', 'Extract the action, Jalali deadline, and documents from a Persian message.', 'اقدام، مهلت شمسی و مدارک لازم را از یک پیام فارسی استخراج کن.'],
   mcptape: ['cassette', '211', 'Request|Tape|Recorded reply', 'درخواست|نوار ضبط|پاسخ ضبط‌شده', '1|12|02', 'Replay recorded tool exchanges to compare a change under repeatable conditions.', 'گفت‌وگوی ضبط‌شدهٔ ابزار را بازپخش کن تا تغییر را در شرایط تکرارپذیر مقایسه کنی.'],
   tokenxray: ['columns', '199', 'Prompt|Tool output|Context limit', 'پرامپت|خروجی ابزار|سقف زمینه', '1|01|2', 'See which part of a session takes up space in the model’s context.', 'ببین کدام بخش گفت‌وگو فضای زمینهٔ مدل را پُر می‌کند.'],
   agentcontract: ['schema', '257', 'Old schema|New locale field|Existing client', 'طرح‌وارهٔ قبلی|فیلد زبان جدید|کلاینت قبلی', '01|12|2', 'Spot required fields that would break existing clients before releasing a tool change.', 'قبل از انتشار تغییر ابزار، فیلدهای اجباریِ ناسازگار با کلاینت‌های قبلی را پیدا کن.'],
