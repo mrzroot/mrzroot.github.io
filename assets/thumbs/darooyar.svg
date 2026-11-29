@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081b1d"/>
+      <stop offset="100%" stop-color="#113639"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <!-- Vital ECG Wave -->
+  <path d="M0 215 H110 L132 195 L146 230 L166 128 L184 260 L204 198 L224 215 H360 L382 196 L396 230 L416 140 L434 252 L454 200 L474 215 H640" fill="none" stroke="#5ed3c6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  <circle cx="416" cy="140" r="6" fill="#ff7b6b"/>
+  <!-- Floating Capsules -->
+  <g transform="translate(115, 92) rotate(-25)">
+    <rect x="-26" y="-11" width="27" height="22" rx="11" fill="#147855"/>
+    <rect x="-2" y="-11" width="28" height="22" rx="11" fill="#eaf6f4"/>
+  </g>
+  <g transform="translate(525, 96) rotate(22)">
+    <rect x="-24" y="-10" width="25" height="20" rx="10" fill="#ff7b6b"/>
+    <rect x="-2" y="-10" width="26" height="20" rx="10" fill="#fff1ee"/>
+  </g>
+  <!-- 5-slot daily schedule preview -->
+  <rect x="44" y="274" width="552" height="86" rx="14" fill="#ffffff" fill-opacity="0.07" stroke="#5ed3c6" stroke-opacity="0.35"/>
+  <text x="572" y="305" text-anchor="end" fill="#f6be65" font-family="Vazirmatn, Tahoma, sans-serif" font-size="14" font-weight="800">دارویار خانواده · چیدمان ۵ نوبتهٔ ایمن</text>
+  <text x="572" y="336" text-anchor="end" fill="#dff6f2" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13">ناشتا: لووتیروکسین   |   ظهر: کلسیم (فاصله ۴ ساعته)   |   عصر: قرص آهن   |   شب: آتورواستاتین</text>
+  <text x="320" y="64" text-anchor="middle" fill="#9bf0de" font-family="monospace" font-size="13" font-weight="700">29 MEDS · 25 INTERACTIONS · PRINTABLE</text>
+</svg>
