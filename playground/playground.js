@@ -25,7 +25,7 @@
     showcase: ['Design & demos', 'طراحی و دمو']
   };
   const showcaseImages = new Set(['mcptape', 'tokenxray', 'slopguard', 'agentfence', 'ragxray', 'routefall', 'promptbisect', 'agentcontract', 'parsieval', 'skilltrace']);
-  const hasShowcaseImage = new Set([...showcaseImages, 'achievement-lab', 'printbridge', 'naghsh-demo', 'website-portfolio-demos', 'image-boutique-papeterie']);
+  const hasShowcaseImage = new Set([...showcaseImages, 'printbridge', 'naghsh-demo', 'website-portfolio-demos', 'image-boutique-papeterie']);
   const byId = new Map(playgroundCases.map(entry => [entry.id, entry]));
   const get = id => document.getElementById(id);
   const make = (tag, className, value) => {
@@ -82,7 +82,7 @@
     get('case-brief').textContent = translated(project.brief);
     get('case-image').src = thumbnail(project.id);
     get('open-project').href = ('/') + project.id + '/?lang=' + language;
-    if (['achievement-lab', 'printbridge'].includes(project.id)) get('open-project').href = 'https://github.com/mrzroot/' + project.id;
+    if (['printbridge'].includes(project.id)) get('open-project').href = 'https://github.com/mrzroot/' + project.id;
     get('open-source').href = 'https://github.com/mrzroot/' + project.id;
     get('answers').setAttribute('aria-label', translated(copy.actions));
     get('answers').replaceChildren(...project.actions.map((pair, index) => {

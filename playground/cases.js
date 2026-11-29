@@ -305,13 +305,6 @@ addCase('printbridge', 'systems', 'route', '#ead0a0',
   [['The queue can use the intended stock without shrinking or clipping the label.','صف می‌تواند از اندازهٔ درست استفاده کند و برچسب کوچک یا بریده نمی‌شود.'],['A page-sized default may reposition or scale the label.','اندازهٔ پیش‌فرض صفحه ممکن است موقعیت یا مقیاس برچسب را تغییر دهد.']],
   [['Design · 50×30 mm','Queue · waiting'],['Stock · 50×30 mm','Preview · fits'],['Stock · A4','Output · verify']]);
 
-addCase('achievement-lab', 'showcase', 'film', '#e8aee3',
-  ['Follow the repository timeline','رد فعالیت مخزن را دنبال کن'],
-  ['You want to understand how a sample pull request moved from opening through review to merge.','می‌خواهی بدانی یک درخواست ادغام نمونه از باز شدن تا بازبینی و ادغام چه مسیری طی کرده.'],
-  [['Inspect the events in order','رویدادها را به‌ترتیب بررسی کن'],['Look only at the final badge','فقط نشان نهایی را نگاه کن']],
-  [['The timeline identifies the people and decisions involved at each stage.','خط زمانی افراد و تصمیم‌های هر مرحله را روشن می‌کند.'],['A final badge is less informative about how the work progressed.','نشان نهایی دربارهٔ مسیر پیشرفت کار جزئیات کمتری دارد.']],
-  [['Pull request','Review pending'],['Opened','Reviewed','Merged'],['Badge','History unseen']]);
-
 addCase("gharardad-khan", "language", "paper", "#e0486b",
   ["Spot one-sided contract clauses before signing","بندهای پرخطر قرارداد را پیش از امضا ببین"],
   ["A residential lease includes unilateral landlord termination and requires vacating before deposit return.","اجاره‌نامه بند فسخ یک‌طرفه موجر و تخلیه پیش از استرداد ودیعه دارد."],

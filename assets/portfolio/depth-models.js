@@ -44,9 +44,5 @@ export const models = {
   gosast: ['shards', '14', 'Page edge|Paper|Backing', 'لبهٔ صفحه|کاغذ|لایهٔ زیر', '1|02|12', 'Compare how a tear from the margin or center changes the composition.', 'ببین پارگی از حاشیه یا مرکز چه تغییری در ترکیب صفحه ایجاد می‌کند.'],
   'page-smash': ['folios', '2', 'Canvas|Edge|Center', 'بوم|لبه|مرکز', '0|01|02', 'Try a reversible visual change on a sample canvas.', 'یک تغییر بصری برگشت‌پذیر را روی بوم نمونه امتحان کن.'],
   'website-portfolio-demos': ['folios', '283', 'Portfolio|Example|Source', 'پورتفولیو|نمونهٔ کار|کد منبع', '0|012|0', 'Trace a portfolio entry to an example you can try and its original source.', 'از یک نمونهٔ پورتفولیو به دموی قابل امتحان و کد اصلی آن برو.'],
-  'achievement-lab': ['timeline', '257', 'Opened|Reviewed|Merged', 'باز شده|بازبینی شده|ادغام شده', '0|012|2', 'Read the public sequence behind the finished repository activity.', 'ترتیب رویدادهای عمومی پشت یک فعالیت تکمیل‌شدهٔ مخزن را بخوان.'],
-  'mrzroot-os-1': ['terminal', '142', 'README|Files|History', 'README|فایل‌ها|تاریخچه', '0|01|2', 'Locate the entry point of this public exercise repository.', 'نقطهٔ شروع این مخزن تمرینی عمومی را پیدا کن.'],
-  'mrzroot-os-2': ['timeline', '190', 'Initial snapshot|Recorded edits|Current tree', 'وضعیت اول|ویرایش‌های ثبت‌شده|درخت فعلی', '0|2|01', 'Compare what the exercise contains now with its recorded sequence of edits.', 'محتوای فعلی تمرین را با ترتیب ویرایش‌های ثبت‌شده مقایسه کن.'],
-  'mrzroot-os-3': ['schema', '275', 'Exercise 01|Exercise 02|Exercise 03', 'تمرین ۰۱|تمرین ۰۲|تمرین ۰۳', '2|2|012', 'Compare the trees of three public practice repositories side by side.', 'ساختار سه مخزن تمرینی عمومی را کنار هم بررسی کن.'],
   'universal-video-downloader': ['folios', '254', 'Manifest|720p|1080p', 'مانیفست|وضوح ۷۲۰|وضوح ۱۰۸۰', '012|1|2', 'Compare resolution and bitrate on a public-domain sample.', 'وضوح و نرخ بیت را با یک نمونهٔ رسانهٔ آزاد مقایسه کن.']
 };
