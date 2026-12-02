@@ -5,17 +5,17 @@ html[lang=fa] .pf-en,html[lang=en] .pf-fa,html[data-lang=fa] .pf-en,html[data-la
 .hero .hero-t:first-child{margin-top:0}
 .hero .pf-mark{margin-block:clamp(1.75rem,4vw,3rem) 0}
 html[data-theme=light] .pf-mark{--metal-ink:#0f172a;--metal-dim:#475569;--metal-line:rgba(15,23,42,.22);--metal-edge:#eef4f8;--metal-surface:#dce8f0}
-.pf-mark .mrz-object{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;width:100%;height:clamp(220px,min(31vw,43svh),390px);touch-action:pan-y;cursor:grab;border:1px solid rgba(56,189,248,.28);border-radius:18px;background:radial-gradient(ellipse at 50% 42%,#0b3b8c 0%,#081f4a 45%,#050b16 100%);color:var(--metal-ink);outline-offset:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 28px 60px -24px rgba(0,0,0,.78)}
-html[data-theme=light] .pf-mark .mrz-object{background:radial-gradient(ellipse at 50% 42%,#ffffff 0%,#e6eff8 58%,#d4e3f2 100%);color:#0f172a;border-color:rgba(15,76,129,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 24px 48px -22px rgba(15,23,42,.22)}
+.pf-mark .mrz-object{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;width:100%;height:clamp(200px,min(28vw,39svh),360px);touch-action:pan-y;cursor:grab;border:1px solid rgba(56,189,248,.28);border-radius:18px;background:radial-gradient(ellipse at 50% 42%,#0b3b8c 0%,#081f4a 45%,#050b16 100%);color:var(--metal-ink);outline-offset:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 28px 60px -24px rgba(0,0,0,.78)}
+html[data-theme=light] .pf-mark .mrz-object{background:radial-gradient(ellipse at 50% 42%,#0e3d94 0%,#092254 55%,#06122c 100%);color:#ffe4a8;border-color:rgba(15,76,129,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 48px -22px rgba(15,23,42,.34)}
 .mrz-object:active{cursor:grabbing}
 .mrz-object::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(rgba(148,184,224,.10) 1px,transparent 1px) 50% 50%/28px 28px,linear-gradient(90deg,rgba(148,184,224,.10) 1px,transparent 1px) 50% 50%/28px 28px;mask-image:radial-gradient(ellipse at 50% 50%,#000 15%,transparent 78%)}
-html[data-theme=light] .mrz-object::before{background:linear-gradient(rgba(15,76,129,.09) 1px,transparent 1px) 50% 50%/28px 28px,linear-gradient(90deg,rgba(15,76,129,.09) 1px,transparent 1px) 50% 50%/28px 28px}
+html[data-theme=light] .mrz-object::before{background:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 50% 50%/28px 28px,linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px) 50% 50%/28px 28px}
 .mrz-object canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .object-fallback{font:800 clamp(3.9rem,15vw,11rem)/1 var(--disp,system-ui);direction:ltr;letter-spacing:-.08em;color:#f5b951;text-shadow:0 .045em #925b14,0 .09em #523007,0 .14em .09em rgba(0,0,0,.55);transform:rotate(-5deg)}
-html[data-theme=light] .object-fallback{color:#0f4c81;text-shadow:0 .045em #94b3ce,0 .09em #cbdceb}
+html[data-theme=light] .object-fallback{color:#ffe4a8;text-shadow:0 .045em #925b14,0 .09em #523007}
 .mrz-object:has(canvas.is-ready) .object-fallback{visibility:hidden}
 .object-seam{pointer-events:none;position:absolute;inset:14% 17%;border:1px solid rgba(56,189,248,.26);border-radius:50%;transform:rotate(-7deg);box-shadow:0 0 0 1.5rem rgba(56,189,248,.05),0 0 0 3.5rem rgba(245,185,81,.03)}
-html[data-theme=light] .object-seam{border-color:rgba(15,76,129,.20);box-shadow:0 0 0 1.5rem rgba(15,76,129,.04),0 0 0 3.5rem rgba(194,81,20,.02)}
+html[data-theme=light] .object-seam{border-color:rgba(148,184,224,.28);box-shadow:0 0 0 1.5rem rgba(56,189,248,.06),0 0 0 3.5rem rgba(245,185,81,.04)}
 .object-cradle{position:absolute;inset:auto 28% 16%;height:12%;border-radius:100%;background:rgba(4,10,18,.68);filter:blur(22px)}
 html[data-theme=light] .object-cradle{background:rgba(15,23,42,.18)}
 .object-controls[hidden]{display:none}
