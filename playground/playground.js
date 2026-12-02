@@ -42,7 +42,8 @@
   let category = 'all';
   let choice = -1;
   const translated = pair => pair[language === 'fa' ? 1 : 0];
-  const thumbnail = id => '/assets/thumbs/' + (hasShowcaseImage.has(id) ? 'showcase-' : '') + id + '.webp';
+  const svgThumbs = new Set(['darooyar', 'gharardad-khan', 'kare-badi']);
+  const thumbnail = id => '/assets/thumbs/' + (hasShowcaseImage.has(id) ? 'showcase-' : '') + id + (svgThumbs.has(id) ? '.svg' : '.webp');
 
   function renderEvidence() {
     const frame = get('case-visual');

@@ -130,3 +130,6 @@ img.shot{display:block;max-width:100%;height:auto}
 .sec-head,.sec-body,.hero-copy{min-width:0}
 .sec{display:grid;grid-template-columns:minmax(0,1fr)}
 .steps,.limits{grid-template-columns:minmax(0,1fr)}.steps li{min-width:0}
+
+/* phones: the header (brand, menu, EN/FA, theme) overflowed 360px screens by 8px */
+@media (max-width:420px){.top .wrap{gap:.5rem}.tools{gap:.3rem}.brand{gap:.4rem}}
