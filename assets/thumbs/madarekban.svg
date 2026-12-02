@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="mbbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071211"/>
+      <stop offset="100%" stop-color="#102421"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#mbbg)"/>
+  <circle cx="200" cy="165" r="96" fill="none" stroke="#14b8a6" stroke-width="5" stroke-dasharray="12 8"/>
+  <circle cx="200" cy="165" r="68" fill="none" stroke="#f59e0b" stroke-width="5"/>
+  <circle cx="200" cy="165" r="40" fill="none" stroke="#fb7185" stroke-width="5"/>
+  <circle cx="200" cy="165" r="10" fill="#14b8a6"/>
+  <rect x="348" y="84" width="242" height="162" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#14b8a6" stroke-opacity="0.45"/>
+  <text x="568" y="118" text-anchor="end" fill="#fb7185" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" font-weight="700">● بیمه شخص ثالث · ۵ روز مانده</text>
+  <text x="568" y="150" text-anchor="end" fill="#f59e0b" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" font-weight="700">● معاینه فنی خودرو · ۱۸ روز مانده</text>
+  <text x="568" y="182" text-anchor="end" fill="#14b8a6" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" font-weight="700">● گذرنامه · ۱۴۰ روز معتبر</text>
+  <text x="568" y="218" text-anchor="end" fill="#8ea9a4" font-family="monospace" font-size="11.5">AES-GCM-256 + RFC 5545 .ICS</text>
+  <rect x="44" y="284" width="552" height="76" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#f59e0b" stroke-opacity="0.4"/>
+  <text x="572" y="315" text-anchor="end" fill="#14b8a6" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" font-weight="800">مدارک‌بان · گاوصندوق آفلاین اسناد و سررسیدها</text>
+  <text x="572" y="342" text-anchor="end" fill="#dff0ed" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13">بیمه، خودرو، گارانتی، قرارداد   |   خروجی تقویم .ics   |   بکاپ رمزنگاری‌شده</text>
+</svg>

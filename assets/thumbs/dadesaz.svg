@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="dsbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c1a17"/>
+      <stop offset="100%" stop-color="#07100e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#dsbg)"/>
+  <g opacity="0.16" stroke="#10b981" stroke-width="1">
+    <line x1="44" y1="100" x2="596" y2="100"/>
+    <line x1="44" y1="150" x2="596" y2="150"/>
+    <line x1="44" y1="200" x2="596" y2="200"/>
+  </g>
+  <rect x="44" y="46" width="552" height="202" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#10b981" stroke-opacity="0.45"/>
+  <text x="64" y="76" fill="#10b981" font-family="monospace" font-size="13" font-weight="700">SEED: 1405 · DETERMINISTIC MATRIX</text>
+  <text x="576" y="76" text-anchor="end" fill="#f59e0b" font-family="monospace" font-size="12" font-weight="700">SQLite · JSONL · CSV</text>
+  <text x="72" y="130" fill="#a7f3d0" font-family="monospace" font-size="13">0048192014</text>
+  <text x="230" y="130" fill="#e2e8f0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13">زهرا کریمی</text>
+  <text x="380" y="130" fill="#34d399" font-family="monospace" font-size="13">IR42 0170 0000 ...</text>
+  <text x="576" y="130" text-anchor="end" fill="#f59e0b" font-family="monospace" font-size="13">1405/09/12</text>
+  <text x="72" y="180" fill="#a7f3d0" font-family="monospace" font-size="13">0071940328</text>
+  <text x="230" y="180" fill="#e2e8f0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13">امیرحسین رضایی</text>
+  <text x="380" y="180" fill="#34d399" font-family="monospace" font-size="13">IR18 0560 6118 ...</text>
+  <text x="576" y="180" text-anchor="end" fill="#f59e0b" font-family="monospace" font-size="13">1405/09/14</text>
+  <text x="72" y="230" fill="#a7f3d0" font-family="monospace" font-size="13">2290184715</text>
+  <text x="230" y="230" fill="#e2e8f0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13">نگار محمدی</text>
+  <text x="380" y="230" fill="#34d399" font-family="monospace" font-size="13">IR84 0120 0000 ...</text>
+  <text x="576" y="230" text-anchor="end" fill="#f59e0b" font-family="monospace" font-size="13">1405/09/15</text>
+  <rect x="44" y="276" width="552" height="84" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#10b981" stroke-opacity="0.45"/>
+  <text x="572" y="310" text-anchor="end" fill="#10b981" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" font-weight="800">داده‌ساز · کارخانه تولید داده مصنوعی بومی و رابطه‌ای</text>
+  <text x="572" y="338" text-anchor="end" fill="#cbd5e1" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13">کد ملی و شبا معتبر   |   تاریخ شمسی   |   تولید قطعی بدون داده واقعی</text>
+</svg>

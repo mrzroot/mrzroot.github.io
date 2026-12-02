@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="dpbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090b10"/>
+      <stop offset="100%" stop-color="#111622"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#dpbg)"/>
+  <g fill="#22d3ee" opacity="0.85">
+    <circle cx="88" cy="96" r="4"/><circle cx="122" cy="96" r="4"/><circle cx="156" cy="96" r="4"/><circle cx="190" cy="96" r="4"/>
+    <circle cx="88" cy="130" r="4"/><circle cx="122" cy="130" r="4" fill="#a78bfa"/><circle cx="156" cy="130" r="4"/><circle cx="190" cy="130" r="4"/>
+    <circle cx="88" cy="164" r="4"/><circle cx="122" cy="164" r="4"/><circle cx="156" cy="164" r="4" fill="#4ade80"/><circle cx="190" cy="164" r="4"/>
+    <circle cx="88" cy="198" r="4"/><circle cx="122" cy="198" r="4"/><circle cx="156" cy="198" r="4"/><circle cx="190" cy="198" r="4" fill="#fbbf24"/>
+  </g>
+  <rect x="245" y="84" width="350" height="162" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#22d3ee" stroke-opacity="0.45"/>
+  <text x="268" y="120" fill="#fbbf24" font-family="monospace" font-size="12.5" font-weight="700">RAW:  علي رضایی | 09123456789 | IR1201...</text>
+  <text x="268" y="156" fill="#4ade80" font-family="monospace" font-size="12.5" font-weight="700">SAFE: علی رضایی | 091***789 | IR1***405</text>
+  <text x="268" y="196" fill="#a78bfa" font-family="monospace" font-size="12">MOD-11 NATIONAL ID · LUHN CARD · CSV DIFF</text>
+  <rect x="44" y="284" width="552" height="76" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.4"/>
+  <text x="572" y="315" text-anchor="end" fill="#22d3ee" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" font-weight="800">دیتاپاک · آزمایشگاه حریم‌خصوصی‌محور CSV و JSON</text>
+  <text x="572" y="342" text-anchor="end" fill="#dce5f5" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13">پاک‌سازی و فارسی‌سازی   |   سانسور کدملی و شبا   |   مقایسه و نمودار آفلاین</text>
+</svg>

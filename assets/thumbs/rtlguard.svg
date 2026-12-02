@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="rgbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1526"/>
+      <stop offset="100%" stop-color="#070c17"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#rgbg)"/>
+  <g opacity="0.18" stroke="#38bdf8" stroke-width="1">
+    <line x1="320" y1="36" x2="320" y2="255" stroke-dasharray="4 4"/>
+    <line x1="44" y1="84" x2="596" y2="84"/>
+  </g>
+  <rect x="44" y="46" width="256" height="202" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#38bdf8" stroke-opacity="0.35"/>
+  <text x="64" y="72" fill="#94a3b8" font-family="monospace" font-size="12" font-weight="700">LTR BASELINE</text>
+  <rect x="64" y="98" width="110" height="16" rx="4" fill="#38bdf8" fill-opacity="0.45"/>
+  <rect x="64" y="126" width="212" height="10" rx="3" fill="#e2e8f0" fill-opacity="0.22"/>
+  <rect x="64" y="146" width="184" height="10" rx="3" fill="#e2e8f0" fill-opacity="0.18"/>
+  <rect x="64" y="180" width="76" height="28" rx="6" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-opacity="0.6"/>
+  <rect x="340" y="46" width="256" height="202" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.7"/>
+  <text x="576" y="72" text-anchor="end" fill="#38bdf8" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" font-weight="700">کنترل راست‌به‌چپ RTL</text>
+  <rect x="466" y="98" width="110" height="16" rx="4" fill="#34d399" fill-opacity="0.55"/>
+  <rect x="364" y="126" width="212" height="10" rx="3" fill="#e2e8f0" fill-opacity="0.28"/>
+  <rect x="392" y="146" width="184" height="10" rx="3" fill="#f43f5e" fill-opacity="0.55" stroke="#f43f5e"/>
+  <text x="410" y="198" fill="#f43f5e" font-family="monospace" font-size="12" font-weight="700">margin-left ⚠</text>
+  <rect x="498" y="180" width="78" height="28" rx="6" fill="#34d399" fill-opacity="0.28" stroke="#34d399"/>
+  <rect x="44" y="276" width="552" height="84" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="572" y="310" text-anchor="end" fill="#38bdf8" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" font-weight="800">RTLGuard · موتور تضمین کیفیت چیدمان و تایپوگرافی فارسی</text>
+  <text x="572" y="338" text-anchor="end" fill="#cbd5e1" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13">تست مرورگر Playwright   |   تشخیص خطای Bidi   |   اصلاح خودکار CSS Logical</text>
+</svg>

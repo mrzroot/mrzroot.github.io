@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="hcbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141923"/>
+      <stop offset="100%" stop-color="#0b0e14"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#hcbg)"/>
+  <g opacity="0.16" stroke="#f59e0b" stroke-width="1">
+    <line x1="44" y1="92" x2="596" y2="92"/>
+    <line x1="44" y1="170" x2="596" y2="170"/>
+  </g>
+  <rect x="44" y="46" width="168" height="202" rx="10" fill="#ffffff" fill-opacity="0.05" stroke="#f59e0b" stroke-opacity="0.5"/>
+  <text x="128" y="76" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="13" font-weight="700">npm · PyPI</text>
+  <rect x="64" y="106" width="128" height="28" rx="6" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-opacity="0.6"/>
+  <text x="128" y="124" text-anchor="middle" fill="#fef3c7" font-family="monospace" font-size="12">SHA-256 OK</text>
+  <rect x="64" y="148" width="128" height="28" rx="6" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="128" y="166" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="12">Docker V2</text>
+  <text x="128" y="218" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="12">bundle.hcb</text>
+  <rect x="234" y="46" width="362" height="202" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="256" y="76" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="700">OFFLINE BUNKER TELEMETRY</text>
+  <rect x="256" y="110" width="248" height="20" rx="5" fill="#10b981" fill-opacity="0.55"/>
+  <text x="574" y="125" text-anchor="end" fill="#34d399" font-family="monospace" font-size="13" font-weight="700">HIT 94.8%</text>
+  <rect x="256" y="148" width="182" height="20" rx="5" fill="#f59e0b" fill-opacity="0.55"/>
+  <text x="574" y="163" text-anchor="end" fill="#fbbf24" font-family="monospace" font-size="13" font-weight="700">CAS 1.8 GB</text>
+  <rect x="256" y="186" width="318" height="34" rx="6" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="415" y="208" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="12">hamcache serve --offline ./team.hcb</text>
+  <rect x="44" y="276" width="552" height="84" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#f59e0b" stroke-opacity="0.45"/>
+  <text x="572" y="310" text-anchor="end" fill="#f59e0b" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" font-weight="800">هم‌کش · پروکسی و بانکر آفلاین بسته‌های نرم‌افزاری</text>
+  <text x="572" y="338" text-anchor="end" fill="#cbd5e1" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13">کش محلی npm، PyPI، Go و Docker   |   صحت‌سنجی SHA-256   |   بسته انتقال .hcb</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="fybg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172030"/>
+      <stop offset="100%" stop-color="#0c111b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#fybg)"/>
+  <g opacity="0.22" stroke="#eab308" stroke-width="1">
+    <line x1="40" y1="80" x2="600" y2="80"/><line x1="40" y1="140" x2="600" y2="140"/><line x1="40" y1="200" x2="600" y2="200"/>
+  </g>
+  <rect x="85" y="165" width="44" height="80" rx="6" fill="#c27803"/>
+  <rect x="148" y="125" width="44" height="120" rx="6" fill="#157f4b"/>
+  <rect x="211" y="145" width="44" height="100" rx="6" fill="#c27803"/>
+  <rect x="274" y="95" width="44" height="150" rx="6" fill="#f97316"/>
+  <rect x="337" y="115" width="44" height="130" rx="6" fill="#34d399"/>
+  <rect x="420" y="92" width="160" height="155" rx="10" fill="#fffdf9" fill-opacity="0.08" stroke="#eab308" stroke-opacity="0.45"/>
+  <text x="500" y="124" text-anchor="middle" fill="#eab308" font-family="monospace" font-size="13" font-weight="700">FY-1405-102</text>
+  <text x="500" y="158" text-anchor="middle" fill="#eef2f8" font-family="Vazirmatn, Tahoma, sans-serif" font-size="14" font-weight="700">فاکتور چاپی رسمی</text>
+  <text x="500" y="190" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="13" font-weight="700">+19,228,000 T</text>
+  <rect x="44" y="280" width="552" height="80" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#f97316" stroke-opacity="0.4"/>
+  <text x="572" y="312" text-anchor="end" fill="#eab308" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" font-weight="800">فاکتوریار · دفتر کل آفلاین کسب‌وکار و سود و زیان</text>
+  <text x="572" y="340" text-anchor="end" fill="#dce3ef" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13">تقویم شمسی   |   ریال و تومان   |   کسر خودکار انبار   |   IndexedDB</text>
+</svg>
