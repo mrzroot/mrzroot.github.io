@@ -53,8 +53,15 @@
     title.textContent=entry.name;
     intro.textContent=localized(entry.intro);
     if(cover.getAttribute('src')!==entry.image)cover.src=entry.image;
-    open.href='/projects/guide/'+entry.id+'/?lang='+lang();
-    test.href='/projects/guide/'+entry.id+'/?lang='+lang()+'#example';
+    let siteHref=entry.site||('/projects/guide/'+entry.id+'/');
+    try{
+      const u=new URL(siteHref,location.origin);
+      if(u.origin===location.origin){u.searchParams.set('lang',lang());siteHref=u.pathname+u.search+u.hash;}
+    }catch{}
+    open.href=siteHref;
+    test.href=entry.source||('/projects/guide/'+entry.id+'/?lang='+lang());
+    test.target='_blank';
+    test.rel='noopener';
     map.classList.remove('is-transmitting');
     if(motion && !reduced.matches){
       cancelAnimationFrame(animation);
