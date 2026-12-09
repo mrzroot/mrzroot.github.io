@@ -3,28 +3,28 @@
 > Official bilingual portfolio, project atlas, and resume of Mohammadreza Zare (محمدرضا زارع / محمد رضا زارع), Software Engineer & M.Sc. in Computer Engineering based in Mashhad, Iran.
 
 ## Canonical Pages
-- Home (English & interactive atlas): https://mrzroot.github.io/
-- Persian Overview (نسخهٔ فارسی): https://mrzroot.github.io/fa/
-- Full Project Directory (50 projects): https://mrzroot.github.io/projects/
-- Resume (EN/FA + PDF): https://mrzroot.github.io/resume/
-- Interactive Playground: https://mrzroot.github.io/playground/
-- Sitemap: https://mrzroot.github.io/sitemap.xml
+- [Home (English & Interactive Atlas)](https://mrzroot.github.io/): Main portfolio and 50-project atlas
+- [Persian Overview (نسخهٔ فارسی)](https://mrzroot.github.io/fa/): Persian biography, flagship tools, and FAQ
+- [Full Project Directory](https://mrzroot.github.io/projects/): Filterable catalog of all 50 projects
+- [Resume (EN/FA + PDF)](https://mrzroot.github.io/resume/): Bilingual CV and downloadable PDFs
+- [Interactive Playground](https://mrzroot.github.io/playground/): Hands-on project case studies
+- [XML Sitemap](https://mrzroot.github.io/sitemap.xml): Full index of portfolio routes
 
 ## Flagship Open-Source Tools
-- **MihanStack (میهن‌استک)**: Local dev emulator for Iranian payment & SMS APIs (Zarinpal, Zibal, Kavenegar, SMS.ir) — https://mrzroot.github.io/mihanstack/ · https://github.com/mrzroot/mihanstack
-- **hamyad (هم‌یاد)**: Shared project memory for AI coding agents via MCP and REST — https://mrzroot.github.io/hamyad/ · https://github.com/mrzroot/hamyad
-- **dokhaneh (دوخانه)**: Multi-host release distributor with Ed25519 signed manifests — https://mrzroot.github.io/dokhaneh/ · https://github.com/mrzroot/dokhaneh
-- **sabr (صبر)**: Resumable git clone, docker pull, and downloads in Go — https://mrzroot.github.io/sabr/ · https://github.com/mrzroot/sabr
-- **marz (مرز)**: Regional restriction & OONI dependency checker with fixes — https://mrzroot.github.io/marz/ · https://github.com/mrzroot/marz
-- **dibs**: Protects manual code edits from AI agent overwrites — https://mrzroot.github.io/dibs/ · https://github.com/mrzroot/dibs
-- **RTLGuard**: Browser-measured Persian RTL visual QA and CSS logical property regression engine — https://mrzroot.github.io/rtlguard/ · https://github.com/mrzroot/rtlguard
-- **DadeSaz (داده‌ساز)**: Deterministic Persian synthetic data generator (National ID, Sheba, Jalali) — https://mrzroot.github.io/dadesaz/ · https://github.com/mrzroot/dadesaz
-- **HamCache (هم‌کش)**: Single-binary air-gapped package cache proxy for npm, PyPI, Go & Docker V2 — https://mrzroot.github.io/hamcache/ · https://github.com/mrzroot/hamcache
-- **FaktorYar (فاکتوریار)**: Offline Persian business, inventory & Jalali invoice ledger — https://mrzroot.github.io/faktoryar/ · https://github.com/mrzroot/faktoryar
-- **MadarekBan (مدارک‌بان)**: Offline encrypted document & Jalali expiry vault — https://mrzroot.github.io/madarekban/ · https://github.com/mrzroot/madarekban
-- **DataPak (دیتاپاک)**: Privacy-first in-browser CSV/JSON cleaner & Iranian PII redactor — https://mrzroot.github.io/datapak/ · https://github.com/mrzroot/datapak
+- [MihanStack (میهن‌استک)](https://mrzroot.github.io/mihanstack/): Local dev emulator for Iranian payment & SMS APIs (Zarinpal, Zibal, Kavenegar, SMS.ir) ([GitHub](https://github.com/mrzroot/mihanstack))
+- [hamyad (هم‌یاد)](https://mrzroot.github.io/hamyad/): Shared project memory for AI coding agents via MCP and REST ([GitHub](https://github.com/mrzroot/hamyad))
+- [dokhaneh (دوخانه)](https://mrzroot.github.io/dokhaneh/): Multi-host release distributor with Ed25519 signed manifests ([GitHub](https://github.com/mrzroot/dokhaneh))
+- [sabr (صبر)](https://mrzroot.github.io/sabr/): Resumable git clone, docker pull, and downloads in Go ([GitHub](https://github.com/mrzroot/sabr))
+- [marz (مرز)](https://mrzroot.github.io/marz/): Regional restriction & OONI dependency checker with fixes ([GitHub](https://github.com/mrzroot/marz))
+- [dibs](https://mrzroot.github.io/dibs/): Protects manual code edits from AI agent overwrites ([GitHub](https://github.com/mrzroot/dibs))
+- [RTLGuard](https://mrzroot.github.io/rtlguard/): Browser-measured Persian RTL visual QA and CSS logical property regression engine ([GitHub](https://github.com/mrzroot/rtlguard))
+- [DadeSaz (داده‌ساز)](https://mrzroot.github.io/dadesaz/): Deterministic Persian synthetic data generator (National ID, Sheba, Jalali) ([GitHub](https://github.com/mrzroot/dadesaz))
+- [HamCache (هم‌کش)](https://mrzroot.github.io/hamcache/): Single-binary air-gapped package cache proxy for npm, PyPI, Go & Docker V2 ([GitHub](https://github.com/mrzroot/hamcache))
+- [FaktorYar (فاکتوریار)](https://mrzroot.github.io/faktoryar/): Offline Persian business, inventory & Jalali invoice ledger ([GitHub](https://github.com/mrzroot/faktoryar))
+- [MadarekBan (مدارک‌بان)](https://mrzroot.github.io/madarekban/): Offline encrypted document & Jalali expiry vault ([GitHub](https://github.com/mrzroot/madarekban))
+- [DataPak (دیتاپاک)](https://mrzroot.github.io/datapak/): Privacy-first in-browser CSV/JSON cleaner & Iranian PII redactor ([GitHub](https://github.com/mrzroot/datapak))
 
 ## Official Profiles
-- GitHub: https://github.com/mrzroot
-- LinkedIn: https://www.linkedin.com/in/mrzroot
-- Telegram: https://t.me/mrzroot
+- [GitHub (@mrzroot)](https://github.com/mrzroot): Primary open-source repositories
+- [LinkedIn (mrzroot)](https://www.linkedin.com/in/mrzroot): Professional profile
+- [Telegram (@mrzroot)](https://t.me/mrzroot): Direct contact
