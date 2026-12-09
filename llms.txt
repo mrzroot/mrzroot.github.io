@@ -1,0 +1,30 @@
+# Mohammadreza Zare (محمدرضا زارع · @mrzroot)
+
+> Official bilingual portfolio, project atlas, and resume of Mohammadreza Zare (محمدرضا زارع / محمد رضا زارع), Software Engineer & M.Sc. in Computer Engineering based in Mashhad, Iran.
+
+## Canonical Pages
+- Home (English & interactive atlas): https://mrzroot.github.io/
+- Persian Overview (نسخهٔ فارسی): https://mrzroot.github.io/fa/
+- Full Project Directory (50 projects): https://mrzroot.github.io/projects/
+- Resume (EN/FA + PDF): https://mrzroot.github.io/resume/
+- Interactive Playground: https://mrzroot.github.io/playground/
+- Sitemap: https://mrzroot.github.io/sitemap.xml
+
+## Flagship Open-Source Tools
+- **MihanStack (میهن‌استک)**: Local dev emulator for Iranian payment & SMS APIs (Zarinpal, Zibal, Kavenegar, SMS.ir) — https://mrzroot.github.io/mihanstack/ · https://github.com/mrzroot/mihanstack
+- **hamyad (هم‌یاد)**: Shared project memory for AI coding agents via MCP and REST — https://mrzroot.github.io/hamyad/ · https://github.com/mrzroot/hamyad
+- **dokhaneh (دوخانه)**: Multi-host release distributor with Ed25519 signed manifests — https://mrzroot.github.io/dokhaneh/ · https://github.com/mrzroot/dokhaneh
+- **sabr (صبر)**: Resumable git clone, docker pull, and downloads in Go — https://mrzroot.github.io/sabr/ · https://github.com/mrzroot/sabr
+- **marz (مرز)**: Regional restriction & OONI dependency checker with fixes — https://mrzroot.github.io/marz/ · https://github.com/mrzroot/marz
+- **dibs**: Protects manual code edits from AI agent overwrites — https://mrzroot.github.io/dibs/ · https://github.com/mrzroot/dibs
+- **RTLGuard**: Browser-measured Persian RTL visual QA and CSS logical property regression engine — https://mrzroot.github.io/rtlguard/ · https://github.com/mrzroot/rtlguard
+- **DadeSaz (داده‌ساز)**: Deterministic Persian synthetic data generator (National ID, Sheba, Jalali) — https://mrzroot.github.io/dadesaz/ · https://github.com/mrzroot/dadesaz
+- **HamCache (هم‌کش)**: Single-binary air-gapped package cache proxy for npm, PyPI, Go & Docker V2 — https://mrzroot.github.io/hamcache/ · https://github.com/mrzroot/hamcache
+- **FaktorYar (فاکتوریار)**: Offline Persian business, inventory & Jalali invoice ledger — https://mrzroot.github.io/faktoryar/ · https://github.com/mrzroot/faktoryar
+- **MadarekBan (مدارک‌بان)**: Offline encrypted document & Jalali expiry vault — https://mrzroot.github.io/madarekban/ · https://github.com/mrzroot/madarekban
+- **DataPak (دیتاپاک)**: Privacy-first in-browser CSV/JSON cleaner & Iranian PII redactor — https://mrzroot.github.io/datapak/ · https://github.com/mrzroot/datapak
+
+## Official Profiles
+- GitHub: https://github.com/mrzroot
+- LinkedIn: https://www.linkedin.com/in/mrzroot
+- Telegram: https://t.me/mrzroot
