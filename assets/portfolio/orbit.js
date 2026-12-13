@@ -426,14 +426,7 @@
       const pulse = reduced.matches ? 1 : 1 + Math.sin(now * 0.0026) * 0.06;
       ctx.save();
       ctx.globalCompositeOperation = P.blend;
-      // A soft vertical haze makes the lamp feel embedded in night air.
-      const haze = ctx.createLinearGradient(cx, tipY, cx, baseY);
-      haze.addColorStop(0, rgba(P.hot, 0));
-      haze.addColorStop(0.45, rgba(P.warm, 0.06 * pulse));
-      haze.addColorStop(0.78, rgba(P.warm, 0.12 * pulse));
-      haze.addColorStop(1, rgba(P.warm, 0));
-      ctx.fillStyle = haze;
-      ctx.fillRect(cx - width * 0.12, tipY, width * 0.24, baseY - tipY);
+      // A soft local glow keeps the lamp embedded in night air without a visible rectangle.
       glow(ctx, cx, cy, width * 0.09 * pulse, [[0, rgba(P.hot, 0.24)], [0.45, rgba(P.warm, 0.1)], [1, rgba(P.warm, 0)]]);
       ctx.save();
       ctx.translate(cx, baseY);
