@@ -293,28 +293,7 @@
           ctx.fill();
         }
       }
-      // A shooting star every few seconds.
-      if (live && now >= nextMeteor) {
-        if (nextMeteor) {
-          const a = 0.3 + rand() * 0.35;
-          Object.assign(meteor, { t0: now, x: (0.08 + rand() * 0.55) * width, y: (0.03 + rand() * 0.16) * height, dx: Math.cos(a), dy: Math.sin(a) });
-        }
-        nextMeteor = now + 6500 + rand() * 9000;
-      }
-      const p = (now - meteor.t0) / meteor.dur;
-      if (p >= 0 && p < 1) {
-        const travel = width * 0.3 * p, tail = width * 0.13 * (1 - p * 0.4);
-        const hx = meteor.x + meteor.dx * travel, hy = meteor.y + meteor.dy * travel;
-        const g = ctx.createLinearGradient(hx, hy, hx - meteor.dx * tail, hy - meteor.dy * tail);
-        g.addColorStop(0, rgba('255,248,230', 0.9 * (1 - p)));
-        g.addColorStop(1, 'rgba(255,248,230,0)');
-        path([[hx, hy], [hx - meteor.dx * tail, hy - meteor.dy * tail]]);
-        ctx.strokeStyle = g;
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-        ctx.lineWidth = 1;
-      }
-    }
+      // Keep the sky clean. The lighthouse beam is the only long light trail.
 
     function drawFloorLight() {
       ctx.save();
