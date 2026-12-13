@@ -9,7 +9,7 @@
   // Deck geometry in scene units (radius 1 = the ring the projects ride on).
   const DECK = 1.22, TOP = -0.08, BASE = -0.2, FLOOR = -0.077;
   // Lighthouse heights.
-  const T_BASE = -0.04, T_GALLERY = 0.4, T_GLASS = 0.43, T_LAMP = 0.51, T_ROOF = 0.59, T_DOME = 0.68, T_TIP = 0.77;
+  const T_BASE = -0.04, T_GALLERY = 0.47, T_GLASS = 0.49, T_LAMP = 0.555, T_ROOF = 0.62, T_DOME = 0.7, T_TIP = 0.78;
 
   // Midnight observatory (dark) and daylight chart (light). Light mode paints with normal blending,
   // because additive light disappears on a pale background.
@@ -20,7 +20,7 @@
     shadow: 0.6, reflect: '90,180,200', reflectA: 0.12, vignette: 'rgba(3,8,12,.55)',
     ink: '228,188,122', brassInk: '245,185,81', warm: '255,214,150', hot: '255,240,205', link: '255,240,205',
     letters: 'rgba(244,208,150,.8)', edgeBack: 'rgba(184,142,88,.55)', edgeFront: 'rgba(255,228,172,.62)',
-    plinth: ['#0c1a23', '#162c37'], shaft: ['rgba(6,12,18,.62)', 'rgba(4,8,12,.66)'],
+    plinth: ['#24292d', '#363c41'], shaft: ['rgba(6,12,18,.62)', 'rgba(4,8,12,.66)'],
     blend: 'lighter', beamGain: 1, stars: true,
   };
   const LIGHT = {
@@ -30,7 +30,7 @@
     shadow: 0.22, reflect: '15,76,129', reflectA: 0.06, vignette: 'rgba(30,60,90,.12)',
     ink: '15,76,129', brassInk: '180,108,32', warm: '217,119,6', hot: '245,158,11', link: '15,76,129',
     letters: 'rgba(180,108,32,.9)', edgeBack: 'rgba(122,92,60,.5)', edgeFront: 'rgba(255,255,255,.9)',
-    plinth: ['#5b6c7d', '#8a99a8'], shaft: ['rgba(30,40,55,.42)', 'rgba(30,40,55,.46)'],
+    plinth: ['#7a8086', '#9ea4a9'], shaft: ['rgba(30,40,55,.42)', 'rgba(30,40,55,.46)'],
     blend: 'source-over', beamGain: 1.7, stars: false,
   };
 
@@ -49,12 +49,11 @@
     tools.hidden = false;
 
     let width = 0, height = 0, frame = 0, previous = 0, dirty = true, disposed = false, onscreen = true;
-    let P = DARK, phase = -0.77, scan = -1.5, astrolabe = 0.25, selected = 0, hue = 38;
-    let pulseStart = -Infinity, lockUntil = 0, hoverIndex = -1, keyIndex = -1, scanBoost = 0;
+    let P = DARK, phase = -0.77, scan = -1.5, selected = 0;
+    let lockUntil = 0, hoverIndex = -1, keyIndex = -1, scanBoost = 0;
     let orbitVel = 0, dragging = false, dragMoved = false, lastDragX = 0;
-    let tiltX = 0, tiltY = 0, aimX = 0, aimY = 0, nextRipple = 0, nextMeteor = 0;
+    let tiltX = 0, tiltY = 0, aimX = 0, aimY = 0;
     const ripples = [];
-    const meteor = { t0: -Infinity, dur: 950, x: 0, y: 0, dx: 0, dy: 0 };
     const rand = seeded(20261205);
 
     // Three depths of stars; the nearest layer sparkles and moves most with the pointer.
@@ -66,10 +65,6 @@
         tw: rand() * TAU, speed: 0.0007 + rand() * 0.0018,
       };
     });
-    const constellations = [
-      [[0.06, 0.1], [0.11, 0.17], [0.17, 0.13], [0.23, 0.2], [0.28, 0.16]],
-      [[0.6, 0.07], [0.65, 0.13], [0.71, 0.1], [0.69, 0.2]],
-    ];
     const motes = Array.from({ length: 34 }, (_, i) => ({
       angle: (i / 34) * TAU,
       radius: 0.24 + ((i * 37) % 88) / 100,
@@ -236,11 +231,6 @@
         c.fillText(letter, x, y);
       }
 
-      // The track the projects travel on, floating above the deck.
-      c.setLineDash([1.5, 5]);
-      ring(0.96, 0.15, P.warm, 0.32, c);
-      c.setLineDash([]);
-
       // Polished edge: bright toward the viewer, dim at the back.
       path(arc(DECK, Math.PI, TAU, TOP, 48), c);
       c.strokeStyle = P.edgeBack;
@@ -281,19 +271,6 @@
         }
       }
       ctx.lineWidth = 1;
-      for (const shape of constellations) {
-        const pts = shape.map(([x, y]) => [x * width - tiltX * 7, y * height - tiltY * 4]);
-        path(pts);
-        ctx.strokeStyle = 'rgba(160,200,235,.12)';
-        ctx.stroke();
-        for (const [x, y] of pts) {
-          ctx.fillStyle = 'rgba(230,240,250,.6)';
-          ctx.beginPath();
-          ctx.arc(x, y, 1.1, 0, TAU);
-          ctx.fill();
-        }
-      }
-      // Keep the sky clean. The lighthouse beam is the only long light trail.
     }
 
     function drawFloorLight() {
@@ -317,46 +294,12 @@
     }
 
     function drawDeckLife(now, dt, rotating) {
-      // A rotating instrument ring gives the lighthouse a stronger navigational centre.
-      const spin = now * 0.00022;
-      ctx.save();
-      ctx.globalCompositeOperation = P.blend;
-      for (const [radius, alpha] of [[0.34, 0.28], [0.56, 0.2], [0.78, 0.14]]) {
-        path(arc(radius, spin * (radius < 0.5 ? 1 : -0.65), spin * (radius < 0.5 ? 1 : -0.65) + Math.PI * (radius < 0.5 ? 1.35 : 0.72), FLOOR, 28));
-        ctx.strokeStyle = rgba(P.warm, alpha);
-        ctx.lineWidth = radius < 0.5 ? 1.3 : 1;
-        ctx.stroke();
-      }
-      for (let i = 0; i < 12; i++) {
-        const a = spin * 0.7 + (i * TAU) / 12;
-        const [px, py] = polar(0.92, a, FLOOR);
-        glow(ctx, px, py, i % 3 === 0 ? 5 : 3, [[0, rgba(P.hot, i % 3 === 0 ? 0.62 : 0.3)], [1, rgba(P.hot, 0)]]);
-      }
-      ctx.restore();
-
-      // Sonar ripples spreading over the deck.
+      // Sonar ripples spreading over the deck after a tap or a new selection.
       for (let i = ripples.length - 1; i >= 0; i--) {
         const p = (now - ripples[i].t0) / 2800;
         if (p >= 1) { ripples.splice(i, 1); continue; }
         ring(0.2 + p * 1.0, FLOOR, P.warm, (1 - p) ** 2 * ripples[i].strength, ctx, 1.2);
       }
-      // Counter-rotating astrolabe vernier: a dashed hexagon with brass studs.
-      ctx.save();
-      ctx.strokeStyle = rgba(P.brassInk, 0.22);
-      ctx.lineWidth = 0.9;
-      ctx.setLineDash([4, 6]);
-      path(arc(0.64, astrolabe, astrolabe + TAU, -0.072, 6));
-      ctx.closePath();
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = rgba(P.brassInk, 0.65);
-      for (let i = 0; i < 6; i++) {
-        const [px, py] = polar(0.64, astrolabe + (i * TAU) / 6, -0.072);
-        ctx.beginPath();
-        ctx.arc(px, py, 2.1, 0, TAU);
-        ctx.fill();
-      }
-      ctx.restore();
       // Dust motes that flare as the beam passes.
       for (const m of motes) {
         if (rotating) m.angle = (m.angle + dt * m.speed) % TAU;
@@ -398,232 +341,202 @@
       }
     }
 
-    function drawAtmosphere(now, facing) {
-      const [cx, cy] = project(0, 0, T_LAMP);
-      const k = squash();
-      const baseY = project(0, 0, T_BASE)[1];
-      const pulse = reduced.matches ? 1 : 1 + Math.sin(now * 0.0026) * 0.06;
-      ctx.save();
-      ctx.globalCompositeOperation = P.blend;
-      // A soft local glow keeps the lamp embedded in night air without a visible rectangle.
-      glow(ctx, cx, cy, width * 0.09 * pulse, [[0, rgba(P.hot, 0.24)], [0.45, rgba(P.warm, 0.1)], [1, rgba(P.warm, 0)]]);
-      ctx.save();
-      ctx.translate(cx, baseY);
-      ctx.scale(1, k);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, width * 0.075, width * 0.022, 0, 0, TAU);
-      ctx.strokeStyle = rgba(P.hot, 0.25 * pulse);
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.restore();
-      // Small lens rings rotate with the beacon and add a glass-like glint (scene units).
-      for (let i = 0; i < 3; i++) {
-        const a = (reduced.matches ? 0 : now * 0.0008 * (i % 2 ? -1 : 1)) + (i * TAU) / 3;
-        const r = 0.07 + i * 0.034;
-        path(arc(r, a, a + Math.PI * 0.62, T_LAMP, 18));
-        ctx.strokeStyle = rgba(P.hot, (0.28 - i * 0.06) * (0.7 + facing * 0.3));
-        ctx.lineWidth = i === 0 ? 1.2 : 0.8;
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
     function drawTower(now, facing) {
-      const k = squash();
-      const cx = width * 0.5;
+      const k = squash(), cx = width * 0.5;
       const by = project(0, 0, T_BASE)[1], gy = project(0, 0, T_GALLERY)[1];
-      const g0 = project(0, 0, T_GLASS)[1], g1 = project(0, 0, T_ROOF)[1];
+      const g0 = project(0, 0, T_GLASS)[1], g1 = project(0, 0, T_ROOF)[1], ly = project(0, 0, T_LAMP)[1];
       const dy = project(0, 0, T_DOME)[1], ty = project(0, 0, T_TIP)[1];
-      const baseR = clamp(width * 0.038, 14, 28), topR = baseR * 0.6;
+      const baseR = clamp(width * 0.03, 11, 22), topR = baseR * 0.66;
+      // The lens is brightest when the beam swings toward the viewer.
+      const flash = 0.6 + facing ** 2 * 0.4;
+      // Side wall of a short cylinder (front half only) between two heights.
+      const wall = (r, yBot, yTop) => {
+        ctx.beginPath();
+        ctx.ellipse(cx, yBot, r, r * k, 0, 0, Math.PI);
+        ctx.lineTo(cx - r, yTop);
+        ctx.ellipse(cx, yTop, r, r * k, 0, Math.PI, 0, true);
+        ctx.closePath();
+      };
 
       ctx.save();
-      // Contact shadow, a ring of surf and a stone plinth in two steps.
+      // Contact shadow and a stone foundation in two courses.
       ctx.save();
       ctx.translate(cx, by);
       ctx.scale(1, k);
-      glow(ctx, 0, 0, baseR * 2.8, [[0, 'rgba(0,0,0,' + P.shadow * 0.8 + ')'], [1, 'rgba(0,0,0,0)']]);
+      glow(ctx, 0, 0, baseR * 2.6, [[0, 'rgba(0,0,0,' + P.shadow * 0.8 + ')'], [1, 'rgba(0,0,0,0)']]);
       ctx.restore();
-      const surf = reduced.matches ? 0 : Math.sin(now * 0.0024) * 0.06;
-      ctx.beginPath();
-      ctx.ellipse(cx, by, baseR * (2.15 + surf), baseR * (2.15 + surf) * k, 0, 0, TAU);
-      ctx.strokeStyle = rgba(P.hot, 0.28);
-      ctx.lineWidth = 1.3;
-      ctx.stroke();
-      ctx.lineWidth = 1;
-      for (const [r, lift, fill, line] of [[1.9, 0, P.plinth[0], 0.5], [1.42, 3, P.plinth[1], 0.4]]) {
-        ctx.beginPath();
-        ctx.ellipse(cx, by - lift, baseR * r, baseR * r * k, 0, 0, TAU);
+      const course = baseR * 0.22;
+      let top = by;
+      for (const [r, fill] of [[1.75, P.plinth[0]], [1.3, P.plinth[1]]]) {
+        wall(baseR * r, top, top - course);
         ctx.fillStyle = fill;
         ctx.fill();
-        ctx.strokeStyle = rgba(P.brassInk, line);
+        ctx.fillStyle = 'rgba(0,0,0,.3)';
+        ctx.fill();
+        top -= course;
+        ctx.beginPath();
+        ctx.ellipse(cx, top, baseR * r, baseR * r * k, 0, 0, TAU);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,.35)';
         ctx.stroke();
       }
 
-      // Shaft: a tapered cylinder with red and white bands.
+      // Shaft: a tapered masonry cylinder with red and white bands.
+      const sb = top, span = sb - gy;
       ctx.save();
       ctx.beginPath();
-      ctx.moveTo(cx + baseR, by - 3);
-      ctx.ellipse(cx, by - 3, baseR, baseR * k, 0, 0, Math.PI);
+      ctx.moveTo(cx + baseR, sb);
+      ctx.ellipse(cx, sb, baseR, baseR * k, 0, 0, Math.PI);
       ctx.lineTo(cx - topR, gy);
       ctx.lineTo(cx + topR, gy);
       ctx.closePath();
       ctx.clip();
-      ctx.fillStyle = '#f3ead9';
-      ctx.fillRect(cx - baseR * 1.2, gy - 2, baseR * 2.4, by - gy + baseR);
-      const bands = 6, span = by - 3 - gy;
+      ctx.fillStyle = '#eee6d6';
+      ctx.fillRect(cx - baseR * 1.2, gy - 2, baseR * 2.4, span + baseR);
+      // Band edges follow the cylinder's own curvature at their height.
+      const radiusAt = (y) => topR + ((baseR - topR) * (y - gy)) / span;
+      const bands = 7;
       for (let i = 1; i < bands; i += 2) {
-        const yTop = gy + (span * i) / bands, yBot = gy + (span * (i + 1)) / bands, r = baseR * 1.3;
+        const yTop = gy + (span * i) / bands, yBot = gy + (span * (i + 1)) / bands;
+        const rt = radiusAt(yTop) + 0.5, rb = radiusAt(yBot) + 0.5;
         ctx.beginPath();
-        ctx.ellipse(cx, yBot, r, r * k * 0.5, 0, 0, Math.PI);
-        ctx.lineTo(cx - r, yTop);
-        ctx.ellipse(cx, yTop, r, r * k * 0.5, 0, Math.PI, 0, true);
+        ctx.ellipse(cx, yBot, rb, rb * k, 0, 0, Math.PI);
+        ctx.lineTo(cx - rt, yTop);
+        ctx.ellipse(cx, yTop, rt, rt * k, 0, Math.PI, 0, true);
         ctx.closePath();
-        ctx.fillStyle = '#b63c35';
+        ctx.fillStyle = '#a8352f';
         ctx.fill();
       }
+      // Small dark windows and an arched door at the foot.
+      for (const at of [0.3, 0.62]) {
+        const wy = gy + span * at, rr = radiusAt(wy), ww = Math.max(1.6, rr * 0.2), wh = Math.max(2.6, span * 0.06);
+        const wx = cx - rr * 0.18 - ww / 2;
+        ctx.fillStyle = '#2b2420';
+        ctx.fillRect(wx, wy, ww, wh);
+        ctx.fillStyle = 'rgba(255,196,120,.32)';
+        ctx.fillRect(wx, wy + wh * 0.45, ww, wh * 0.55);
+      }
+      const dw = Math.max(3, baseR * 0.34), dh = Math.max(5, span * 0.12), doorX = cx - baseR * 0.14;
+      const doorY = sb + baseR * k * 0.98;
+      ctx.beginPath();
+      ctx.moveTo(doorX - dw / 2, doorY);
+      ctx.lineTo(doorX - dw / 2, doorY - dh + dw / 2);
+      ctx.arc(doorX, doorY - dh + dw / 2, dw / 2, Math.PI, 0);
+      ctx.lineTo(doorX + dw / 2, doorY);
+      ctx.closePath();
+      ctx.fillStyle = '#2a201a';
+      ctx.fill();
+      // Round shading: moonlit from the left, falling into shadow on the right.
       const shading = ctx.createLinearGradient(cx - baseR, 0, cx + baseR, 0);
       shading.addColorStop(0, P.shaft[0]);
-      shading.addColorStop(0.3, 'rgba(255,255,255,.08)');
-      shading.addColorStop(0.44, 'rgba(255,255,255,.2)');
-      shading.addColorStop(0.62, 'rgba(0,0,0,0)');
+      shading.addColorStop(0.28, 'rgba(255,255,255,.06)');
+      shading.addColorStop(0.42, 'rgba(255,255,255,.16)');
+      shading.addColorStop(0.62, 'rgba(0,0,0,.05)');
       shading.addColorStop(1, P.shaft[1]);
       ctx.fillStyle = shading;
-      ctx.fillRect(cx - baseR * 1.2, gy - 2, baseR * 2.4, by - gy + baseR);
-      // Two warm windows.
-      for (const at of [0.3, 0.66]) {
-        const wy = gy + span * at, ww = Math.max(1.6, topR * 0.22), wh = Math.max(3, span * 0.07);
-        ctx.fillStyle = 'rgba(255,214,140,.9)';
-        ctx.fillRect(cx - ww / 2 - topR * 0.12, wy, ww, wh);
-      }
+      ctx.fillRect(cx - baseR * 1.2, gy - 2, baseR * 2.4, span + baseR);
+      // Warm spill from the lantern on the top of the shaft.
+      const spill = ctx.createLinearGradient(0, gy, 0, gy + span * 0.35);
+      spill.addColorStop(0, 'rgba(255,200,130,' + (0.22 * flash).toFixed(3) + ')');
+      spill.addColorStop(1, 'rgba(255,200,130,0)');
+      ctx.fillStyle = spill;
+      ctx.fillRect(cx - baseR * 1.2, gy - 2, baseR * 2.4, span * 0.35 + 2);
       ctx.restore();
 
-      // Gallery deck and railing.
-      const gr = topR * 1.5;
-      ctx.beginPath();
-      ctx.ellipse(cx, gy + 2, gr, gr * k, 0, 0, TAU);
-      ctx.fillStyle = '#3a2c1d';
+      // Iron gallery: walkway, then the back half of the railing.
+      const gr = topR * 1.45, slab = Math.max(1.5, baseR * 0.12);
+      const railH = Math.max(3, (g0 - g1) * 0.4);
+      wall(gr, gy + slab, gy);
+      ctx.fillStyle = '#141618';
       ctx.fill();
-      const plate = ctx.createLinearGradient(cx - gr, 0, cx + gr, 0);
-      plate.addColorStop(0, '#6e5232');
-      plate.addColorStop(0.45, '#e2bf85');
-      plate.addColorStop(1, '#5c4429');
       ctx.beginPath();
       ctx.ellipse(cx, gy, gr, gr * k, 0, 0, TAU);
-      ctx.fillStyle = plate;
+      ctx.fillStyle = gradient(ctx.createLinearGradient(cx - gr, 0, cx + gr, 0), ['#24282b', '#4b5154', '#1b1e20']);
       ctx.fill();
-      const railH = Math.max(3, (gy - g1) * 0.32);
-      ctx.strokeStyle = 'rgba(236,206,156,.85)';
-      for (let i = 0; i <= 6; i++) {
-        const a = (i / 6) * Math.PI, px = cx + Math.cos(a) * gr * 0.94, py = gy + Math.sin(a) * gr * k * 0.94;
-        path([[px, py], [px, py - railH]]);
+      const rail = (from, to, color) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 0.9;
+        for (let i = 0; i <= 8; i++) {
+          const a = from + ((to - from) * i) / 8;
+          const px = cx + Math.cos(a) * gr * 0.95, py = gy + Math.sin(a) * gr * k * 0.95;
+          path([[px, py], [px, py - railH]]);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.ellipse(cx, gy - railH, gr * 0.95, gr * k * 0.95, 0, from, to);
+        ctx.stroke();
+        ctx.lineWidth = 1;
+      };
+      rail(Math.PI, TAU, 'rgba(62,67,71,.9)');
+
+      // Lantern room: the light lives inside the glass, behind dark iron astragals.
+      const gw = topR * 1.25, gh = g0 - g1;
+      ctx.fillStyle = '#1c1f22';
+      ctx.fillRect(cx - gw / 2, g0, gw, gy - g0 + 1);
+      ctx.save();
+      ctx.globalCompositeOperation = P.blend;
+      glow(ctx, cx, ly, gw * (1.5 + facing ** 3 * 1.2), [[0, rgba(P.hot, 0.32 * flash)], [0.5, rgba(P.warm, 0.1 * flash)], [1, rgba(P.warm, 0)]]);
+      ctx.restore();
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(cx - gw / 2, g1, gw, gh);
+      ctx.clip();
+      ctx.fillStyle = '#1b2528';
+      ctx.fillRect(cx - gw / 2, g1, gw, gh);
+      glow(ctx, cx, ly, gw * 0.85, [[0, 'rgba(255,251,236,1)'], [0.3, rgba('255,222,160', 0.92 * flash)], [1, rgba('255,170,80', 0.3 * flash)]]);
+      // The lens flashes on the side the beam is pointing.
+      ctx.fillStyle = rgba('255,255,255', 0.2 + facing * 0.6);
+      ctx.fillRect(cx + Math.cos(scan) * gw * 0.36 - gw * 0.07, g1, gw * 0.14, gh);
+      ctx.strokeStyle = 'rgba(20,22,24,.92)';
+      for (let i = 0; i < 8; i++) {
+        const a = ((i + 0.5) * TAU) / 8;
+        if (Math.sin(a) <= 0) continue;
+        const x = cx + Math.cos(a) * gw * 0.5;
+        path([[x, g1], [x, g0]]);
         ctx.stroke();
       }
-      ctx.beginPath();
-      ctx.ellipse(cx, gy - railH, gr * 0.94, gr * k * 0.94, 0, 0, Math.PI);
+      path([[cx - gw / 2, g1 + gh * 0.5], [cx + gw / 2, g1 + gh * 0.5]]);
+      ctx.strokeStyle = 'rgba(20,22,24,.5)';
       ctx.stroke();
-
-      // Lantern room: glass, glowing lamp, mullions and a lens glint that follows the beam.
-      const gw = topR * 1.32;
-      ctx.fillStyle = '#16252b';
-      ctx.fillRect(cx - gw / 2, g1, gw, g0 - g1);
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(cx - gw / 2, g1, gw, g0 - g1);
-      ctx.clip();
-      glow(ctx, cx, (g0 + g1) / 2, gw, [[0, 'rgba(255,250,230,1)'], [0.35, 'rgba(255,214,140,.85)'], [1, 'rgba(255,170,80,.2)']]);
-      const glintX = cx + Math.cos(scan) * gw * 0.42;
-      ctx.fillStyle = rgba('255,255,255', 0.35 + facing * 0.6);
-      ctx.fillRect(glintX - 1.2, g1, 2.4, g0 - g1);
       ctx.restore();
-      ctx.strokeStyle = 'rgba(60,44,28,.85)';
-      for (const f of [-0.17, 0.17]) {
-        path([[cx + gw * f, g1], [cx + gw * f, g0]]);
-        ctx.stroke();
-      }
-      ctx.strokeStyle = '#c69d64';
-      ctx.lineWidth = 1.2;
-      ctx.strokeRect(cx - gw / 2, g1, gw, g0 - g1);
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(cx - gw / 2 + 1, g1 + 1, gw - 2, g0 - g1 - 2);
-      ctx.clip();
-      ctx.fillStyle = 'rgba(190,235,244,.13)';
-      ctx.beginPath();
-      ctx.moveTo(cx - gw * 0.42, g1);
-      ctx.lineTo(cx - gw * 0.08, g1);
-      ctx.lineTo(cx - gw * 0.28, g0);
-      ctx.lineTo(cx - gw * 0.42, g0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
+      ctx.strokeStyle = '#26292c';
+      ctx.strokeRect(cx - gw / 2, g1, gw, gh);
 
-      // Copper dome, brim and finial.
+      // Dark roof with a ventilator ball and lightning rod, rim-lit by the lamp below.
       ctx.beginPath();
-      ctx.ellipse(cx, g1, gw * 0.74, Math.max(2, gw * 0.74 * k * 0.6), 0, 0, TAU);
-      ctx.fillStyle = '#28504b';
+      ctx.ellipse(cx, g1, gw * 0.68, Math.max(1.5, gw * 0.68 * k * 0.6), 0, 0, TAU);
+      ctx.fillStyle = '#141719';
       ctx.fill();
       ctx.beginPath();
-      ctx.ellipse(cx, g1, gw * 0.62, g1 - dy, 0, Math.PI, TAU);
+      ctx.ellipse(cx, g1, gw * 0.56, g1 - dy, 0, Math.PI, TAU);
       ctx.closePath();
-      const dome = ctx.createLinearGradient(cx - gw * 0.62, 0, cx + gw * 0.62, 0);
-      dome.addColorStop(0, '#173733');
-      dome.addColorStop(0.38, '#5aa196');
-      dome.addColorStop(0.6, '#2f6760');
-      dome.addColorStop(1, '#11292a');
-      ctx.fillStyle = dome;
+      ctx.fillStyle = gradient(ctx.createLinearGradient(cx - gw * 0.56, 0, cx + gw * 0.56, 0), ['#101314', '#3e4747', '#1d2324', '#0b0d0e']);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(214,180,124,.7)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = rgba('255,214,160', 0.3 * flash);
       ctx.stroke();
       path([[cx, dy], [cx, ty]]);
-      ctx.strokeStyle = '#dcbb82';
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = '#3a3f42';
       ctx.stroke();
-      ctx.fillStyle = '#ffe2a8';
       ctx.beginPath();
-      ctx.arc(cx, ty, 1.7, 0, TAU);
+      ctx.arc(cx, dy - 1, Math.max(1.4, gw * 0.1), 0, TAU);
+      ctx.fillStyle = '#23282a';
       ctx.fill();
+
+      // Front half of the railing passes in front of the lantern base.
+      rail(0, Math.PI, 'rgba(118,124,128,.95)');
       ctx.restore();
     }
 
-    function drawLink(node, now, fresh) {
-      const [lx, ly] = project(0, 0, T_LAMP);
-      const nx = node.x, ny = node.y;
-      const cx = (lx + nx) / 2, cy = Math.min(ly, ny) - height * 0.1 - Math.abs(nx - lx) * 0.08;
-      const curve = () => { ctx.beginPath(); ctx.moveTo(lx, ly); ctx.quadraticCurveTo(cx, cy, nx, ny); };
-      ctx.save();
-      ctx.globalCompositeOperation = P.blend;
-      curve();
-      ctx.strokeStyle = rgba(P.link, fresh ? 0.24 : 0.13);
-      ctx.lineWidth = 6;
-      ctx.stroke();
-      curve();
-      ctx.setLineDash([3, 6]);
-      ctx.lineDashOffset = reduced.matches ? 0 : -(now * 0.04) % 9;
-      ctx.strokeStyle = rgba(P.link, 0.88);
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.setLineDash([]);
-      if (!reduced.matches) {
-        // A photon travelling the arc, tinted with the project's own colour.
-        const since = Number.isFinite(pulseStart) ? now - pulseStart : now;
-        const t = ((since % 1500) + 1500) % 1500 / 1500, u = 1 - t;
-        const px = u * u * lx + 2 * u * t * cx + t * t * nx, py = u * u * ly + 2 * u * t * cy + t * t * ny;
-        glow(ctx, px, py, 10, [[0, 'hsla(' + hue + ',90%,72%,.95)'], [0.4, 'hsla(' + hue + ',90%,62%,.35)'], [1, 'hsla(' + hue + ',90%,55%,0)']]);
-        ctx.fillStyle = '#fffaf0';
-        ctx.beginPath();
-        ctx.arc(px, py, 1.8, 0, TAU);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    function drawBeam(facing) {
+    // Beam cones at lamp height. side > 0 draws the half facing the viewer, side < 0 the half
+    // behind the tower (drawn before it, so the tower hides it).
+    function drawBeam(facing, side) {
       const [lx, ly] = project(0, 0, T_LAMP);
       ctx.save();
       ctx.globalCompositeOperation = P.blend;
-      // Main beam: nested cones fake soft volumetric edges; the far end fades into the night.
+      // Nested cones fake soft volumetric edges; the far end fades into the night.
       const cone = (angle, spread, alpha, reach) => {
+        if (Math.sin(angle) >= 0 !== side > 0) return;
         const [fx, fy] = polar(reach, angle, T_LAMP);
         const g = ctx.createLinearGradient(lx, ly, fx, fy);
         g.addColorStop(0, rgba(P.hot, alpha));
@@ -638,38 +551,6 @@
       [[0.2, 0.035], [0.14, 0.05], [0.09, 0.07], [0.05, 0.09], [0.022, 0.14]].forEach(([s, a]) => cone(scan, s, a * gain, 2.5));
       // Fainter counter-beam from the lens's opposite face.
       [[0.1, 0.03], [0.045, 0.05]].forEach(([s, a]) => cone(scan + Math.PI, s, a * P.beamGain, 1.7));
-      ctx.restore();
-    }
-
-    function drawLamp(now, facing) {
-      const [lx, ly] = project(0, 0, T_LAMP);
-      ctx.save();
-      ctx.globalCompositeOperation = P.blend;
-      const pulse = reduced.matches ? 1 : 1 + Math.sin(now * 0.0034) * 0.1;
-      const r = clamp(width * 0.05, 22, 44) * pulse * (1 + facing ** 3 * 0.9);
-      glow(ctx, lx, ly, r, [[0, 'rgba(255,252,238,.95)'], [0.22, 'rgba(255,214,150,.6)'], [0.6, 'rgba(255,190,110,.12)'], [1, 'rgba(255,190,110,0)']]);
-      // Anamorphic flare when the beam swings toward the viewer.
-      const f = facing ** 4;
-      if (f > 0.01) {
-        ctx.save();
-        ctx.translate(lx, ly);
-        ctx.scale(1, 0.05);
-        glow(ctx, 0, 0, width * 0.34 * f, [[0, rgba('255,236,190', 0.7 * f)], [1, 'rgba(255,236,190,0)']]);
-        ctx.restore();
-        for (let i = 0; i < 6; i++) {
-          const a = (i * Math.PI) / 3 + now * 0.0002, len = r * 1.3 * f;
-          const g = ctx.createLinearGradient(lx, ly, lx + Math.cos(a) * len, ly + Math.sin(a) * len);
-          g.addColorStop(0, rgba('255,240,210', 0.5 * f));
-          g.addColorStop(1, 'rgba(255,240,210,0)');
-          path([[lx, ly], [lx + Math.cos(a) * len, ly + Math.sin(a) * len]]);
-          ctx.strokeStyle = g;
-          ctx.stroke();
-        }
-      }
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(lx, ly, clamp(width * 0.005, 2.4, 4.5), 0, TAU);
-      ctx.fill();
       ctx.restore();
     }
 
@@ -688,7 +569,6 @@
         phase = (phase + orbitVel * dt) % TAU;
         orbitVel *= Math.pow(0.92, dt / 16.6);
       } else if (rotating) phase = (phase + dt * 0.000105) % TAU;
-      if (rotating) astrolabe = (astrolabe - dt * 0.00007) % TAU;
 
       // Pointer parallax eases in and out.
       const ease = still ? 1 : 1 - Math.exp(-dt / 220);
@@ -720,10 +600,6 @@
       scan = ((scan % TAU) + TAU) % TAU;
       const facing = Math.max(0, Math.sin(scan));
 
-      if (live && now >= nextRipple) {
-        if (nextRipple) ripples.push({ t0: now, strength: 0.42 });
-        nextRipple = now + 3400;
-      }
       for (const node of nodes) {
         const off = Math.abs(turn(node.heading, scan));
         node.lit = off < 0.36 ? 1 - off / 0.36 : 0;
@@ -736,15 +612,13 @@
       ctx.drawImage(deckCanvas, 0, 0, width, height);
       drawFloorLight();
       drawDeckLife(now, dt, rotating);
-      drawAtmosphere(now, facing);
 
       const ordered = [...nodes].sort((a, b) => a.near - b.near);
       for (const node of ordered) if (node.near < 0) drawStem(node, node.index === selected, now);
+      drawBeam(facing, -1);
       drawTower(now, facing);
       for (const node of ordered) if (node.near >= 0) drawStem(node, node.index === selected, now);
-      if (nodes[selected]) drawLink(nodes[selected], now, now - pulseStart < 900);
-      drawBeam(facing);
-      drawLamp(now, facing);
+      drawBeam(facing, 1);
 
       const labelWidths = nodes.map((node) => node.button.offsetWidth * 0.5);
       for (const node of ordered) {
@@ -873,12 +747,10 @@
     mediaChanged();
 
     return {
-      select(index, color, motion) {
+      select(index, _color, motion) {
         selected = index;
-        hue = color;
         if (motion && !reduced.matches) {
           const now = performance.now();
-          pulseStart = now;
           lockUntil = now + 2600;
           ripples.push({ t0: now, strength: 0.9 });
         }
