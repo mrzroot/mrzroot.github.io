@@ -622,6 +622,10 @@
     function drawBeam(facing) {
       const [lx, ly] = project(0, 0, T_LAMP);
       ctx.save();
+      // Keep the volumetric beam inside the observatory deck.
+      path(arc(DECK, 0, TAU, TOP, 96));
+      ctx.closePath();
+      ctx.clip();
       ctx.globalCompositeOperation = P.blend;
       // Main beam: nested cones fake soft volumetric edges; the far end fades into the night.
       const cone = (angle, spread, alpha, reach) => {
