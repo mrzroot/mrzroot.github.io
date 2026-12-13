@@ -294,6 +294,7 @@
         }
       }
       // Keep the sky clean. The lighthouse beam is the only long light trail.
+    }
 
     function drawFloorLight() {
       ctx.save();
