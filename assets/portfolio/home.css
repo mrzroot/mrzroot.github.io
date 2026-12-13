@@ -155,3 +155,25 @@ html[data-theme=light] .atlas-map.has-radar .atlas-point[aria-pressed=true] .atl
 .atlas-map.has-radar .atlas-point-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .atlas-map.has-radar:not(.radar-ready) .atlas-points{visibility:hidden}
 @media(max-width:45rem){.atlas-map.has-radar{height:clamp(315px,88vw,440px)}.atlas-map.has-radar .atlas-point{min-width:3.9rem;padding:.28rem .52rem;gap:.23rem}}
+
+/* Give the lighthouse a quiet, cinematic halo without competing with the orbit labels. */
+.pf-mark .mrz-object::after{
+  content:'';
+  position:absolute;
+  z-index:1;
+  inset:8% 14%;
+  pointer-events:none;
+  border:1px solid rgba(255,220,160,.2);
+  border-radius:50%;
+  background:radial-gradient(ellipse at 50% 54%,rgba(255,220,160,.2),rgba(56,189,248,.08) 34%,transparent 68%);
+  mix-blend-mode:screen;
+  opacity:.72;
+  animation:pf-lighthouse-breathe 4.8s ease-in-out infinite;
+}
+@keyframes pf-lighthouse-breathe{
+  0%,100%{opacity:.48;transform:scale(.97)}
+  50%{opacity:.82;transform:scale(1.03)}
+}
+@media(prefers-reduced-motion:reduce){
+  .pf-mark .mrz-object::after{animation:none}
+}
