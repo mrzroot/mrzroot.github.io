@@ -402,7 +402,6 @@
       const [cx, cy] = project(0, 0, T_LAMP);
       const k = squash();
       const baseY = project(0, 0, T_BASE)[1];
-      const tipY = project(0, 0, T_TIP)[1];
       const pulse = reduced.matches ? 1 : 1 + Math.sin(now * 0.0026) * 0.06;
       ctx.save();
       ctx.globalCompositeOperation = P.blend;
@@ -417,10 +416,10 @@
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.restore();
-      // Small lens rings rotate with the beacon and add a glass-like glint.
+      // Small lens rings rotate with the beacon and add a glass-like glint (scene units).
       for (let i = 0; i < 3; i++) {
-        const a = now * 0.0008 * (i % 2 ? -1 : 1) + i * TAU / 3;
-        const r = width * (0.025 + i * 0.012);
+        const a = (reduced.matches ? 0 : now * 0.0008 * (i % 2 ? -1 : 1)) + (i * TAU) / 3;
+        const r = 0.07 + i * 0.034;
         path(arc(r, a, a + Math.PI * 0.62, T_LAMP, 18));
         ctx.strokeStyle = rgba(P.hot, (0.28 - i * 0.06) * (0.7 + facing * 0.3));
         ctx.lineWidth = i === 0 ? 1.2 : 0.8;
@@ -622,10 +621,6 @@
     function drawBeam(facing) {
       const [lx, ly] = project(0, 0, T_LAMP);
       ctx.save();
-      // Keep the volumetric beam inside the observatory deck.
-      path(arc(DECK, 0, TAU, TOP, 96));
-      ctx.closePath();
-      ctx.clip();
       ctx.globalCompositeOperation = P.blend;
       // Main beam: nested cones fake soft volumetric edges; the far end fades into the night.
       const cone = (angle, spread, alpha, reach) => {
@@ -640,10 +635,9 @@
         ctx.fill();
       };
       const gain = P.beamGain * (1 + facing * 0.5);
-      // Long cone edges create artificial lines on the atlas. The deck reflection carries the beam.
+      [[0.2, 0.035], [0.14, 0.05], [0.09, 0.07], [0.05, 0.09], [0.022, 0.14]].forEach(([s, a]) => cone(scan, s, a * gain, 2.5));
       // Fainter counter-beam from the lens's opposite face.
-
-      // The volumetric cones provide the beam edge without a hard artificial line.
+      [[0.1, 0.03], [0.045, 0.05]].forEach(([s, a]) => cone(scan + Math.PI, s, a * P.beamGain, 1.7));
       ctx.restore();
     }
 
