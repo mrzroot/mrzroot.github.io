@@ -639,14 +639,7 @@
       [[0.2, 0.035], [0.14, 0.05], [0.09, 0.07], [0.05, 0.09], [0.022, 0.14]].forEach(([s, a]) => cone(scan, s, a * gain, 2.5));
       // Fainter counter-beam from the lens's opposite face.
       [[0.1, 0.03], [0.045, 0.05]].forEach(([s, a]) => cone(scan + Math.PI, s, a * P.beamGain, 1.7));
-      const [ex, ey] = polar(1.35, scan, T_LAMP);
-      const edge = ctx.createLinearGradient(lx, ly, ex, ey);
-      edge.addColorStop(0, rgba(P.hot, 0.38 * P.beamGain));
-      edge.addColorStop(1, rgba(P.hot, 0));
-      path([[lx, ly], [ex, ey]]);
-      ctx.strokeStyle = edge;
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
+      // The volumetric cones provide the beam edge without a hard artificial line.
       ctx.restore();
     }
 
