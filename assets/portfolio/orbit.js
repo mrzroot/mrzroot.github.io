@@ -9,7 +9,7 @@
   // Deck geometry in scene units (radius 1 = the ring the projects ride on).
   const DECK = 1.22, TOP = -0.08, BASE = -0.2, FLOOR = -0.077;
   // Lighthouse heights.
-  const T_BASE = -0.04, T_GALLERY = 0.38, T_GLASS = 0.4, T_LAMP = 0.475, T_ROOF = 0.55, T_DOME = 0.63, T_TIP = 0.7;
+  const T_BASE = -0.04, T_GALLERY = 0.4, T_GLASS = 0.43, T_LAMP = 0.51, T_ROOF = 0.59, T_DOME = 0.68, T_TIP = 0.77;
 
   // Midnight observatory (dark) and daylight chart (light). Light mode paints with normal blending,
   // because additive light disappears on a pale background.
@@ -337,6 +337,23 @@
     }
 
     function drawDeckLife(now, dt, rotating) {
+      // A rotating instrument ring gives the lighthouse a stronger navigational centre.
+      const spin = now * 0.00022;
+      ctx.save();
+      ctx.globalCompositeOperation = P.blend;
+      for (const [radius, alpha] of [[0.34, 0.28], [0.56, 0.2], [0.78, 0.14]]) {
+        path(arc(radius, spin * (radius < 0.5 ? 1 : -0.65), spin * (radius < 0.5 ? 1 : -0.65) + Math.PI * (radius < 0.5 ? 1.35 : 0.72), FLOOR, 28));
+        ctx.strokeStyle = rgba(P.warm, alpha);
+        ctx.lineWidth = radius < 0.5 ? 1.3 : 1;
+        ctx.stroke();
+      }
+      for (let i = 0; i < 12; i++) {
+        const a = spin * 0.7 + (i * TAU) / 12;
+        const [px, py] = polar(0.92, a, FLOOR);
+        glow(ctx, px, py, i % 3 === 0 ? 5 : 3, [[0, rgba(P.hot, i % 3 === 0 ? 0.62 : 0.3)], [1, rgba(P.hot, 0)]]);
+      }
+      ctx.restore();
+
       // Sonar ripples spreading over the deck.
       for (let i = ripples.length - 1; i >= 0; i--) {
         const p = (now - ripples[i].t0) / 2800;
@@ -407,7 +424,7 @@
       const by = project(0, 0, T_BASE)[1], gy = project(0, 0, T_GALLERY)[1];
       const g0 = project(0, 0, T_GLASS)[1], g1 = project(0, 0, T_ROOF)[1];
       const dy = project(0, 0, T_DOME)[1], ty = project(0, 0, T_TIP)[1];
-      const baseR = clamp(width * 0.034, 12, 25), topR = baseR * 0.6;
+      const baseR = clamp(width * 0.038, 14, 28), topR = baseR * 0.6;
 
       ctx.save();
       // Contact shadow, a ring of surf and a stone plinth in two steps.
