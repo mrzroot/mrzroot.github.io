@@ -640,9 +640,9 @@
         ctx.fill();
       };
       const gain = P.beamGain * (1 + facing * 0.5);
-      [[0.2, 0.035], [0.14, 0.05], [0.09, 0.07], [0.05, 0.09], [0.022, 0.14]].forEach(([s, a]) => cone(scan, s, a * gain, 2.5));
+      // Long cone edges create artificial lines on the atlas. The deck reflection carries the beam.
       // Fainter counter-beam from the lens's opposite face.
-      [[0.1, 0.03], [0.045, 0.05]].forEach(([s, a]) => cone(scan + Math.PI, s, a * P.beamGain, 1.7));
+
       // The volumetric cones provide the beam edge without a hard artificial line.
       ctx.restore();
     }
