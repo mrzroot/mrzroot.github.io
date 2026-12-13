@@ -418,6 +418,44 @@
       }
     }
 
+    function drawAtmosphere(now, facing) {
+      const [cx, cy] = project(0, 0, T_LAMP);
+      const k = squash();
+      const baseY = project(0, 0, T_BASE)[1];
+      const tipY = project(0, 0, T_TIP)[1];
+      const pulse = reduced.matches ? 1 : 1 + Math.sin(now * 0.0026) * 0.06;
+      ctx.save();
+      ctx.globalCompositeOperation = P.blend;
+      // A soft vertical haze makes the lamp feel embedded in night air.
+      const haze = ctx.createLinearGradient(cx, tipY, cx, baseY);
+      haze.addColorStop(0, rgba(P.hot, 0));
+      haze.addColorStop(0.45, rgba(P.warm, 0.06 * pulse));
+      haze.addColorStop(0.78, rgba(P.warm, 0.12 * pulse));
+      haze.addColorStop(1, rgba(P.warm, 0));
+      ctx.fillStyle = haze;
+      ctx.fillRect(cx - width * 0.12, tipY, width * 0.24, baseY - tipY);
+      glow(ctx, cx, cy, width * 0.09 * pulse, [[0, rgba(P.hot, 0.24)], [0.45, rgba(P.warm, 0.1)], [1, rgba(P.warm, 0)]]);
+      ctx.save();
+      ctx.translate(cx, baseY);
+      ctx.scale(1, k);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, width * 0.075, width * 0.022, 0, 0, TAU);
+      ctx.strokeStyle = rgba(P.hot, 0.25 * pulse);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+      // Small lens rings rotate with the beacon and add a glass-like glint.
+      for (let i = 0; i < 3; i++) {
+        const a = now * 0.0008 * (i % 2 ? -1 : 1) + i * TAU / 3;
+        const r = width * (0.025 + i * 0.012);
+        path(arc(r, a, a + Math.PI * 0.62, T_LAMP, 18));
+        ctx.strokeStyle = rgba(P.hot, (0.28 - i * 0.06) * (0.7 + facing * 0.3));
+        ctx.lineWidth = i === 0 ? 1.2 : 0.8;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     function drawTower(now, facing) {
       const k = squash();
       const cx = width * 0.5;
@@ -533,6 +571,19 @@
       ctx.strokeStyle = '#c69d64';
       ctx.lineWidth = 1.2;
       ctx.strokeRect(cx - gw / 2, g1, gw, g0 - g1);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(cx - gw / 2 + 1, g1 + 1, gw - 2, g0 - g1 - 2);
+      ctx.clip();
+      ctx.fillStyle = 'rgba(190,235,244,.13)';
+      ctx.beginPath();
+      ctx.moveTo(cx - gw * 0.42, g1);
+      ctx.lineTo(cx - gw * 0.08, g1);
+      ctx.lineTo(cx - gw * 0.28, g0);
+      ctx.lineTo(cx - gw * 0.42, g0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
 
       // Copper dome, brim and finial.
       ctx.beginPath();
@@ -721,6 +772,7 @@
       ctx.drawImage(deckCanvas, 0, 0, width, height);
       drawFloorLight();
       drawDeckLife(now, dt, rotating);
+      drawAtmosphere(now, facing);
 
       const ordered = [...nodes].sort((a, b) => a.near - b.near);
       for (const node of ordered) if (node.near < 0) drawStem(node, node.index === selected, now);
