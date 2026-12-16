@@ -1,2 +1,564 @@
-/*! © 2026 Mohammadreza Zare (mrzroot). All rights reserved. Unauthorized copying or reuse of this code is prohibited. */
-function _0x3cb7(_0x2dc908,_0x19fe5c){_0x2dc908=_0x2dc908-0xd2;const _0x54f8c3=_0x54f8();let _0x3cb777=_0x54f8c3[_0x2dc908];if(_0x3cb7['WqDtMY']===undefined){var _0x1be2c0=function(_0x326639){const _0x163a25='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x575c0f='',_0x121a23='';for(let _0x1e59e7=0x0,_0x2a688a,_0x1bb2d2,_0x3f0084=0x0;_0x1bb2d2=_0x326639['charAt'](_0x3f0084++);~_0x1bb2d2&&(_0x2a688a=_0x1e59e7%0x4?_0x2a688a*0x40+_0x1bb2d2:_0x1bb2d2,_0x1e59e7++%0x4)?_0x575c0f+=String['fromCharCode'](0xff&_0x2a688a>>(-0x2*_0x1e59e7&0x6)):0x0){_0x1bb2d2=_0x163a25['indexOf'](_0x1bb2d2);}for(let _0x360cf5=0x0,_0x2ec1d7=_0x575c0f['length'];_0x360cf5<_0x2ec1d7;_0x360cf5++){_0x121a23+='%'+('00'+_0x575c0f['charCodeAt'](_0x360cf5)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x121a23);};_0x3cb7['EUswak']=_0x1be2c0,_0x3cb7['ZFVlaV']={},_0x3cb7['WqDtMY']=!![];}const _0x44ffbf=_0x54f8c3[0x0],_0x15fd4c=_0x2dc908+_0x44ffbf,_0x90d08=_0x3cb7['ZFVlaV'][_0x15fd4c];return!_0x90d08?(_0x3cb777=_0x3cb7['EUswak'](_0x3cb777),_0x3cb7['ZFVlaV'][_0x15fd4c]=_0x3cb777):_0x3cb777=_0x90d08,_0x3cb777;}function _0x54f8(){const _0x49e1d1=['tgLNAhrOB3vZzsbZy2vUzsb0Aw1L','iZK3y2fMzG','zhvZAW','Aw1Hz2uVC3zNk3HTBa','AgfZ','Dg9mB2nHBgvtDhjPBMC','uM91z2GGD2f0zxi','zw50CMLLCW','q292zxiGDw5HDMfPBgfIBgu','B25JAgfUz2u','ywrKrxzLBNrmAxn0zw5LCG','Dgv4Da','odGYntKZz0TyCwjJ','y2XHC3nmAxn0','Aw5JBhvKzxm','q2XVC2u','zgLHBg9N','lJa3nq','zgf0ys10AgvTzq','Aw5Zzxj0qMvMB3jL','y2XVC2u','y2XPCc1WyxrO','AhjLzG','w2LKxq','AxngAw5PDgu','Aw5Uzxjive1m','2yxzInISinI32kJBJnI524W','yxr0ywnOu2HHzg93','lMnVyxn0lwjVDhrVBq','i2vLnZmYmG','CgXHEvn0yxrL','ogL0zgzkDq','DgHLBG','B3bHy2L0Eq','iZu0mJaZyW','sw50zxjZzwn0Aw9Ut2jZzxj2zxi','zgf0ys1Zzwe','B3bLBG','2lpyP9I52kOG2lhzInIY','zgfYAW','pgrPDIbJBgfZCZ0IC2HVCMuTC2nYzwvUiJ48l2rPDJ48zgL2ignSyxnZpsjZAg9Yzs1OzwfKiJ48C3rYB25NigLKpsjZAg9Yzs1Uyw1LiJ48l3n0CM9UzZ48yNv0Dg9Uihr5Cgu9iMj1DhrVBIiGy2XHC3m9iNnOB3jLlwnSB3nLiIbHDxrVzM9JDxm+W5C8l2j1DhrVBJ48l2rPDJ48zgL2ignSyxnZpsjZAg9Yzs1JB250CM9SCYi+pgrPDIbJBgfZCZ0IC2HVCMuTDgLTzsi+pg91Dhb1DcbKAxi9iMX0CIi+pc9VDxrWDxq+pgLUChv0ihr5Cgu9iNjHBMDLiIbTAw49iJaIig1HEd0ImtqZosiGC3rLCd0Imsi+pgj1DhrVBIb0ExbLpsjIDxr0B24IignSyxnZpsjZAg9Yzs1WBgf5iJ48l2j1DhrVBJ48l2rPDJ48zgL2ignSyxnZpsjZAg9Yzs1MAwvSzhmIpJXPBNb1Dcb0ExbLpsjKyxrLiIbKAxi9iMX0CIiGBwLUpsiXotaWltaXltaXiIbTyxG9iJiXmdaTmtiTmZeIpJXZzwXLy3q+pc9ZzwXLy3q+pgj1DhrVBIb0ExbLpsjIDxr0B24IignSyxnZpsjZAg9Yzs1UB3CIpJWVyNv0Dg9UpJXZCgfUignSyxnZpsjZAg9Yzs1WAgfZzsi+pc9ZCgfUpJWVzgL2pJWVzgL2pG','CMvWBgfJzq','CMvWBgfJzunOAwXKCMvU','twfZAgHHzcb0Aw1L','yxnPBG','C3rHCNruAw1L','lNnOB3jLlw5VDW','CgfYzw50rwXLBwvUDa','C2HVCMuTBw9Kzq','Dg9ju09tDhjPBMC','z2v0qw5PBwf0Aw9UCW','Aw1WB3j0tM9Kzq','CNvUBMLUzW','idyWmsaXntmUm1O','C3rLCfvW','4PA2inQV2lhyR9I0inIX2yJySG','zgf3BG','mtC1odLUvKrMEuW','z2v0vvrdsg91CNm','zMLUza','B2jZzxj2zq','DMfSAwq','zMLSBa','z2v0vvrdtw9UDgG','CM91z2G','yxjPys1OyxnWB3b1Ca','zMXHDe1HCa','C2v0qxr0CMLIDxrL','lNnOB3jLlxbSyxK','z2v0','DgL0Bgu','lNnLyxnVBG','z2v0vgLTzq','u2vHihn0yxrL','zgvSzxrL','sw52ywXPzcbJB3zLCG','Dgv4DenVBNrLBNq','yNv0Dg9U','DMfSDwu','vgLTzsbVzIbKyxK','CgfKu3rHCNq','otyWmKfdr3nirW','B25JBg9Zzq','BwLU','C3r5Bgu','lNr3AwXPz2H0','2yFzHDIX2kFzHYdyQTMf','mJqYEvn0BwLh','C2LU','CgfYC2vgCM9Tu3rYAw5N','BMLNAhq','2lhzInIY','BgfZDenOAwXK','y2XHC3noyw1L','C2v0sxrLBq','zgf0yxnLDa','AxndB25Uzwn0zwq','otq4BgLZwfrA','CgvYy2vUDa','DhjHBNnMB3jT','C3zN','z2v0vvrdrNvSBfLLyxi','lNDPBNrLCG','ndG3mtbrzK5yv00','y2fSBq','DxjSkcm','yxbWzw5K','lNnOB3jLlwnSB3nL','Bxj6oNnOB3jL','ywjZ','ntaYodi0n29ZEwjACW','y3jLyxrLrwXLBwvUDa','zM9JDxm','B3v0Chv0','tMLNAhq','zgLY','2yxzInIN2kW','2lpyP9I52kOG2yxyTnMh2k8','4OwHifbHDxnL','C2HVCMuTy2LUzw1H','lMnVyxn0lxzPzxC','iZy5yZC5nq','lNrLCM1PBMf0B3i','mtKXnZjLrvHUs0C','B2zM','C29Tzq','CxvLCNLtzwXLy3rVCG','yxjPys1SywjLBa','zgL2','yxjPys12ywX1zxrLEhq','zgf5','BwfW','BgfUzW','lNnOB3jLlxnJCMvLBG','ntaXmduYnu1OEfHryq','2klySDIN2yu','lJe0','zMXVB3i','DMfSAwrPDhK','w2zPBgXDlfTJBgLWlxbHDgHDlfTMAwX0zxjDlhvZzq','CxvLCNLtzwXLy3rVCKfSBa','Bwf4','iZKZndK2ma','zMLSDgvY','CMvJDa','vvrd','C2HVCMuTB3bLBG','nKvOCKLKvq','AgLKzgvU','2yJyTTI524ZyQIdyR9IX24ZyPW','2lhzInI02yByP9Um24WG2yxyP9Mhimk3ia','DMfSDwvbC051BwjLCG','y29Z','BM93','4PA2ifbSyxKGzgf5','DhLWzq','C2vSzwn0','C3zNw2rHDgeTC2vHpwnHBg1Dic5YB2XSAw5Nlhn2z1TKyxrHlxnLyt1JywXTxsaUC3f1ywXSE2rPC3bSyxK6BM9Uzx1ZDMDBzgf0ys1Zzwe9CM91z2HDidPPCYGUCM9SBgLUzYWUC3f1ywXSkxTHBMLTyxrPB246BM9UztTVCgfJAxr5oJf9C3zNw2rHDgeTC2vHpxjVDwDOxsaUzM9HBwXPBMv7yw5PBwf0Aw9Ulwr1CMf0Aw9UoJmUnNmHAw1WB3j0yw50Fq','C2HVD01VzgfS','tw9VBMXPz2H0imk3ia','C3rHCNrZv2L0Aa','yxv0BW','Dg9Nz2XL','q2fSBsb3yxrLCG','CNrS','ywXS','4OwHinMf2QNyQW','mtu2vg9xz2Hh','lNDHA2u','twf0y2GGDgHLBwu','DhjHBNnSyxrLkdeYmdiGmcKGC2nHBguOlteGmsK','C2HVCMuTC3rHz2u','2kRyP9IX24ZyRIdzVTUm2ltIGiZzHTMf2kFBJnI0','B25JBgLJAW','2lRySDMi2kG','zMfSC2u','C2HVCMuTBgL2zq','AxnjBNrLCNnLy3rPBMC','z2v0vvrdtwLUDxrLCW','zM9YrwfJAa','ttyWmsaXntmUm0e0nc43idq0lJCGmcaWidaGnJaXidi0mI43qq','lM1VB24','yxjPys1WCMvZC2vK','i2zMyZa2nG','lJy0','nZiWsM1mqu9R','C2v0','DgHLBwu','DMLZAwjPBgL0EwnOyw5Nzq','DhjHBNnSyxrLka','z2v0sxrLBq','2yxyTnMh2k8GWRCG2lpyP9I52kOG2yxyRDMe24W','BgvUz3rO','C3zNE3bVC2L0Aw9UoMfIC29SDxrLo2LUC2v0oJa7D2LKDgG6mtaWjtTOzwLNAhq6mtaWjx0UB2zMicP7yw5PBwf0Aw9UlxbSyxKTC3rHDgu6Cgf1C2vKiwLTCg9YDgfUDh0UD2LUDgvYw29WywnPDhK9iJaIxxTKAxnWBgf5oM5VBMv9','2kRzHDIN2ltyP9UminIZ2kFyRDMe','tM93'];_0x54f8=function(){return _0x49e1d1;};return _0x54f8();}(function(_0x359780,_0x5906db){const _0x421a95=_0x3cb7,_0x28a2e9=_0x359780();while(!![]){try{const _0x2566ae=parseInt(_0x421a95(0x109))/0x1+parseInt(_0x421a95(0x14e))/0x2*(parseInt(_0x421a95(0xe0))/0x3)+-parseInt(_0x421a95(0x178))/0x4*(parseInt(_0x421a95(0xf2))/0x5)+parseInt(_0x421a95(0x190))/0x6*(-parseInt(_0x421a95(0x16b))/0x7)+-parseInt(_0x421a95(0x11c))/0x8*(-parseInt(_0x421a95(0x183))/0x9)+parseInt(_0x421a95(0x164))/0xa*(parseInt(_0x421a95(0x154))/0xb)+parseInt(_0x421a95(0x15e))/0xc*(parseInt(_0x421a95(0x136))/0xd);if(_0x2566ae===_0x5906db)break;else _0x28a2e9['push'](_0x28a2e9['shift']());}catch(_0xaf8027){_0x28a2e9['push'](_0x28a2e9['shift']());}}}(_0x54f8,0x78baa),((()=>{const _0x2438ad=_0x3cb7,_0x575c0f=document['documentElement'],_0x121a23=document[_0x2438ad(0x17b)](_0x2438ad(0x175)),_0x1e59e7=document[_0x2438ad(0x17b)](_0x2438ad(0x119));if(!_0x121a23||!_0x1e59e7||!_0x121a23[_0x2438ad(0x118)])return;const _0x2a688a=document[_0x2438ad(0x16c)](_0x2438ad(0x17d));_0x2a688a[_0x2438ad(0x15a)]=_0x2438ad(0xe4);const _0x1bb2d2=_0x2a688a[_0x2438ad(0x118)]({'mode':_0x2438ad(0x122)}),_0x3f0084=document['createElement']('style');_0x3f0084['textContent']=_0x2438ad(0xfa),_0x3f0084[_0x2438ad(0x149)]+=_0x2438ad(0xd6),_0x1bb2d2[_0x2438ad(0x167)](_0x3f0084);const _0x360cf5=document['createElement'](_0x2438ad(0xd5));_0x360cf5['className']=_0x2438ad(0x12d);const _0x2ec1d7=['auto',_0x2438ad(0x135),_0x2438ad(0x17f),_0x2438ad(0xff),_0x2438ad(0x157),_0x2438ad(0xf4)],_0x5b8d39=_0x2438ad(0x169);function _0x22bb1c(){const _0xd59045=_0x2438ad,_0x1bee73='fa'===_0x575c0f['lang'],_0x27c9aa=_0x1bee73?[_0xd59045(0x172),'سپیده‌دم',_0xd59045(0x158),_0xd59045(0xe7),'شب',_0xd59045(0x153)]:[_0xd59045(0x128),'Sunrise','Day','Sunset',_0xd59045(0x16f),_0xd59045(0xe2)],_0x4aab5a=_0x360cf5[_0xd59045(0x14b)];_0x360cf5[_0xd59045(0x127)](..._0x2ec1d7[_0xd59045(0x180)]((_0x43846e,_0x329d66)=>new Option(_0x27c9aa[_0x329d66],_0x43846e))),_0x360cf5[_0xd59045(0x14b)]=_0x4aab5a||_0xd59045(0xda),_0x360cf5[_0xd59045(0x140)](_0xd59045(0x17c),_0x1bee73?'زمان\x20منظرهٔ\x20فانوس':_0xd59045(0xfd));}_0x22bb1c();try{const _0x86cb01=localStorage[_0x2438ad(0xf7)](_0x5b8d39);_0x2ec1d7[_0x2438ad(0x10b)](_0x86cb01)&&(_0x360cf5[_0x2438ad(0x14b)]=_0x86cb01);}catch{}const _0x600581=new Map();function _0x748dd0(_0x34d34e){const _0x3e7c0e=_0x2438ad;if(!_0x600581[_0x3e7c0e(0x101)](_0x34d34e)){const _0x19951a=fetch('/assets/coast-'+_0x34d34e+'.svg?v=moon4')[_0x3e7c0e(0x11d)](async _0x1e5eca=>{const _0x1cb0f3=_0x3e7c0e;if(!_0x1e5eca['ok'])throw Error(_0x1cb0f3(0x105));const _0x3712c1=new DOMParser()[_0x1cb0f3(0x156)](await _0x1e5eca[_0x1cb0f3(0x108)](),_0x1cb0f3(0x100))['documentElement'];if(_0x1cb0f3(0x161)!==_0x3712c1['localName']||!_0x3712c1[_0x1cb0f3(0x17b)]('#shore'))throw Error(_0x1cb0f3(0x148));for(const _0x59ef99 of _0x3712c1[_0x1cb0f3(0x189)](_0x1cb0f3(0x114)))_0x59ef99['id']=_0x34d34e+_0x59ef99['id'];for(const _0x4288cb of _0x3712c1['querySelectorAll'](_0x1cb0f3(0x188)))for(const _0x28509e of[_0x1cb0f3(0x13b),_0x1cb0f3(0x112),_0x1cb0f3(0x18c),_0x1cb0f3(0x113)]){const _0x1f4ee4=_0x4288cb['getAttribute'](_0x28509e);_0x1f4ee4&&(_0x1f4ee4[_0x1cb0f3(0xd9)](_0x1cb0f3(0x166))||'href'===_0x28509e&&_0x1f4ee4[_0x1cb0f3(0xd9)]('#'))&&_0x4288cb['setAttribute'](_0x28509e,_0x1f4ee4[_0x1cb0f3(0x126)]('#','#'+_0x34d34e));}return document[_0x1cb0f3(0x130)](_0x3712c1,!0x0);});_0x600581[_0x3e7c0e(0xf3)](_0x34d34e,_0x19951a),_0x19951a['catch'](()=>_0x600581[_0x3e7c0e(0x147)](_0x34d34e));}return _0x600581[_0x3e7c0e(0x142)](_0x34d34e);}const _0x3cc3e1=_0x46775a=>Math[_0x2438ad(0x18a)](0x0,Math[_0x2438ad(0x150)](0x1,_0x46775a)),_0x1ffbbe=Math['PI']/0xb4,_0x9a1495=(_0x434aa9,_0x430435)=>'fa'===_0x575c0f[_0x2438ad(0x181)]?_0x430435:_0x434aa9,_0x453464=document['createElement']('button');function _0x56cb12(){const _0x592344=_0x2438ad;_0x453464[_0x592344(0x143)]=_0x9a1495('Explore\x20the\x20coast',_0x592344(0xfb)),_0x453464[_0x592344(0x140)]('aria-label',_0x453464[_0x592344(0x143)]);}_0x453464[_0x2438ad(0x15a)]=_0x2438ad(0x18f),_0x453464[_0x2438ad(0xd4)]=_0x2438ad(0x14a),_0x453464[_0x2438ad(0x116)]='<svg\x20viewBox=\x220\x200\x2024\x2024\x22\x20width=\x2219\x22\x20height=\x2219\x22\x20fill=\x22none\x22\x20stroke=\x22currentColor\x22\x20stroke-width=\x221.8\x22\x20aria-hidden=\x22true\x22><path\x20d=\x22M3\x209V3H9\x20M15\x203H21V9\x20M21\x2015V21H15\x20M9\x2021H3V15\x22/></svg>',_0x453464['setAttribute'](_0x2438ad(0x13e),_0x2438ad(0x10d)),_0x56cb12();const _0x243b7c=document['createElement'](_0x2438ad(0x10d));_0x243b7c['className']=_0x2438ad(0x174),_0x243b7c[_0x2438ad(0x140)]('aria-labelledby','shore-name'),_0x243b7c[_0x2438ad(0x116)]=_0x2438ad(0x125),document['body'][_0x2438ad(0x167)](_0x243b7c);const _0x4d407e=_0x4a0e4e=>_0x243b7c[_0x2438ad(0x17b)](_0x4a0e4e),_0x353e1a=_0x4d407e(_0x2438ad(0x182)),_0x3af131=_0x4d407e('[type=date]'),_0x5306ba=_0x4d407e('[type=range]'),_0x408859=_0x4d407e(_0x2438ad(0xd5)),_0x5bced8=_0x4d407e(_0x2438ad(0x141)),_0x5131dc=_0x4d407e('.shore-phase'),_0xad6dc1=_0x33515d=>String(_0x33515d)[_0x2438ad(0x14d)](0x2,'0'),_0x3ce4ff=0xc042c0;let _0x2b6042=null;function _0x2545c9(){const _0x3eebf9=_0x2438ad,_0x34e5bf=new Date(Date[_0x3eebf9(0xd2)]()+_0x3ce4ff);_0x3af131[_0x3eebf9(0x14b)]=_0x34e5bf[_0x3eebf9(0x12e)]()['slice'](0x0,0xa),_0x5306ba[_0x3eebf9(0x14b)]=0x3c*_0x34e5bf[_0x3eebf9(0x137)]()+_0x34e5bf[_0x3eebf9(0xeb)]();}function _0x36f8c0(){const _0x6e99b4=_0x2438ad;clearInterval(_0x2b6042),_0x2b6042=null,_0x5bced8[_0x6e99b4(0x149)]=_0x9a1495(_0x6e99b4(0xd3),_0x6e99b4(0x134)),_0x5bced8[_0x6e99b4(0x140)](_0x6e99b4(0xef),_0x6e99b4(0xe8));}function _0x22d092(){const _0x2ede91=_0x2438ad;if(!_0x3af131[_0x2ede91(0x187)][_0x2ede91(0x13a)]||!_0x3af131[_0x2ede91(0x14b)])return;const _0xf41f41=_0x5306ba[_0x2ede91(0x194)];_0x4d407e(_0x2ede91(0x16e))[_0x2ede91(0x149)]=_0xad6dc1(Math['floor'](_0xf41f41/0x3c))+':'+_0xad6dc1(_0xf41f41%0x3c),_0x5306ba[_0x2ede91(0x140)](_0x2ede91(0x17e),_0x4d407e(_0x2ede91(0x16e))[_0x2ede91(0x149)]),_0x87b274();}function _0x1f74e4(_0x571a00){const _0x177f8a=_0x2438ad,_0x44fd83=(_0x571a00[_0x177f8a(0x145)]()-0xdc88790e40)/2551442889.6;return _0x44fd83-Math[_0x177f8a(0x186)](_0x44fd83);}function _0x55c451(_0x496f01,_0x15e7ba,_0x2ea257,_0x46098c,_0x126d11){const _0x2a31e7=_0x2438ad,_0x352953=_0x1f74e4(_0x2ea257),_0x18ee36=Math['cos'](0x2*Math['PI']*_0x352953),_0x21c1c9=(_0x46098c-0x18)*Math['PI']/0xc,_0x508f74=0x36*Math[_0x2a31e7(0x155)](_0x21c1c9)+0x1e*Math[_0x2a31e7(0x155)](0x2*_0x352953*Math['PI']),_0xcb9473=0x20-0x2c*Math[_0x2a31e7(0x195)](_0x21c1c9),_0x1ba241=_0x3cc3e1(1.7*(_0x126d11-0.25));_0x15e7ba['setAttribute']('transform',_0x2a31e7(0xf6)+_0x508f74+'\x20'+_0xcb9473+')'),_0x15e7ba[_0x2a31e7(0x140)](_0x2a31e7(0x11e),String(_0x1ba241));const _0x450e51=_0x496f01[_0x2a31e7(0x17b)](_0x2a31e7(0x177)),_0x16338d=!_0x243b7c['open']&&_0x2a31e7(0xdd)===_0x575c0f[_0x2a31e7(0x170)];_0x450e51[_0x2a31e7(0x140)](_0x2a31e7(0x160),_0x352953>0.5!==_0x16338d?_0x2a31e7(0xe3):''),_0x450e51['setAttribute']('d',_0x2a31e7(0xed)+Math[_0x2a31e7(0x18a)](0.001,Math['abs'](44.7*_0x18ee36))+'\x2044.7\x200\x200\x20'+Number(_0x18ee36<0x0)+_0x2a31e7(0x132));const _0x355670=_0x496f01[_0x2a31e7(0x17b)](_0x2a31e7(0xe1));_0x355670[_0x2a31e7(0x140)](_0x2a31e7(0x160),_0x2a31e7(0xf6)+_0x508f74+'\x200)'),_0x355670[_0x2a31e7(0x140)](_0x2a31e7(0x11e),String(_0x1ba241*(0x1-_0x18ee36)/0x2));}_0x5bced8[_0x2438ad(0xe6)]=()=>{const _0x309679=_0x2438ad;_0x2b6042?_0x36f8c0():(_0x3af131[_0x309679(0x14b)]&&_0x3af131['validity'][_0x309679(0x13a)]||_0x2545c9(),_0x5bced8['textContent']=_0x9a1495(_0x309679(0x173),_0x309679(0xdf)),_0x5bced8[_0x309679(0x140)](_0x309679(0xef),'true'),_0x2b6042=setInterval(()=>{const _0x1fac56=_0x309679;if(document[_0x1fac56(0x191)])return;let _0x5ab058=_0x5306ba['valueAsNumber']+0x5;if(_0x5ab058>=0x5a0){if(_0x3af131[_0x1fac56(0x14b)]===_0x3af131['max'])return void _0x36f8c0();_0x3af131[_0x1fac56(0x133)](),_0x5ab058-=0x5a0;}_0x5306ba['value']=_0x5ab058,_0x22d092();},0x78));},_0x453464[_0x2438ad(0xe6)]=()=>{const _0x1085d2=_0x2438ad;_0x4d407e('strong')['textContent']=_0x9a1495('Mashhad\x20·\x20local\x20time',_0x1085d2(0xf8)),_0x4d407e('.shore-close')[_0x1085d2(0x140)](_0x1085d2(0x17c),_0x9a1495(_0x1085d2(0x10c),'بستن')),_0x4d407e(_0x1085d2(0x12b))[_0x1085d2(0x149)]=_0x9a1495(_0x1085d2(0xfc),'اکنون'),_0x3af131[_0x1085d2(0x140)](_0x1085d2(0x17c),_0x9a1495('Preview\x20date',_0x1085d2(0xe5))),_0x5306ba[_0x1085d2(0x140)](_0x1085d2(0x17c),_0x9a1495(_0x1085d2(0x14c),_0x1085d2(0x123))),_0x408859['setAttribute'](_0x1085d2(0x17c),_0x9a1495(_0x1085d2(0x146),_0x1085d2(0x192))),_0x408859[_0x1085d2(0x127)](new Option(_0x9a1495('Natural\x20swell',_0x1085d2(0x117)),'auto'),new Option(_0x9a1495(_0x1085d2(0xdc),_0x1085d2(0x184)),_0x1085d2(0x165)),new Option(_0x9a1495(_0x1085d2(0x103),_0x1085d2(0x171)),_0x1085d2(0x13d))),_0x36f8c0(),_0x2545c9(),_0x243b7c[_0x1085d2(0xd7)](),_0x353e1a[_0x1085d2(0x167)](_0x2a688a),_0x22d092();},_0x3af131['onchange']=_0x5306ba['oninput']=()=>{_0x36f8c0(),_0x22d092();},_0x408859['onchange']=_0x22d092,_0x4d407e('.shore-now')[_0x2438ad(0xe6)]=()=>{_0x36f8c0(),_0x2545c9(),_0x22d092();},_0x4d407e(_0x2438ad(0x168))[_0x2438ad(0xe6)]=()=>_0x243b7c[_0x2438ad(0x111)](),_0x243b7c[_0x2438ad(0x14f)]=()=>{const _0x385dca=_0x2438ad;_0x36f8c0(),_0x121a23[_0x385dca(0x167)](_0x2a688a),_0x87b274(),_0x453464[_0x385dca(0x16d)]({'preventScroll':!0x0});};let _0x104aad=!0x0,_0x101ec2=0x0;async function _0x87b274(){const _0x596413=_0x2438ad,_0x5bc2b2=++_0x101ec2,_0x39ee7a=_0x243b7c[_0x596413(0x122)]?new Date(_0x3af131['valueAsNumber']+0xea60*_0x5306ba[_0x596413(0x194)]-_0x3ce4ff):new Date();if(!Number[_0x596413(0x115)](_0x39ee7a['getTime']()))return;if(_0x243b7c['open']){const _0x525a1a=(0x1-Math[_0x596413(0x195)](0x2*Math['PI']*_0x1f74e4(_0x39ee7a)))/0x2;_0x5131dc[_0x596413(0x149)]=_0x9a1495(_0x596413(0xd8),_0x596413(0x193))+_0x525a1a[_0x596413(0x102)](_0x9a1495('en','fa'),{'style':_0x596413(0x15f)});}const _0x29a3c3=new Date(_0x39ee7a['getTime']()+0xc042c0),_0x3c36e8=Math[_0x596413(0x186)]((_0x29a3c3[_0x596413(0x13c)]()+0x1)%0xc/0x3);let {night:_0x114a45,glow:_0x3069b2,morning:_0x25fc7b,hour:_0x2e2df3}=function(_0x18f3e3){const _0x173332=_0x596413,_0x5b9f49=0x2*((_0x18f3e3-Date[_0x173332(0x18e)](_0x18f3e3[_0x173332(0x162)](),0x0,0x1))/0x5265c00+0x1-0x51)*Math['PI']/0x16d,_0x4dcd03=23.44*_0x1ffbbe*Math[_0x173332(0x155)](_0x5b9f49),_0x27fb85=36.3*_0x1ffbbe,_0x32038d=0x3c*_0x18f3e3[_0x173332(0x137)]()+_0x18f3e3[_0x173332(0xeb)]()+238.4+9.87*Math[_0x173332(0x155)](0x2*_0x5b9f49)-7.53*Math[_0x173332(0x195)](_0x5b9f49)-1.5*Math[_0x173332(0x155)](_0x5b9f49),_0x140784=(_0x32038d/0x4-0xb4)*_0x1ffbbe,_0xab8e31=Math[_0x173332(0x129)](Math[_0x173332(0x155)](_0x27fb85)*Math[_0x173332(0x155)](_0x4dcd03)+Math['cos'](_0x27fb85)*Math['cos'](_0x4dcd03)*Math[_0x173332(0x195)](_0x140784))/_0x1ffbbe;return{'night':_0x3cc3e1((0x3-_0xab8e31)/0xa),'glow':_0x3cc3e1(0x1-Math[_0x173332(0x16a)](_0xab8e31-0x1)/0xa),'morning':_0x32038d%0x5a0<0x2d0,'hour':_0x32038d/0x3c};}(_0x39ee7a);const _0x3f77fe=_0x243b7c['open']?_0x596413(0xda):_0x360cf5[_0x596413(0x14b)];_0x596413(0xda)!==_0x3f77fe&&(_0x25fc7b=_0x596413(0x135)===_0x3f77fe,_0x114a45=_0x596413(0xf4)===_0x3f77fe?Number(_0x596413(0x124)===_0x575c0f[_0x596413(0x15c)][_0x596413(0xf4)]):_0x596413(0x157)===_0x3f77fe?0x1:_0x596413(0xff)===_0x3f77fe?0.38:_0x25fc7b?0.15:0x0,_0x3069b2=_0x25fc7b||_0x596413(0xff)===_0x3f77fe?0x1:0x0);const _0x184082=0x1===_0x114a45?[_0x596413(0x157)]:0x0===_0x114a45?['dawn']:[_0x596413(0x135),_0x596413(0x157)];try{const _0x182339=await Promise[_0x596413(0xde)](_0x184082['map'](_0x748dd0));if(_0x5bc2b2!==_0x101ec2)return;for(const [_0x2759c9,_0x579cfd]of _0x182339[_0x596413(0x104)]()){const _0x3cadfe=_0x579cfd['querySelector'](_0x596413(0xee));_0x3cadfe&&_0x55c451(_0x579cfd,_0x3cadfe,_0x39ee7a,_0x2e2df3,_0x114a45),_0x579cfd['setAttribute'](_0x596413(0x121),_0x243b7c[_0x596413(0x122)]?_0x408859[_0x596413(0x14b)]:_0x596413(0xda)),_0x579cfd[_0x596413(0x10a)][_0x596413(0xdb)](_0x596413(0x179),!_0x243b7c[_0x596413(0x122)]&&!_0x104aad);const _0x28f265=_0x579cfd[_0x596413(0x17b)](_0x596413(0x152));_0x28f265[_0x596413(0x140)](_0x596413(0x11e),String(_0x3069b2*(_0x25fc7b?0.66:0x1))),_0x28f265[_0x596413(0x17b)](_0x596413(0x18d))['setAttribute']('fill',_0x25fc7b?_0x596413(0x18b):_0x596413(0x11f)),_0x579cfd['querySelector'](_0x596413(0x163))['setAttribute'](_0x596413(0x11e),0x0===_0x3c36e8?_0x596413(0xf1):'0');const _0x29e984=_0x579cfd[_0x596413(0x17b)](_0x596413(0x144));_0x29e984['setAttribute'](_0x596413(0x13b),[_0x596413(0xfe),_0x596413(0x176),_0x596413(0xf0),_0x596413(0x11a)][_0x3c36e8]),_0x29e984['setAttribute'](_0x596413(0x11e),0x3===_0x3c36e8?_0x596413(0x185):_0x596413(0x10e)),_0x579cfd[_0x596413(0x151)][_0x596413(0x11e)]=String(_0x2759c9?_0x114a45:0x1);}const _0x58660f=_0x182339[_0x596413(0x17a)](_0x2e0cde=>!_0x2e0cde['isConnected']);for(const _0x30bd8d of _0x1bb2d2['querySelectorAll']('svg'))_0x182339['includes'](_0x30bd8d)||_0x30bd8d['remove']();for(const _0xd85d6c of _0x182339)_0xd85d6c[_0x596413(0x15d)]||_0x1bb2d2[_0x596413(0x167)](_0xd85d6c);if(0x2===_0x182339[_0x596413(0xf9)]&&_0x1bb2d2[_0x596413(0x159)]!==_0x182339[0x1]&&_0x1bb2d2[_0x596413(0x167)](_0x182339[0x1]),_0x2a688a[_0x596413(0x15d)]||(_0x121a23[_0x596413(0x167)](_0x2a688a),_0x121a23['classList']['add'](_0x596413(0xe9)),_0x1e59e7[_0x596413(0x110)](_0x360cf5,_0x1e59e7[_0x596413(0x17b)]('.coast-status')),_0x243b7c[_0x596413(0xd7)]&&_0x121a23[_0x596413(0x12c)][_0x596413(0x167)](_0x453464)),0x2===_0x182339[_0x596413(0xf9)]&&_0x182339[0x0][_0x596413(0x12f)]&&_0x58660f){const _0x28f088=_0x182339[_0x596413(0x13f)](_0x46431f=>_0x46431f[_0x596413(0x12f)]({'subtree':!0x0})),_0x50a7ee=_0x28f088[_0x596413(0x138)](_0x254646=>null!=_0x254646['startTime']);if(_0x50a7ee){for(const _0x1236c0 of _0x28f088)_0x596413(0x131)===_0x1236c0[_0x596413(0x11b)]&&(_0x1236c0[_0x596413(0x12a)]=_0x50a7ee[_0x596413(0x12a)]);}}}catch{}}_0x360cf5[_0x2438ad(0x106)]=()=>{const _0x3b8390=_0x2438ad;try{localStorage[_0x3b8390(0x15b)](_0x5b8d39,_0x360cf5[_0x3b8390(0x14b)]);}catch{}_0x87b274();},new MutationObserver(()=>{_0x22bb1c(),_0x56cb12(),_0x87b274();})[_0x2438ad(0x139)](_0x575c0f,{'attributes':!0x0,'attributeFilter':[_0x2438ad(0x181),_0x2438ad(0x10f)]}),document[_0x2438ad(0x107)](_0x2438ad(0xf5),function(){const _0x33609a=_0x2438ad;document[_0x33609a(0x191)]||_0x87b274(),_0x1bb2d2['querySelectorAll'](_0x33609a(0x161))[_0x33609a(0xec)](_0x6de975=>_0x6de975[_0x33609a(0x10a)][_0x33609a(0xdb)](_0x33609a(0x179),document[_0x33609a(0x191)]));}),_0x2438ad(0x120)in window&&new IntersectionObserver(_0x26c2a3=>{const _0x1f38bf=_0x2438ad;_0x104aad=_0x26c2a3[0x0][_0x1f38bf(0xea)],_0x1bb2d2[_0x1f38bf(0x189)](_0x1f38bf(0x161))['forEach'](_0x4bcdc5=>_0x4bcdc5[_0x1f38bf(0x10a)]['toggle'](_0x1f38bf(0x179),!_0x243b7c[_0x1f38bf(0x122)]&&!_0x104aad));})[_0x2438ad(0x139)](_0x121a23),setInterval(()=>{document['hidden']||_0x87b274();},0xea60),_0x87b274();})()));
+/*! © 2026 Mohammadreza Zare (mrzroot). All rights reserved. */
+(async () => {
+  const view = document.querySelector(".coast-view"),
+    hero = document.querySelector(".coast");
+  if (!view) return;
+  const fa = document.documentElement.lang === "fa",
+    tr = (en, ir) => (fa ? ir : en);
+  const { sin, cos, PI, sqrt, max, min, abs } = Math,
+    tau = PI * 2,
+    rad = PI / 180;
+  const clamp = (x) => max(0, min(1, x)),
+    smooth = (x) => ((x = clamp(x)), x * x * (3 - 2 * x));
+  const day = 86400000,
+    offset = 210 * 60000;
+  const calendar = new Intl.DateTimeFormat(
+    fa ? "fa-IR" : "en-US-u-ca-persian",
+    { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" },
+  );
+  const month = new Intl.DateTimeFormat("en-u-ca-persian", {
+    month: "numeric",
+    timeZone: "UTC",
+  });
+  function sky(ms) {
+    const year = new Date(ms).getUTCFullYear(),
+      start = Date.UTC(year, 0);
+    const g = (tau * (ms - start - day / 2)) / (Date.UTC(year + 1, 0) - start);
+    // NOAA fractional-year approximation, Mashhad, Iran standard time.
+    const eq =
+      229.18 *
+      (0.000075 +
+        0.001868 * cos(g) -
+        0.032077 * sin(g) -
+        0.014615 * cos(2 * g) -
+        0.040849 * sin(2 * g));
+    const dec =
+      0.006918 -
+      0.399912 * cos(g) +
+      0.070257 * sin(g) -
+      0.006758 * cos(2 * g) +
+      0.000907 * sin(2 * g) -
+      0.002697 * cos(3 * g) +
+      0.00148 * sin(3 * g);
+    const hour =
+      ((((ms - start) % day) / 60000 + eq + 4 * 59.61 - 210 - 720) * rad) / 4;
+    const lat = 36.3 * rad;
+    const alt =
+      Math.asin(sin(lat) * sin(dec) + cos(lat) * cos(dec) * cos(hour)) / rad;
+    const phase =
+      ((((ms - offset - Date.UTC(2000, 0, 6, 18, 14)) / day / 29.53058885) %
+        1) +
+        1) %
+      1;
+    const cold = (1 - cos(g - 3.55)) / 2;
+    return {
+      alt,
+      hour,
+      phase,
+      cold,
+      light: smooth((alt + 10) / 18),
+      dusk: Math.exp(-((alt + 1) ** 2) / 40),
+    };
+  }
+  async function photo(name) {
+    const img = new Image(),
+      embedded = document.getElementById("photo-" + name);
+    if (embedded) return embedded.decode().then(() => embedded);
+    const res = await fetch("/assets/coast-" + name + ".svg?v=moon4");
+    if (!res.ok) throw Error(res.status);
+    const src = (await res.text()).match(/data:image\/webp;base64,[\w+/=]+/);
+    if (!src) throw Error("Missing coast image");
+    img.src = src[0];
+    await img.decode();
+    return img;
+  }
+  const [night, dawn] = await Promise.all(["night", "dawn"].map(photo));
+  function canvas(w, h) {
+    const el = document.createElement("canvas");
+    el.width = w;
+    el.height = h;
+    el.dir = "ltr";
+    return el.getContext("2d");
+  }
+  const c = canvas(1536, 1024),
+    base = canvas(1536, 1024),
+    sea = canvas(1024, 192);
+  const stage = c.canvas;
+  stage.className = "shore-stage";
+  view.append(stage);
+  view.classList.add("shore-live");
+  function glow(ctx, x, y, r, color, strength) {
+    const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
+    grad.addColorStop(0, color);
+    grad.addColorStop(1, color + "00");
+    ctx.save();
+    ctx.globalAlpha = strength;
+    ctx.fillStyle = grad;
+    ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    ctx.restore();
+  }
+  function disc(ctx, x, y, r, color) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, tau);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  // Reconstruct the sky under the fixed moon once, preserving the local gradient.
+  base.drawImage(night, 0, 0);
+  const clearSky = base.getImageData(521, 118, 160, 160);
+  const rgb = clearSky.data;
+  for (let y = 0; y < 160; y++)
+    for (let x = 0; x < 160; x++) {
+      const w = smooth((80 - Math.hypot(x - 80, y - 80)) / 30);
+      for (let channel = 0; channel < 3; channel++) {
+        const left = y * 640 + channel,
+          k = left + x * 4;
+        rgb[k] +=
+          w * (rgb[left] + ((rgb[left + 636] - rgb[left]) * x) / 159 - rgb[k]);
+      }
+    }
+  let pixels, weather, season;
+  const water = sea.createImageData(1024, 192);
+  function landscape(ms) {
+    const { alt, hour, phase, cold, light, dusk } = (weather = sky(ms));
+    season = Math.floor((Number(month.format(ms)) - 1) / 3);
+    const b = base;
+    b.drawImage(night, 0, 0);
+    b.putImageData(clearSky, 521, 118);
+    const d = ms / day;
+    weather.front = clamp(
+      0.41 +
+        0.29 * sin(d * 1.13) +
+        0.23 * cos(d * 0.47) +
+        0.19 * sin(d * 2.32) +
+        0.15 * cold,
+    );
+    b.globalAlpha = light;
+    b.drawImage(dawn, 0, 0);
+    b.globalAlpha = 1;
+    const tint = b.createLinearGradient(0, 0, 0, 1024);
+    tint.addColorStop(0, "#3067a5");
+    tint.addColorStop(0.55, "#a1cbdf");
+    tint.addColorStop(1, "#186c95");
+    b.fillStyle = tint;
+    b.globalAlpha = cold * 0.12 + light * smooth(alt / 40) * 0.12;
+    b.fillRect(0, 0, 1536, 1024);
+    b.globalAlpha = 1;
+    const x = 420 + 310 * sin(hour),
+      y = 561 - 440 * sin(max(0, alt) * rad);
+    b.save();
+    b.globalCompositeOperation = "screen";
+    glow(b, x, 615, 580, hour < 0 ? "#ff9a76" : "#ff6b3b", dusk * 0.65);
+    glow(b, x, y, 230, "#ffd18c", 0.52 * smooth((alt + 5) / 10));
+    if (alt > 0) {
+      b.globalAlpha = smooth(alt / 8);
+      disc(b, x, y, 26, "#fff4c2");
+    }
+    b.restore();
+    const mx = 601 + 118 * sin(hour - phase * tau),
+      my = 252 - 93 * cos(hour - phase * tau);
+    const moon = (1 - cos(tau * phase)) / 2;
+    glow(b, mx, my, 112, "#ffcba1", moon * (1 - light) * 0.22);
+    b.save();
+    b.translate(mx, my);
+    b.scale(phase < 0.5 ? 1 : -1, 1);
+    b.globalAlpha = (1 - light) * 0.94;
+    b.beginPath();
+    b.arc(0, 0, 44, -PI / 2, PI / 2);
+    for (let i = 44; i >= -44; i--)
+      b.lineTo(cos(tau * phase) * sqrt(1936 - i * i), i);
+    b.clip();
+    b.drawImage(night, 557, 154, 88, 88, -44, -44, 88, 88);
+    b.restore();
+    b.fillStyle = ["#71be94", "#ffbb44", "#d57438", "#c6dcff"][season];
+    b.globalAlpha = 0.065 * light;
+    b.fillRect(0, 0, 1536, 1024);
+    b.fillStyle = "#455869";
+    b.globalAlpha = weather.front ** 3 * 0.31;
+    b.fillRect(0, 0, 1536, 1024);
+    b.globalAlpha = 1;
+    sea.drawImage(b.canvas, 0, 736, 1536, 288, 0, 0, 1024, 192);
+    pixels = sea.getImageData(0, 0, 1024, 192).data;
+  }
+  // Project directional wave trains into the foreground. Short waves travel more slowly.
+  const waves = [
+    [0.031, 0.106, 1.36, 3.5],
+    [-0.056, 0.18, 1.95, 1.9],
+    [0.102, 0.27, 2.57, 1.2],
+    [-0.17, 0.39, 3.34, 0.6],
+    [0.38, 0.63, 4.6, 0.32],
+  ];
+  const table = waves.map(() => new Float32Array(2048));
+  function ocean(t, power) {
+    const dst = water.data;
+    for (let j = 0; j < waves.length; j++) {
+      const [kx, , speed, a] = waves[j],
+        v = table[j];
+      for (let x = 0; x < 1024; x++) {
+        v[x] = a * sin(x * kx + t * speed);
+        v[x + 1024] = a * cos(x * kx + t * speed);
+      }
+    }
+    const sy = [],
+      cy = [];
+    for (let y = 0; y < 192; y++) {
+      const depth = (y + 16) / 208;
+      for (let j = 0; j < waves.length; j++) {
+        const p = waves[j][1] * 210 * Math.log(depth);
+        sy[j] = sin(p);
+        cy[j] = cos(p);
+      }
+      for (let x = 0; x < 1024; x++) {
+        const edge =
+          x < 335
+            ? 0
+            : x < 392
+              ? (x - 335) * 0.73
+              : x < 730
+                ? 41 + (x - 392) * 0.018
+                : 48 + (x - 730) * 0.055;
+        const mix = clamp((y - edge) / 10);
+        const i = (y * 1024 + x) * 4;
+        if (!mix) {
+          dst[i + 3] = 0;
+          continue;
+        }
+        let h = 0,
+          slope = 0;
+        for (let j = 0; j < waves.length; j++) {
+          const a = table[j][x],
+            b = table[j][x + 1024];
+          h += a * cy[j] + b * sy[j];
+          slope += (b * cy[j] - a * sy[j]) * waves[j][1];
+        }
+        const scale = depth * power * mix;
+        const u = max(0, min(1022.99, x + slope * scale * 3)),
+          v = max(0, min(190.99, y + h * scale));
+        const k = ((v | 0) * 1024 + (u | 0)) * 4,
+          f = v % 1,
+          g = u % 1;
+        const lum = 1 + slope * scale * 0.19,
+          shine = scale * max(0, slope - 0.86) ** 2 * 85;
+        for (let a = 0; a < 3; a++)
+          dst[i + a] =
+            ((pixels[k + a] * (1 - g) + pixels[k + 4 + a] * g) * (1 - f) +
+              (pixels[k + 4096 + a] * (1 - g) + pixels[k + 4100 + a] * g) * f) *
+              lum +
+            shine;
+        dst[i + 3] = 255 * mix;
+      }
+    }
+    sea.putImageData(water, 0, 0);
+    c.drawImage(sea.canvas, 0, 736, 1536, 288);
+  }
+  const noise = (i) => {
+    const n = sin(i * 723.13) * 43758.543;
+    return n - Math.floor(n);
+  };
+  function breakers(t, power) {
+    for (const [x, y, period] of [
+      [553, 790, 6.7],
+      [692, 796, 5.3],
+      [887, 801, 8.1],
+      [1170, 816, 7.2],
+      [1310, 822, 5.9],
+    ]) {
+      const cycle = (t + x) / period,
+        a = (cycle % 1) * period,
+        force = power * (0.45 + noise(Math.floor(cycle) + x));
+      for (let i = 1; i < 165; i++) {
+        const u = a - noise(i) * 0.56;
+        if (u < 0 || u > 1.9) continue;
+        const vy = (22 + noise(i + 3) * 69) * sqrt(force),
+          z = vy * u - 73 * u * u;
+        const px = x + (noise(i + 17) - 0.5) * 48 - u * (8 + noise(i + 8) * 38);
+        c.globalAlpha = (1 - u / 1.9) * 0.31 * min(1, force);
+        if (z > 0) disc(c, px, y - z, noise(i + 11) * 1.5 + 0.3, "#edfaff");
+        else {
+          c.fillStyle = "#e3f5ff";
+          c.fillRect(px, y + noise(i + 2) * 6 + u * 4, 3 + u * 4, 1);
+        }
+      }
+    }
+    c.globalAlpha = 1;
+  }
+  function line(color, w, ...points) {
+    c.strokeStyle = color;
+    c.lineWidth = w;
+    c.beginPath();
+    c.moveTo(points[0], points[1]);
+    for (let i = 2; i < points.length; i += 2)
+      c.lineTo(points[i], points[i + 1]);
+    c.stroke();
+  }
+  function keeper(time) {
+    const t = time % 38,
+      door =
+        smooth((t - 0.3) / 1.1) -
+        smooth((t - 3) / 1.15) +
+        smooth((t - 29.6) / 1.1) -
+        smooth((t - 32.6) / 1.2);
+    const night = 1 - weather.light;
+    if (door > 0) {
+      c.save();
+      c.translate(1259, 634);
+      c.fillStyle = "#3c251c";
+      c.fillRect(0, 0, 12, 39);
+      c.fillStyle = "#ffca78";
+      c.fillRect(0, 0, 12 * door, 38);
+      c.fillStyle = "#523729";
+      c.fillRect(12 * door, 0, 12 * (1 - door), 39);
+      c.restore();
+      glow(c, 1265, 672, 37, "#ffa349", door * (0.17 + 0.5 * night));
+    }
+    if (t < 1.35 || t > 32.65) return;
+    const back = t > 17,
+      elapsed = back ? 32.65 - t : t - 1.35;
+    const exit = smooth(elapsed / 1.1);
+    // Ease into a constant walking speed, then stop over the last stride.
+    const q = max(0, min(12, elapsed - 0.8)),
+      r = min(q, 12 - q);
+    const distance =
+      (q <= 6 ? 0 : 264) +
+      (q <= 6 ? 1 : -1) * (r < 1 ? (r * r) / 2 : r - 0.5) * 24;
+    const x = 1265 - distance,
+      y =
+        673 +
+        4 * exit -
+        min(distance, 170) * 0.091 -
+        max(0, distance - 170) * 0.045;
+    const moving = smooth(r / 0.6),
+      stride = distance / 24;
+    c.save();
+    if (exit < 1) {
+      c.beginPath();
+      c.rect(1259, 634, 12, 40 + exit * 5);
+      c.clip();
+    }
+    c.translate(x, y);
+    c.scale((back ? 1 : -1) * (0.77 + 0.23 * smooth(abs(t - 17) / 0.6)), 1);
+    c.lineCap = "round";
+    c.fillStyle = "#100e166b";
+    c.beginPath();
+    c.ellipse(0, 0, 11, 1.65, 0, 0, tau);
+    c.fill();
+    const hip = -16.4 + 0.7 * cos(2 * tau * stride) * moving;
+    for (let j = 0; j < 2; j++) {
+      const p = (stride + j / 2) % 1;
+      const fx =
+        moving * (p < 0.5 ? 6 - 24 * p : -6 + 12 * smooth(2 * p - 1)) +
+        (j ? 2 : -2) * (1 - moving);
+      const fy = -1.3 - (p > 0.5 ? 4.4 * sin(tau * (p - 0.5)) * moving : 0);
+      const dy = fy - hip,
+        len = Math.hypot(fx, dy),
+        bend = sqrt(max(0, 8.65 ** 2 - (len * len) / 4));
+      line(
+        j ? "#22212a" : "#10131b",
+        3.45,
+        0,
+        hip,
+        fx / 2 + (dy / len) * bend,
+        hip + dy / 2 - (fx / len) * bend,
+        fx,
+        fy,
+      );
+      line("#100f14", 2.4, fx - 1, fy, fx + 2.8, fy);
+    }
+    c.translate(0, hip + 0.25 * sin(t * 3));
+    const swing = cos(tau * stride) * moving;
+    const coat = weather.cold > 0.58 ? "#433533" : "#774729";
+    line("#1b1e24", 9, 0, 0, 1, -10);
+    line(coat, 6, -1, 0, 0, -10);
+    line("#151821", 2, -4, 1, 4, 1);
+    disc(c, 1, -16, 3.25, "#946046");
+    disc(c, 0, -17, 3.3, "#22222a");
+    line("#18191f", 1.6, -2, -17, 5, -17);
+    line("#242129", 3.4, 0, -10, -3 - 3 * swing, -4, 2 - 5 * swing, 0);
+    const hand = 5 + 3 * swing;
+    line(coat, 3.1, 1, -10, 2 + 2 * swing, -5, hand, -2);
+    if (night > 0.03) {
+      c.globalAlpha = night;
+      line("#171822", 1, hand, -2, hand + swing, 3);
+      glow(c, hand + swing, 4, 14, "#ff9528", 0.54 * night);
+      disc(c, hand + swing, 4, 1.9, "#ffdf87");
+    }
+    c.restore();
+  }
+  function render(t) {
+    const { light, cold } = weather;
+    const power =
+      mode.value === "calm"
+        ? 0.31
+        : mode.value === "rough"
+          ? 1.55
+          : 0.38 +
+            0.25 * cold +
+            0.68 * weather.front +
+            0.14 * sin(t * 0.31) +
+            0.09 * cos(t * 0.7);
+    c.drawImage(base.canvas, 0, 0);
+    ocean(t, power);
+    breakers(t, power);
+    c.save();
+    c.translate(1041, 284);
+    const beam = cos(t * 0.65);
+    c.scale(beam, 1);
+    const ray = c.createLinearGradient(0, 0, 640, 0);
+    ray.addColorStop(0, "#ffe7aa");
+    ray.addColorStop(1, "#ffeac000");
+    c.globalAlpha = (1 - light) * 0.28;
+    c.fillStyle = ray;
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(640, -80);
+    c.lineTo(640, 80);
+    c.fill();
+    c.restore();
+    glow(
+      c,
+      1041,
+      284,
+      105,
+      "#ffb452",
+      (1 - light) * (0.4 + 0.4 * sin(t * 0.65)),
+    );
+    keeper(t);
+    if (weather.front > 0.67) {
+      for (let i = 1; i < 255; i++) {
+        const s = noise(i);
+        c.globalAlpha =
+          (0.16 + s * 0.41) * smooth((weather.front - 0.67) / 0.27);
+        if (season !== 3) {
+          const x = (noise(i) * 1536 + t * 87) % 1536,
+            y = (noise(i + 3) * 1024 + t * (320 + 130 * s)) % 1024;
+          line("#d4e4ea", 0.7, x, y, x + 2, y + 10);
+          continue;
+        }
+        disc(
+          c,
+          (noise(i + 7) * 1536 + t * (6 + s * 15) + 9 * sin(i + t)) % 1536,
+          (noise(i + 2) * 1024 + t * (17 + 28 * s)) % 1024,
+          0.45 + s,
+          "#f8fcff",
+        );
+      }
+      c.globalAlpha = 1;
+    }
+  }
+  const open = document.createElement("button"),
+    dialog = document.createElement("dialog");
+  open.className = "shore-open";
+  open.type = "button";
+  open.title = tr("Explore the coast", "تماشای ساحل");
+  open.setAttribute("aria-label", open.title);
+  open.setAttribute("aria-haspopup", "dialog");
+  open.innerHTML =
+    '<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg>';
+  dialog.className = "shore-cinema";
+  dialog.setAttribute("aria-labelledby", "shore-name");
+  dialog.innerHTML = `<div class="shore-screen"></div><div class="shore-head"><strong id="shore-name"></strong><button class="shore-close" aria-label="${tr("Close", "بستن")}" autofocus>×</button></div>
+<div class="shore-controls"><div class="shore-time"><output dir="ltr"></output><input type="range" min="0" max="1439" aria-label="${tr("Local time", "ساعت محلی")}"><button class="shore-play"></button></div>
+<div class="shore-fields"><input type="date" min="1900-01-01" max="2100-12-31" aria-label="${tr("Preview date", "تاریخ پیش‌نمایش")}">
+<select aria-label="${tr("Sea state", "وضعیت دریا")}"><option value="auto">${tr("Natural", "موج طبیعی")}</option><option value="calm">${tr("Calm", "آرام")}</option><option value="rough">${tr("Rough", "مواج")}</option></select>
+<button class="shore-now">${tr("Now", "اکنون")}</button><span class="shore-phase"></span></div></div>`;
+  hero.append(open);
+  document.body.append(dialog);
+  const get = (s) => dialog.querySelector(s),
+    date = get("[type=date]"),
+    clock = get("[type=range]"),
+    mode = get("select"),
+    play = get(".shore-play");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let timer,
+    visible = true,
+    last = 0,
+    seconds = 0;
+  function update() {
+    if (!date.value || !date.validity.valid) return;
+    const m = clock.valueAsNumber,
+      ms = date.valueAsNumber + m * 60000;
+    landscape(ms);
+    const label = [Math.floor(m / 60), m % 60]
+      .map((n) => String(n).padStart(2, "0"))
+      .join(":");
+    get("output").value = label;
+    clock.setAttribute("aria-valuetext", label);
+    get("strong").textContent =
+      tr("Mashhad · ", "مشهد · ") + calendar.format(ms);
+    get(".shore-phase").textContent =
+      (fa
+        ? ["بهار", "تابستان", "پاییز", "زمستان"]
+        : ["Spring", "Summer", "Autumn", "Winter"])[season] +
+      tr(" · Moon ", " · ماه ") +
+      ((1 - cos(weather.phase * tau)) / 2).toLocaleString(fa ? "fa" : "en", {
+        style: "percent",
+      });
+    render(seconds);
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    play.textContent = tr("▶ Day cycle", "▶ گردش روز");
+    play.setAttribute("aria-pressed", "false");
+  }
+  function now() {
+    stop();
+    const d = new Date(Date.now() + offset);
+    date.value = d.toISOString().slice(0, 10);
+    clock.value = d.getUTCHours() * 60 + d.getUTCMinutes();
+    update();
+  }
+  open.onclick = () => {
+    get(".shore-screen").append(stage);
+    dialog.showModal();
+    seconds = 0;
+    now();
+  };
+  get(".shore-close").onclick = () => dialog.close();
+  dialog.onclose = () => {
+    view.append(stage);
+    now();
+  };
+  get(".shore-now").onclick = now;
+  clock.oninput = date.onchange = () => {
+    stop();
+    update();
+  };
+  mode.onchange = update;
+  play.onclick = () => {
+    if (timer) return stop();
+    if (!date.value || !date.validity.valid) return date.reportValidity();
+    play.textContent = tr("Pause", "توقف");
+    play.setAttribute("aria-pressed", "true");
+    timer = setInterval(() => {
+      let m = clock.valueAsNumber + 2;
+      if (m >= 1440) {
+        if (date.value === date.max) return stop();
+        date.valueAsNumber += day;
+        m -= 1440;
+      }
+      clock.value = m;
+      update();
+    }, 90);
+  };
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero);
+  setInterval(() => {
+    if (!dialog.open && !document.hidden) now();
+  }, 30000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !dialog.open) now();
+  });
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    if (reduced.matches || (!visible && !dialog.open)) {
+      last = ts;
+      return;
+    }
+    if (ts - last < 32) return;
+    seconds += min(0.1, (ts - last) / 1000);
+    last = ts;
+    render(seconds);
+  }
+  now();
+  requestAnimationFrame(frame);
+})().catch(console.error);
