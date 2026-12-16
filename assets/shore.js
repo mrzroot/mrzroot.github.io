@@ -144,25 +144,47 @@
     b.globalAlpha = cold * 0.12 + light * smooth(alt / 40) * 0.12;
     b.fillRect(0, 0, 1536, 1024);
     b.globalAlpha = 1;
-    const x = 420 + 310 * sin(hour),
-      y = 561 - 440 * sin(max(0, alt) * rad);
+    const morning = hour < 0,
+      x = 415 + 292 * sin(hour),
+      ridge = 645 - x * 0.116;
+    const y = ridge - 515 * sin(alt * rad);
+    const haze = 1 - 0.72 * weather.front ** 3;
     b.save();
+    const skyColor = b.createLinearGradient(0, 0, 0, 720);
+    skyColor.addColorStop(0, morning ? "#233f83" : "#402951");
+    skyColor.addColorStop(0.72, morning ? "#fcaf82" : "#ff7245");
+    skyColor.addColorStop(1, "#ed7e4900");
+    b.fillStyle = skyColor;
+    b.globalAlpha = dusk * 0.48;
+    b.fillRect(0, 0, 1536, 720);
+    b.globalAlpha = 1;
     b.globalCompositeOperation = "screen";
-    glow(b, x, 615, 580, hour < 0 ? "#ff9a76" : "#ff6b3b", dusk * 0.65);
-    glow(b, x, y, 230, "#ffd18c", 0.52 * smooth((alt + 5) / 10));
-    if (alt > 0) {
-      b.globalAlpha = smooth(alt / 8);
-      disc(b, x, y, 26, "#fff4c2");
-    }
+    glow(b, x, ridge, 465, morning ? "#ffba87" : "#ff6633", dusk * 0.67 * haze);
+    b.beginPath();
+    b.moveTo(0, 0);
+    b.lineTo(900, 0);
+    b.lineTo(900, 540);
+    b.lineTo(0, 645);
+    b.clip();
+    const sunlight = smooth((alt + 4) / 8) * haze;
+    glow(b, x, y, 175, "#ffca77", sunlight * 0.63);
+    glow(b, x, y, 53, "#ffda91", sunlight * 0.94);
+    b.globalAlpha = sunlight;
+    disc(b, x, y, 17, "#fffacf");
     b.restore();
-    const mx = 601 + 118 * sin(hour - phase * tau),
-      my = 252 - 93 * cos(hour - phase * tau);
-    const moon = (1 - cos(tau * phase)) / 2;
-    glow(b, mx, my, 112, "#ffcba1", moon * (1 - light) * 0.22);
+    const lunarHour = hour - phase * tau;
+    const mx = 496 + 240 * sin(lunarHour),
+      my = 565 - 390 * cos(lunarHour);
+    const moon = (1 - cos(tau * phase)) / 2,
+      moonlight =
+        smooth((cos(lunarHour) - 0.09) / 0.2) * smooth((4 - alt) / 11) * haze;
+    weather.reflection = light * x + (1 - light) * mx;
+    weather.glint = moon * moonlight + 0.65 * sunlight;
+    glow(b, mx, my, 112, "#ffcba1", moon * moonlight * 0.22);
     b.save();
     b.translate(mx, my);
-    b.scale(phase < 0.5 ? 1 : -1, 1);
-    b.globalAlpha = (1 - light) * 0.94;
+    b.scale((phase < 0.5 ? 1 : -1) * 0.84, 0.84);
+    b.globalAlpha = moonlight * 0.94;
     b.beginPath();
     b.arc(0, 0, 44, -PI / 2, PI / 2);
     for (let i = 44; i >= -44; i--)
@@ -182,14 +204,23 @@
   }
   // Project directional wave trains into the foreground. Short waves travel more slowly.
   const waves = [
-    [0.031, 0.106, 1.36, 3.5],
+    [0.013, 0.066, 0.98, 4.1],
+    [-0.022, 0.089, 1.19, 2.8],
+    [0.031, 0.106, 1.36, 2.4],
     [-0.056, 0.18, 1.95, 1.9],
     [0.102, 0.27, 2.57, 1.2],
     [-0.17, 0.39, 3.34, 0.6],
-    [0.38, 0.63, 4.6, 0.32],
+    [0.38, 0.63, 4.6, 0.29],
+    [-0.63, 0.97, 5.62, 0.15],
   ];
   const table = waves.map(() => new Float32Array(2048));
+  const highlights = new Float32Array(1024);
   function ocean(t, power) {
+    for (let x = 0; x < 1024; x++) {
+      const dx = (x * 1.5 - weather.reflection) / 96;
+      highlights[x] = weather.glint / (1 + dx * dx);
+    }
+
     const dst = water.data;
     for (let j = 0; j < waves.length; j++) {
       const [kx, , speed, a] = waves[j],
@@ -204,7 +235,7 @@
     for (let y = 0; y < 192; y++) {
       const depth = (y + 16) / 208;
       for (let j = 0; j < waves.length; j++) {
-        const p = waves[j][1] * 210 * Math.log(depth);
+        const p = waves[j][1] * 165 * Math.log(depth);
         sy[j] = sin(p);
         cy[j] = cos(p);
       }
@@ -224,27 +255,36 @@
           continue;
         }
         let h = 0,
-          slope = 0;
+          slope = 0,
+          cross = 0;
         for (let j = 0; j < waves.length; j++) {
           const a = table[j][x],
-            b = table[j][x + 1024];
+            b = table[j][x + 1024],
+            normal = b * cy[j] - a * sy[j];
           h += a * cy[j] + b * sy[j];
-          slope += (b * cy[j] - a * sy[j]) * waves[j][1];
+          slope += normal * waves[j][1];
+          cross += normal * waves[j][0];
         }
-        const scale = depth * power * mix;
-        const u = max(0, min(1022.99, x + slope * scale * 3)),
-          v = max(0, min(190.99, y + h * scale));
-        const k = ((v | 0) * 1024 + (u | 0)) * 4,
-          f = v % 1,
-          g = u % 1;
-        const lum = 1 + slope * scale * 0.19,
-          shine = scale * max(0, slope - 0.86) ** 2 * 85;
+        // Sample the ocean surface along the viewing ray and shade its changing normal.
+        const scale = power * mix,
+          height = h * depth * scale * smooth((191 - y) / 15);
+        const v = max(0, min(190.999, y + height * 0.63)),
+          k = ((v | 0) * 1024 + x) * 4,
+          f = v - (v | 0);
+        const face = scale * (slope * 0.74 - cross * 0.38);
+        const crest = clamp((h * 0.094 + face * 0.36) * scale - 0.61);
+        const foam = crest * crest * 112;
+        const sparkle = max(0, 1 - abs(face - 0.44) * 3.8 - abs(cross) * 2.1);
+        const sun = highlights[x] * sparkle ** 3 * scale * 126;
+        const oldReflection =
+          max(0, 1 - abs(x - 340) / 115) * (1 - weather.light);
+        const lum =
+          (1 + face * 0.25 + height * 0.012) * (1 - 0.52 * oldReflection);
         for (let a = 0; a < 3; a++)
           dst[i + a] =
-            ((pixels[k + a] * (1 - g) + pixels[k + 4 + a] * g) * (1 - f) +
-              (pixels[k + 4096 + a] * (1 - g) + pixels[k + 4100 + a] * g) * f) *
-              lum +
-            shine;
+            (pixels[k + a] * (1 - f) + pixels[k + 4096 + a] * f) * lum +
+            foam +
+            sun * (1 - 0.17 * a);
         dst[i + 3] = 255 * mix;
       }
     }
@@ -267,16 +307,21 @@
         a = (cycle % 1) * period,
         force = power * (0.45 + noise(Math.floor(cycle) + x));
       for (let i = 1; i < 165; i++) {
-        const u = a - noise(i) * 0.56;
+        const seed = i + x + Math.floor(cycle) * 193;
+        const u = a - noise(seed) * 0.56;
         if (u < 0 || u > 1.9) continue;
-        const vy = (22 + noise(i + 3) * 69) * sqrt(force),
+        const vy = (22 + noise(seed + 3) * 69) * sqrt(force),
           z = vy * u - 73 * u * u;
-        const px = x + (noise(i + 17) - 0.5) * 48 - u * (8 + noise(i + 8) * 38);
+        const px =
+          x + (noise(seed + 17) - 0.5) * 48 - u * (8 + noise(seed + 8) * 38);
         c.globalAlpha = (1 - u / 1.9) * 0.31 * min(1, force);
         if (z > 0) disc(c, px, y - z, noise(i + 11) * 1.5 + 0.3, "#edfaff");
         else {
           c.fillStyle = "#e3f5ff";
-          c.fillRect(px, y + noise(i + 2) * 6 + u * 4, 3 + u * 4, 1);
+          const wash = y + noise(seed + 2) * 6 + u * 4;
+          c.beginPath();
+          c.ellipse(px, wash, 1 + u * 2, 0.6, 0, 0, tau);
+          c.fill();
         }
       }
     }
@@ -304,7 +349,7 @@
       c.translate(1259, 634);
       c.fillStyle = "#3c251c";
       c.fillRect(0, 0, 12, 39);
-      c.fillStyle = "#ffca78";
+      c.fillStyle = night > 0.5 ? "#ffca78" : "#302521";
       c.fillRect(0, 0, 12 * door, 38);
       c.fillStyle = "#523729";
       c.fillRect(12 * door, 0, 12 * (1 - door), 39);
@@ -328,21 +373,24 @@
         min(distance, 170) * 0.091 -
         max(0, distance - 170) * 0.045;
     const moving = smooth(r / 0.6),
-      stride = distance / 24;
+      stride = (back ? 528 - distance : distance) / 24;
     c.save();
     if (exit < 1) {
       c.beginPath();
-      c.rect(1259, 634, 12, 40 + exit * 5);
+      c.rect(1259 - 6 * exit, 634, 12 + 12 * exit, 40 + exit * 5);
       c.clip();
     }
-    c.translate(x, y);
-    c.scale((back ? 1 : -1) * (0.77 + 0.23 * smooth(abs(t - 17) / 0.6)), 1);
+    const turn = smooth((t - 16.5) / 1.0);
+    c.translate(x + (1 - exit) * 11, y);
+    c.scale(0.85 + 0.15 * exit, 0.85 + 0.15 * exit);
+    c.scale(back ? 1 : -1, 1);
+    const profile = abs(2 * turn - 1);
     c.lineCap = "round";
     c.fillStyle = "#100e166b";
     c.beginPath();
     c.ellipse(0, 0, 11, 1.65, 0, 0, tau);
     c.fill();
-    const hip = -16.4 + 0.7 * cos(2 * tau * stride) * moving;
+    const hip = -16.65 + 0.56 * cos(2 * tau * stride) * moving;
     for (let j = 0; j < 2; j++) {
       const p = (stride + j / 2) % 1;
       const fx =
@@ -362,19 +410,28 @@
         fx,
         fy,
       );
-      line("#100f14", 2.4, fx - 1, fy, fx + 2.8, fy);
+      const lift = p > 0.5 ? sin(tau * (p - 0.5)) * moving : 0;
+      line(
+        "#100f14",
+        2.3,
+        fx - 1,
+        fy - lift,
+        fx + 2.8 * profile,
+        fy + lift * cos(tau * p),
+      );
     }
     c.translate(0, hip + 0.25 * sin(t * 3));
-    const swing = cos(tau * stride) * moving;
+    c.rotate(0.055 * moving - 0.035 * sin(t * 1.6) * (1 - moving));
+    const swing = cos(tau * stride - 0.22) * moving;
     const coat = weather.cold > 0.58 ? "#433533" : "#774729";
     line("#1b1e24", 9, 0, 0, 1, -10);
     line(coat, 6, -1, 0, 0, -10);
     line("#151821", 2, -4, 1, 4, 1);
-    disc(c, 1, -16, 3.25, "#946046");
+    disc(c, profile, -16, 3.25, "#946046");
     disc(c, 0, -17, 3.3, "#22222a");
-    line("#18191f", 1.6, -2, -17, 5, -17);
+    line("#18191f", 1.6, -2, -17, 5 * profile, -17);
     line("#242129", 3.4, 0, -10, -3 - 3 * swing, -4, 2 - 5 * swing, 0);
-    const hand = 5 + 3 * swing;
+    const hand = 5 * profile + 3 * swing;
     line(coat, 3.1, 1, -10, 2 + 2 * swing, -5, hand, -2);
     if (night > 0.03) {
       c.globalAlpha = night;
@@ -493,7 +550,7 @@
       ((1 - cos(weather.phase * tau)) / 2).toLocaleString(fa ? "fa" : "en", {
         style: "percent",
       });
-    render(seconds);
+    if (reduced.matches || !timer) render(seconds);
   }
   function stop() {
     clearInterval(timer);
@@ -511,7 +568,6 @@
   open.onclick = () => {
     get(".shore-screen").append(stage);
     dialog.showModal();
-    seconds = 0;
     now();
   };
   get(".shore-close").onclick = () => dialog.close();
@@ -554,7 +610,7 @@
       last = ts;
       return;
     }
-    if (ts - last < 32) return;
+    if (ts - last < 30) return;
     seconds += min(0.1, (ts - last) / 1000);
     last = ts;
     render(seconds);
