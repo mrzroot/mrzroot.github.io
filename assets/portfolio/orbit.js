@@ -48,7 +48,7 @@
     const tools = toggle.closest('.atlas-orbit-tools');
     tools.hidden = false;
 
-    let width = 0, height = 0, frame = 0, previous = 0, dirty = true, disposed = false, onscreen = true;
+    let width = 0, height = 0, frame = 0, previous = 0, dirty = true, disposed = false, onscreen = !('IntersectionObserver' in window);
     let P = DARK, phase = -0.77, scan = -1.5, selected = 0;
     let lockUntil = 0, hoverIndex = -1, keyIndex = -1, scanBoost = 0;
     let orbitVel = 0, dragging = false, dragMoved = false, lastDragX = 0;
@@ -724,11 +724,16 @@
       repaint();
     });
     const observer = 'IntersectionObserver' in window
-      ? new IntersectionObserver(([entry]) => { onscreen = entry.isIntersecting; previous = 0; invalidate(); }, { rootMargin: '40px' })
+      ? new IntersectionObserver(([entry]) => {
+          onscreen = entry.isIntersecting;
+          previous = 0;
+          if (onscreen) resize.observe(map);
+          else resize.unobserve(map);
+        }, { rootMargin: '40px' })
       : null;
     const themeObserver = new MutationObserver(theme);
-    resize.observe(map);
-    observer?.observe(map);
+    if (observer) observer.observe(map);
+    else resize.observe(map);
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     canvas.addEventListener('pointerdown', pointerDown);
     canvas.addEventListener('pointermove', dragMove);

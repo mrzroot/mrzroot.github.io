@@ -231,7 +231,7 @@
     request();
   }
 
-  new ResizeObserver(([entry]) => {
+  const resize = new ResizeObserver(([entry]) => {
     width = entry.contentRect.width;
     height = entry.contentRect.height;
     if (!width || !height) return;
@@ -248,16 +248,16 @@
     mount.tabIndex = 0;
     controls.hidden = false;
     canvas.classList.add('is-ready');
-  }).observe(mount);
+  });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       lastTime = 0;
-      if (visible) request();
-      else hover = null;
-    },{rootMargin:'40px'}).observe(mount);
-  }
+      if (visible) resize.observe(mount);
+      else { resize.unobserve(mount); hover = null; }
+    },{rootMargin:'320px'}).observe(mount);
+  } else resize.observe(mount);
   new MutationObserver(() => { updateColors(); request(); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   document.addEventListener('visibilitychange',() => { lastTime = 0; request(); });
   reduced.addEventListener('change',() => {
