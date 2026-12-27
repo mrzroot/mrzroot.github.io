@@ -100,15 +100,40 @@
   function timeLabel(minutes) {
     return [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2, "0")).join(":");
   }
+  // Run the frame clock alongside the canvas, independent of main-thread scroll events.
+  function animate(paint, ready) {
+    let state, frameId, previous, t = 0, zoom = 0, from = 0, start = 0;
+    function frame(ts) {
+      frameId = undefined;
+      if (previous !== undefined) t += min(0.1, (ts - previous) / 1000);
+      previous = state.paused ? undefined : ts;
+      const progress = state.paused || !state.open ? 1 : smooth((t - start) / 0.84);
+      zoom = from + (Number(state.near) - from) * progress;
+      paint({ ...state, t, magnification: zoom });
+      if (ready) {
+        ready();
+        ready = null;
+      }
+      if (!state.paused) frameId = requestAnimationFrame(frame);
+    }
+    return next => {
+      if (state?.near !== next.near) {
+        from = zoom;
+        start = t;
+      }
+      state = next;
+      if (!state.visible) {
+        if (frameId !== undefined) cancelAnimationFrame(frameId);
+        frameId = previous = undefined;
+      } else if (frameId === undefined) frameId = requestAnimationFrame(frame);
+    };
+  }
   if (worker) {
-    self.postMessage(!!self.OffscreenCanvas);
+    self.postMessage(!!self.OffscreenCanvas && typeof requestAnimationFrame === "function");
     self.onmessage = ({ data: { stage, night, dawn } }) => {
-      const draw = scene(stage, night, dawn);
+      const update = animate(scene(stage, night, dawn), () => self.postMessage(null));
       dawn.close();
-      self.onmessage = ({ data }) => {
-        draw(data);
-        self.postMessage(null);
-      };
+      self.onmessage = ({ data }) => update(data);
     };
     return;
   }
@@ -125,7 +150,7 @@
     const c = stage.getContext("2d"),
       base = canvas(1536, 1024),
       sea = canvas(1024, 192);
-    let zoom, lastTime, climate;
+    let zoom, lastTime, climate, primed = false;
     function glow(ctx, x, y, r, color, strength) {
       const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
       grad.addColorStop(0, color);
@@ -157,7 +182,7 @@
             (rgb[left] + ((rgb[left + 636] - rgb[left]) * x) / 159 - rgb[k]);
         }
       }
-    let pixels, weather, season;
+    let sourcePixels, weather, season;
     const water = sea.createImageData(1024, 192);
     const lunarDisc = canvas(96, 96);
     lunarDisc.drawImage(night, 557, 154, 88, 88, 0, 0, 96, 96);
@@ -282,7 +307,7 @@
       b.fillRect(0, 0, 1536, 1024);
       b.globalAlpha = 1;
       sea.drawImage(b.canvas, 0, 736, 1536, 288, 0, 0, 1024, 192);
-      pixels = sea.getImageData(0, 0, 1024, 192).data;
+      sourcePixels = sea.getImageData(0, 0, 1024, 192).data;
     }
     // Project directional wave trains into the foreground. Short waves travel more slowly.
     const waves = [
@@ -295,7 +320,11 @@
       [0.38, 0.63, 4.6, 0.29],
       [-0.63, 0.97, 5.62, 0.15],
     ];
-    const table = waves.map(() => new Float32Array(2048));
+    // Pack all wave components for one column together for the inner shading loop.
+    const count = waves.length, stride = 2 * count;
+    const table = new Float32Array(1024 * stride);
+    const kx = Float64Array.from(waves, w => w[0]);
+    const ky = Float64Array.from(waves, w => w[1]);
     const reflectionMask = Float32Array.from({ length: 1024 }, (_, x) =>
       max(0, 1 - abs(x - 340) / 115),
     );
@@ -315,15 +344,15 @@
       const depth = (y + 16) / 208;
       const p = waves.map((w) => w[1] * 165 * Math.log(depth));
       return {
-        sy: p.map(sin),
-        cy: p.map(cos),
+        sy: Float64Array.from(p, sin),
+        cy: Float64Array.from(p, cos),
         heightScale: depth * smooth((191 - y) / 15),
       };
     });
-    function ocean(t, power, mag) {
+    function ocean(t, power, mag, crop) {
       const halfWidth = 768 / mag,
-        left = max(0, Math.floor((768 + 363 * zoom - halfWidth) / 1.5) - 2),
-        right = min(1024, Math.ceil((768 + 363 * zoom + halfWidth) / 1.5) + 2),
+        left = max(crop, Math.floor((768 + 363 * zoom - halfWidth) / 1.5) - 2),
+        right = min(1024 - crop, Math.ceil((768 + 363 * zoom + halfWidth) / 1.5) + 2),
         bottom = min(
           192,
           Math.ceil((512 + 120 * zoom + 512 / mag - 736) / 1.5) + 2,
@@ -339,16 +368,18 @@
         highlights[x] = weather.glint / (1 + dx * dx);
       }
 
-      const dst = water.data;
+      const dst = water.data, pixels = sourcePixels;
       const step = stage.width <= 870 && mag === 1 ? 2 : 1;
       for (let j = 0; j < waves.length; j++) {
-        const [kx, , speed, a] = waves[j],
-          v = table[j];
-        for (let x = 0; x < 1024; x++) {
-          v[x] = a * sin(x * kx + t * speed);
-          v[x + 1024] = a * cos(x * kx + t * speed);
+        const [frequency, , speed, amplitude] = waves[j];
+        for (let x = left; x < right; x += step) {
+          const phase = x * frequency + t * speed;
+          const slot = x * stride + 2 * j;
+          table[slot] = amplitude * sin(phase);
+          table[slot + 1] = amplitude * cos(phase);
         }
       }
+      const foamLight = 87 * (0.54 + 0.46 * weather.light);
       for (let y = 0; y < bottom; y += step) {
         const { sy, cy, heightScale } = rows[y];
         for (let x = left; x < right; x += step) {
@@ -361,13 +392,13 @@
           let h = 0,
             slope = 0,
             cross = 0;
-          for (let j = 0; j < waves.length; j++) {
-            const a = table[j][x],
-              b = table[j][x + 1024],
+          for (let j = 0, slot = x * stride; j < count; j++, slot += 2) {
+            const a = table[slot],
+              b = table[slot + 1],
               normal = b * cy[j] - a * sy[j];
             h += a * cy[j] + b * sy[j];
-            slope += normal * waves[j][1];
-            cross += normal * waves[j][0];
+            slope += normal * ky[j];
+            cross += normal * kx[j];
           }
           // Sample the ocean surface along the viewing ray and shade its changing normal.
           const scale = power * mix,
@@ -377,17 +408,16 @@
             f = v - (v | 0);
           const face = scale * (slope * 0.74 - cross * 0.38);
           const crest = clamp((h * 0.094 + face * 0.36) * scale - 0.61);
-          const foam = crest * crest * 87 * (0.54 + 0.46 * weather.light);
+          const foam = crest * crest * foamLight;
           const sparkle = max(0, 1 - abs(face - 0.44) * 3.8 - abs(cross) * 2.1);
-          const sun = (highlights[x] + glints[x]) * sparkle ** 3 * scale * 173;
+          const sun = (highlights[x] + glints[x]) * (sparkle * sparkle * sparkle) * scale * 173;
           const oldReflection = reflectionMask[x] * night;
           const lum =
             (1 + face * 0.25 + height * 0.012) * (1 - 0.52 * oldReflection);
-          for (let a = 0; a < 3; a++)
-            dst[i + a] =
-              (pixels[k + a] * (1 - f) + pixels[k + 4096 + a] * f) * lum +
-              foam +
-              sun * (1 - 0.17 * a);
+          const top = (1 - f) * lum, below = f * lum;
+          dst[i] = pixels[k] * top + pixels[k + 4096] * below + foam + sun;
+          dst[i + 1] = pixels[k + 1] * top + pixels[k + 4097] * below + foam + sun * 0.83;
+          dst[i + 2] = pixels[k + 2] * top + pixels[k + 4098] * below + foam + sun * 0.66;
           dst[i + 3] = 255 * mix;
         }
       }
@@ -395,7 +425,7 @@
         water,
         0,
         0,
-        left,
+        left / step,
         0,
         (right - left) / step,
         bottom / step,
@@ -1455,7 +1485,7 @@
       c.restore();
     }
 
-    return ({ t, ms, state, skyMode, live, magnification, width }) => {
+    return ({ t, ms, state, skyMode, live, magnification, width, crop = 0 }) => {
       if (ms !== lastTime || climate !== skyMode || weather?.live?.time !== live?.time) {
         climate = skyMode;
         landscape(ms, live);
@@ -1484,10 +1514,16 @@
       c.translate(768, 512);
       c.scale(mag, mag);
       c.translate(-768 - 363 * zoom, -512 - 120 * zoom);
+      // Prime the meteor and keeper gradients before the opaque first frame covers them.
+      if (!primed) {
+        skyMotion(6.3);
+        keeper(6.3);
+        primed = true;
+      }
       c.drawImage(base.canvas, 0, 0);
       skyMotion(t);
       flock(t);
-      ocean(t, power, mag);
+      ocean(t, power, mag, crop);
       breakers(t, power);
       seaLife(t, power);
       coastLife(t);
@@ -1585,29 +1621,13 @@
     return img;
   }
   const names = ["night", "dawn"];
-  let draw,
-    busy = false,
-    pending,
-    ready = false;
+  let draw;
   function painted() {
-    busy = false;
-    if (!ready) {
-      ready = true;
-      view.classList.add("shore-live");
-    }
-    if (pending) {
-      const data = pending;
-      pending = null;
-      draw(data);
-    }
+    view.classList.add("shore-live");
   }
   async function fallback() {
     const images = await Promise.all(names.map(photo));
-    const paint = scene(stage, ...images);
-    draw = (data) => {
-      paint(data);
-      painted();
-    };
+    draw = animate(scene(stage, ...images), painted);
   }
   if (
     script &&
@@ -1640,10 +1660,7 @@
         night,
         dawn,
       ]);
-      draw = (data) => {
-        busy = true;
-        thread.postMessage(data);
-      };
+      draw = data => thread.postMessage(data);
     } catch {
       thread?.terminate();
       stage = stage.cloneNode();
@@ -1733,18 +1750,13 @@
     clock.style.setProperty("--rise", rise / 14.4 + "%");
     clock.style.setProperty("--set", set / 14.4 + "%");
   }
-  let zoom = 0,
-    fromZoom = 0,
-    zoomStart = 0;
   closeup.onclick = () => {
     const on = closeup.getAttribute("aria-pressed") !== "true";
     closeup.setAttribute("aria-pressed", String(on));
     closeup.textContent = on
       ? tr("Wide view", "نمای باز")
       : tr("Close-up", "نمای نزدیک");
-    zoomStart = seconds;
-    fromZoom = zoom;
-    render(seconds);
+    render();
   };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   function saved(key) {
@@ -1828,12 +1840,10 @@
   }
   let paused = reduced.matches || saved("paused") === "true",
     currentTime,
-    width = 1536;
-  let animation;
+    crop = 0, width = 1536;
   function toggleMotion(on) {
     paused = !on;
-    cancelAnimationFrame(animation);
-    if (on) animation = requestAnimationFrame(frame);
+    render();
     pause.title = paused
       ? tr("Play coast animation", "پخش حرکت ساحل")
       : tr("Pause coast animation", "توقف حرکت ساحل");
@@ -1848,35 +1858,33 @@
     remember("paused", String(paused));
   };
   reduced.addEventListener("change", () => toggleMotion(!reduced.matches));
-  function render(t) {
-    const near = dialog.open && closeup.getAttribute("aria-pressed") === "true";
-    const progress = paused ? 1 : smooth((t - zoomStart) / 0.84);
-    zoom = fromZoom + (Number(near) - fromZoom) * progress;
-    const data = {
-      t,
+  function render() {
+    draw({
       ms: currentTime,
       state: mode.value,
       skyMode: skyMode.value,
       live: liveWeather(),
-      magnification: zoom,
+      crop: dialog.open ? 0 : crop,
+      open: dialog.open,
+      near: dialog.open && closeup.getAttribute("aria-pressed") === "true",
+      visible: !document.hidden && (dialog.open || visible),
+      paused,
       width,
-    };
-    // Keep only the newest input while the previous frame is being painted.
-    if (busy) pending = data;
-    else draw(data);
+    });
   }
   if (script && window.ResizeObserver)
     new ResizeObserver(([entry]) => {
       const ratio = min(2, max(1.4, devicePixelRatio));
+      // Cover uses a 50% or 70% anchor. Both hide at least 30% of the overflow on each side.
+      const box = entry.contentRect;
+      const overflow = box.height ? 1 - box.width / (1.5 * box.height) : 0;
+      crop = 2 * max(0, Math.floor(overflow * 1024 * 0.3 / 2) - 2);
       width =
         3 *
         min(512, max(120, Math.ceil((entry.contentRect.width * ratio) / 3)));
-      render(seconds);
+      render();
     }).observe(stage);
-  let timer,
-    visible = true,
-    last = 0,
-    seconds = 0;
+  let timer, visible = true;
   function update() {
     if (!date.value || !date.validity.valid) return;
     const m = clock.valueAsNumber,
@@ -1904,7 +1912,7 @@
       ((1 - cos(weather.phase * tau)) / 2).toLocaleString(fa ? "fa" : "en", {
         style: "percent",
       });
-    if (dialog.open || visible) render(seconds);
+    render();
   }
   function stop() {
     clearInterval(timer);
@@ -1928,7 +1936,6 @@
   open.onclick = () => {
     screen.append(stage);
     dialog.showModal();
-    zoomStart = seconds;
     now();
   };
   get(".shore-close").onclick = () => dialog.close();
@@ -1938,7 +1945,6 @@
     view.append(stage);
     closeup.setAttribute("aria-pressed", "false");
     closeup.textContent = tr("Close-up", "نمای نزدیک");
-    zoom = fromZoom = 0;
     now();
   };
   get(".shore-now").onclick = () => {
@@ -1977,7 +1983,7 @@
   };
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    if (visible && !dialog.open) render(seconds);
+    if (!dialog.open) render();
   }).observe(view);
   function tick() {
     if (document.hidden) return;
@@ -1991,20 +1997,11 @@
     }, 60000 - Date.now() % 60000);
   }
   minuteTick();
-  document.addEventListener("visibilitychange", tick);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden || !following) render();
+    else tick();
+  });
   window.addEventListener("online", () => { retryAt = 0; tick(); });
-  function frame(ts) {
-    animation = requestAnimationFrame(frame);
-    if ((!visible && !dialog.open) || document.hidden) {
-      last = ts;
-      return;
-    }
-    const interval = dialog.open ? 30 : strength.value === "88" ? 125 : 48;
-    if (busy || ts - last < interval) return;
-    seconds += min(0.1, (ts - last) / 1000);
-    last = ts;
-    render(seconds);
-  }
   refreshWeather();
   now();
   toggleMotion(!paused);
