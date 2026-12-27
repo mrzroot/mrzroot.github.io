@@ -83,7 +83,7 @@
     const c = stage.getContext("2d"),
       base = canvas(1536, 1024),
       sea = canvas(1024, 192);
-    let zoom, lastTime;
+    let zoom, lastTime, climate;
     function glow(ctx, x, y, r, color, strength) {
       const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
       grad.addColorStop(0, color);
@@ -172,6 +172,8 @@
           0.19 * sin(d * 2.32) +
           0.15 * cold,
       );
+      if (climate !== "auto") weather.front = climate === "clear" ? 0 : climate === "fog" ? 0.66 : 0.98;
+      weather.snow = climate === "snow" || (climate === "auto" && season === 3);
       b.globalAlpha = light;
       b.drawImage(dayPlate.canvas, 0, 0);
       b.globalAlpha = 1;
@@ -1142,7 +1144,7 @@
           }
         }
       }
-      if (front > 0.67 && season !== 3) {
+      if (front > 0.67 && !weather.snow) {
         c.strokeStyle = "#cce9f5";
         c.lineWidth = 0.84;
         for (let i = 0; i < 89; i++) {
@@ -1404,8 +1406,9 @@
       c.restore();
     }
 
-    return ({ t, ms, state, magnification, width }) => {
-      if (ms !== lastTime) {
+    return ({ t, ms, state, skyMode, magnification, width }) => {
+      if (ms !== lastTime || climate !== skyMode) {
+        climate = skyMode;
         landscape(ms);
         lastTime = ms;
       }
@@ -1438,16 +1441,26 @@
       breakers(t, power);
       seaLife(t, power);
       coastLife(t);
+      if (climate === "fog") {
+        c.fillStyle = "rgba(170,192,206,0.14)";
+        c.fillRect(0, 0, 1536, 1024);
+        for (let i = 0; i < 16; i++) {
+          const x = ((i * 457 + t * (5 + i * 0.65)) % 2420) - 442;
+          const y = 430 + 310 * noise(i + 31) + 24 * sin(i + t * 0.09);
+          puff(x, y, 880, 170 + 65 * sin(i), 0.04 * cos(i), 0.33, i);
+        }
+      }
       beacon(t);
       keeper(t);
       if (weather.front > 0.67) {
         const air = breeze(t);
 
-        for (let i = 1; i < 255; i++) {
+        // Nearby drops are longer and cross the frame faster than distant spray.
+        for (let i = 1; i < (weather.snow ? 300 : 480); i++) {
           const s = noise(i);
           c.globalAlpha =
             (0.16 + s * 0.41) * smooth((weather.front - 0.67) / 0.27);
-          if (season !== 3) {
+          if (!weather.snow) {
             const x = (noise(i) * 1536 + t * (69 + 45 * s)) % 1536,
               y = (noise(i + 3) * 1024 + t * (320 + 130 * s)) % 1024;
             line(
@@ -1455,14 +1468,14 @@
               0.48 + 0.42 * s,
               x,
               y,
-              x + (1.23 + 1.55 * s) * air,
-              y + 6 + 6 * s,
+              x + (1.3 + 3.9 * s) * air,
+              y + 5 + 13 * s * s,
             );
             continue;
           }
           disc(
             c,
-            (noise(i + 7) * 1536 + t * (6 + s * 15) + 9 * sin(i + t)) % 1536,
+            (noise(i + 7) * 1536 + t * (6 + s * 15) + 11 * sin(i + t * (0.7 + s)) + 1536) % 1536,
             (noise(i + 2) * 1024 + t * (17 + 28 * s)) % 1024,
             0.45 + s,
             "#f8fcff",
@@ -1474,20 +1487,35 @@
     };
   }
 
-  const view = document.querySelector(".coast-view"),
-    hero = document.querySelector(".coast");
+  const view = document.querySelector("body > .coast-view");
   if (!view) return;
   const script = document.currentScript.src;
-  if (hero.classList.contains("coast-end") && window.IntersectionObserver) {
-    await new Promise(resolve => {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        resolve();
-      }, { rootMargin: "480px" });
-      observer.observe(hero);
-    });
+  const root = document.documentElement;
+  function contrast() {
+    const channels = color => color.match(/[\d.]+/g).map(Number);
+    const rgb = channels(getComputedStyle(document.body).color);
+    const dark = rgb[0] + 2 * rgb[1] + rgb[2] > 512;
+    root.classList.toggle("shore-dark", dark);
+    // Some project sections reverse the page palette. Keep their original contrast.
+    if (!hero) {
+      const panels = document.querySelectorAll("main > section");
+      for (const panel of panels) panel.classList.remove("shore-panel");
+      const colors = Array.from(panels, panel => getComputedStyle(panel).backgroundColor);
+      panels.forEach((panel, i) => {
+        if (!colors[i].startsWith("rgb(")) return;
+        const [r, g, b] = channels(colors[i]);
+        const reversed = (r + 2 * g + b < 512) !== dark;
+        panel.style.setProperty("--panel-veil", "rgba(" + [r,g,b,reversed ? 0.82 : 0.17].join(",") + ")");
+        panel.classList.add("shore-panel");
+      });
+    }
   }
+  const hero = document.querySelector(".hero.coast");
+  if (hero) new IntersectionObserver(([entry]) => {
+    view.classList.toggle("past-hero", !entry.isIntersecting);
+  }).observe(hero);
+  contrast();
+  new MutationObserver(contrast).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   let stage = document.createElement("canvas");
   stage.width = 1536;
   stage.height = 1024;
@@ -1582,16 +1610,26 @@
 <div class="shore-controls"><div class="shore-time"><output dir="ltr"></output><input type="range" min="0" max="1439" aria-label="${tr("Local time", "ساعت محلی")}"><button class="shore-play"></button></div>
 <div class="shore-fields"><input type="date" min="1900-01-01" max="2100-12-31" aria-label="${tr("Preview date", "تاریخ پیش‌نمایش")}">
 <select aria-label="${tr("Sea state", "وضعیت دریا")}"><option value="auto">${tr("Natural", "موج طبیعی")}</option><option value="calm">${tr("Calm", "آرام")}</option><option value="rough">${tr("Rough", "مواج")}</option></select>
+<select class="shore-weather" aria-label="${tr("Weather", "آب‌وهوا")}">
+<option value="auto">${tr("Seasonal", "فصلی")}</option><option value="clear">${tr("Clear", "صاف")}</option>
+<option value="fog">${tr("Fog", "مه")}</option><option value="rain">${tr("Rain", "باران")}</option><option value="snow">${tr("Snow", "برف")}</option></select>
+<select class="shore-strength" aria-label="${tr("Page background", "پس‌زمینهٔ صفحات")}">
+<option value="73">${tr("Balanced", "متعادل")}</option><option value="60">${tr("Vivid", "پررنگ")}</option>
+<option value="88">${tr("Reading", "مطالعه")}</option></select>
 <button class="shore-now">${tr("Now", "اکنون")}</button><span class="shore-phase"></span></div></div>`;
   const pause = document.createElement("button");
   pause.className = "shore-open shore-toggle";
   pause.type = "button";
-  hero.append(open, pause);
+  const tools = document.createElement("div");
+  tools.className = "shore-tools";
+  tools.append(pause, open);
+  document.body.append(tools);
   document.body.append(dialog);
   const get = (s) => dialog.querySelector(s),
     date = get("[type=date]"),
     clock = get("[type=range]"),
     mode = get("select"),
+    skyMode = get(".shore-weather"),
     play = get(".shore-play"),
     closeup = get(".shore-zoom");
   let zoom = 0,
@@ -1608,7 +1646,23 @@
     render(seconds);
   };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let paused = reduced.matches,
+  function saved(key) {
+    try { return localStorage.getItem("shore:" + key); } catch { return null; }
+  }
+  function remember(key, value) {
+    try { localStorage.setItem("shore:" + key, value); } catch {}
+  }
+  const strength = get(".shore-strength");
+  function veil() {
+    document.body.style.setProperty("--shore-veil", Number(strength.value) / 100);
+  }
+  for (const [key, field] of [["sea", mode], ["weather", skyMode], ["veil", strength]]) {
+    const value = saved(key);
+    if ([...field.options].some(o => o.value === value)) field.value = value;
+    field.onchange = () => { remember(key, field.value); veil(); update(); };
+  }
+  veil();
+  let paused = reduced.matches || saved("paused") === "true",
     currentTime,
     width = 1536;
   function toggleMotion(on) {
@@ -1623,7 +1677,10 @@
       '"/></svg>';
   }
   toggleMotion(!paused);
-  pause.onclick = () => toggleMotion(paused);
+  pause.onclick = () => {
+    toggleMotion(paused);
+    remember("paused", String(paused));
+  };
   reduced.addEventListener("change", () => toggleMotion(!reduced.matches));
   function render(t) {
     const near = dialog.open && closeup.getAttribute("aria-pressed") === "true";
@@ -1633,6 +1690,7 @@
       t,
       ms: currentTime,
       state: mode.value,
+      skyMode: skyMode.value,
       magnification: zoom,
       width,
     };
@@ -1713,7 +1771,7 @@
     stop();
     update();
   };
-  mode.onchange = update;
+
   play.onclick = () => {
     if (timer) return stop();
     if (!date.value || !date.validity.valid) return date.reportValidity();
@@ -1734,7 +1792,7 @@
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     if (visible && !dialog.open) render(seconds);
-  }).observe(hero);
+  }).observe(view);
   setInterval(() => {
     if (!dialog.open && !document.hidden) now();
   }, 30000);
@@ -1747,7 +1805,7 @@
       last = ts;
       return;
     }
-    if (busy || ts - last < 30) return;
+    if (busy || ts - last < (dialog.open ? 30 : 48)) return;
     seconds += min(0.1, (ts - last) / 1000);
     last = ts;
     render(seconds);
