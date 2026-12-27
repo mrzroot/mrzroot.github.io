@@ -4,3 +4,5 @@
 
 #about,#journey,#activity,.coast-lab,.fa-sec{content-visibility:auto;contain-intrinsic-height:auto 540px}
 @media(prefers-reduced-motion:no-preference){.coast-view:before{transition:opacity .45s}.coast-view .shore-stage{opacity:0;transition:opacity .45s}.coast-view.shore-live .shore-stage{opacity:1}}
+/* Keep the navigation filter stable as the header switches from opaque to translucent. */
+@media screen{body:has(.hero.coast) .nav:not(.is-s){backdrop-filter:blur(18px) saturate(1.45)}}

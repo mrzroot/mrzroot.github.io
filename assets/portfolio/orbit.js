@@ -48,7 +48,7 @@
     const tools = toggle.closest('.atlas-orbit-tools');
     tools.hidden = false;
 
-    let width = 0, height = 0, frame = 0, previous = 0, dirty = true, disposed = false, onscreen = !('IntersectionObserver' in window);
+    let width = 0, height = 0, frame = 0, previous = 0, dirty = true, disposed = false, onscreen = true;
     let P = DARK, phase = -0.77, scan = -1.5, selected = 0;
     let lockUntil = 0, hoverIndex = -1, keyIndex = -1, scanBoost = 0;
     let orbitVel = 0, dragging = false, dragMoved = false, lastDragX = 0;
@@ -630,7 +630,11 @@
         s.setProperty('--lit', node.lit.toFixed(2));
       }
 
-      map.classList.add('radar-ready');
+      // Prepare one frame before the first scroll, then animate only near the viewport.
+      if (!map.classList.contains('radar-ready')) {
+        map.classList.add('radar-ready');
+        observer?.observe(map);
+      }
       const easing = Math.abs(aimX - tiltX) + Math.abs(aimY - tiltY) > 0.002;
       if (live || coasting || !settled || easing || (!still && ripples.length)) invalidate();
       else previous = 0;
@@ -717,8 +721,8 @@
       if (!width || !height) return;
       const dpr = Math.min(2, devicePixelRatio || 1);
       for (const [c, x] of [[canvas, ctx], [skyCanvas, skyCtx], [deckCanvas, deckCtx]]) {
-        c.width = Math.round(width * dpr);
-        c.height = Math.round(height * dpr);
+        if (c.width !== Math.round(width * dpr)) c.width = Math.round(width * dpr);
+        if (c.height !== Math.round(height * dpr)) c.height = Math.round(height * dpr);
         x.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       repaint();
@@ -732,8 +736,7 @@
         }, { rootMargin: '40px' })
       : null;
     const themeObserver = new MutationObserver(theme);
-    if (observer) observer.observe(map);
-    else resize.observe(map);
+    resize.observe(map);
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     canvas.addEventListener('pointerdown', pointerDown);
     canvas.addEventListener('pointermove', dragMove);
