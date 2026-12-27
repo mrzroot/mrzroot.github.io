@@ -53,3 +53,18 @@
 .shore-report a{color:#ffce90;text-decoration:underline;text-underline-offset:3px}
 .shore-cinema{width:min(96vw,calc(147dvh - 295px),1512px);min-width:min(96vw,540px);overflow:auto}
 @media(max-width:540px){.shore-report{font-size:12px}.shore-report a{margin-inline-start:auto}}
+.shore-cinema .shore-expand{position:absolute;z-index:2;bottom:12px;inset-inline-end:12px;width:42px;padding:0;display:grid;place-items:center}
+.shore-screen:fullscreen,.shore-cinema.immersive,.shore-cinema.immersive .shore-screen{background:#030a13;width:100vw;height:100dvh;max-height:none;border:0;border-radius:0}
+.shore-screen:fullscreen .shore-stage,.immersive .shore-screen .shore-stage{object-fit:contain}
+.shore-cinema.immersive :is(.shore-head,.shore-controls){display:none}
+.shore-cinema .shore-expand[aria-pressed=true]{opacity:.65}
+.shore-sun{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 0 12px;font:500 13px var(--sans,system-ui);color:#c6d7ea}
+.shore-cinema .shore-sun button{display:flex;align-items:center;gap:7px;min-height:38px;border-radius:20px;padding:6px 12px;font-size:13px;color:#ffdb9a}
+.shore-sun button:before{content:"";width:15px;height:10px;background:radial-gradient(circle at bottom,#ffd388 5px,transparent 6px);border-bottom:1px solid}
+.shore-sun .shore-set:before{background:radial-gradient(circle at bottom,#ff9867 4px,transparent 5px)}
+.shore-time input[type=range]{background:linear-gradient(to right,#425475, #88769a calc(var(--rise) - 4%),#ffb979 var(--rise),#ffe1a3 50%,#ff9a6c var(--set),#716694 calc(var(--set) + 4%),#425475) center/100% 6px no-repeat;appearance:none}
+.shore-time input::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border-radius:50%;background:#fff7de;box-shadow:0 0 0 2px #362416,0 0 10px #ffba6c}
+.shore-time input::-moz-range-thumb{background:#fff7de;border:2px solid #362416}
+.shore-cinema:not(.immersive){width:min(96vw,calc(147dvh - 382px),1512px)}
+@media(max-width:540px){.shore-sun,.shore-cinema .shore-sun button{font-size:12px}.shore-cinema .shore-sun button{padding-inline:8px}.shore-cinema .shore-expand{bottom:6px;inset-inline-end:6px}}
+@media(max-width:370px){.shore-sun button:before{display:none}}

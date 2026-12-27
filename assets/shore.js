@@ -87,6 +87,19 @@
       dusk: Math.exp(-((alt + 1) ** 2) / 40),
     };
   }
+  // The upper limb meets a level horizon near -0.833 degrees including refraction.
+  function horizon(midnight, rising) {
+    let low = rising ? 0 : 720, high = low + 720;
+    while (high - low > 1) {
+      const minute = Math.floor((low + high) / 2);
+      if ((sky(midnight + minute * 60000).alt >= -0.833) === rising) high = minute;
+      else low = minute;
+    }
+    return high;
+  }
+  function timeLabel(minutes) {
+    return [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2, "0")).join(":");
+  }
   if (worker) {
     self.postMessage(!!self.OffscreenCanvas);
     self.onmessage = ({ data: { stage, night, dawn } }) => {
@@ -1649,8 +1662,9 @@
     '<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg>';
   dialog.className = "shore-cinema";
   dialog.setAttribute("aria-labelledby", "shore-name");
-  dialog.innerHTML = `<div class="shore-screen"></div><div class="shore-head"><strong id="shore-name"></strong><button class="shore-zoom" aria-pressed="false" style="margin-inline-start:auto">${tr("Close-up", "نمای نزدیک")}</button><button class="shore-close" aria-label="${tr("Close", "بستن")}" autofocus>×</button></div>
+  dialog.innerHTML = `<div class="shore-screen"><button class="shore-expand" type="button" aria-pressed="false">${open.innerHTML}</button></div><div class="shore-head"><strong id="shore-name"></strong><button class="shore-zoom" aria-pressed="false" style="margin-inline-start:auto">${tr("Close-up", "نمای نزدیک")}</button><button class="shore-close" aria-label="${tr("Close", "بستن")}" autofocus>×</button></div>
 <div class="shore-controls"><div class="shore-time"><output dir="ltr"></output><input type="range" min="0" max="1439" aria-label="${tr("Local time", "ساعت محلی")}"><button class="shore-play"></button></div>
+<div class="shore-sun"><button class="shore-rise" type="button"></button><span></span><button class="shore-set" type="button"></button></div>
 <div class="shore-fields"><input type="date" min="1900-01-01" max="2100-12-31" aria-label="${tr("Preview date", "تاریخ پیش‌نمایش")}">
 <select aria-label="${tr("Sea state", "وضعیت دریا")}"><option value="auto">${tr("Natural", "موج طبیعی")}</option><option value="calm">${tr("Calm", "آرام")}</option><option value="rough">${tr("Rough", "مواج")}</option></select>
 <select class="shore-weather" aria-label="${tr("Weather", "آب‌وهوا")}">
@@ -1676,6 +1690,49 @@
     skyMode = get(".shore-weather"),
     play = get(".shore-play"),
     closeup = get(".shore-zoom");
+  const screen = get(".shore-screen"), expand = get(".shore-expand");
+  function describeScreen() {
+    const wide = document.fullscreenElement === screen || dialog.classList.contains("immersive");
+    expand.setAttribute("aria-pressed", String(wide));
+    expand.title = wide ? tr("Return to controls", "بازگشت به تنظیمات") : tr("Full screen", "تمام‌صفحه");
+    expand.setAttribute("aria-label", expand.title);
+  }
+  describeScreen();
+  document.addEventListener("fullscreenchange", describeScreen);
+  expand.onclick = async () => {
+    if (document.fullscreenElement === screen) {
+      await document.exitFullscreen();
+      expand.focus();
+      return;
+    }
+    if (!dialog.classList.contains("immersive") && document.fullscreenEnabled && screen.requestFullscreen) {
+      try { await screen.requestFullscreen(); return; } catch { /* Fit the viewport instead. */ }
+    }
+    dialog.classList.toggle("immersive");
+    describeScreen();
+  };
+  let sunDate;
+  function solarTimes() {
+    if (sunDate === date.value) return;
+    sunDate = date.value;
+    const rise = horizon(date.valueAsNumber, true), set = horizon(date.valueAsNumber, false);
+    for (const [selector, minute, label] of [
+      [".shore-rise", rise, tr("Sunrise", "طلوع")],
+      [".shore-set", set, tr("Sunset", "غروب")],
+    ]) {
+      const button = get(selector);
+      button.textContent = label + " " + timeLabel(minute);
+      button.title = tr("Preview approximate local time", "پیش‌نمایش زمان تقریبی مشهد");
+      button.onclick = () => {
+        if (!date.validity.valid) return date.reportValidity();
+        clock.value = minute;
+        clock.oninput();
+      };
+    }
+    get(".shore-sun span").textContent = tr("Daylight ", "طول روز ") + timeLabel(set - rise);
+    clock.style.setProperty("--rise", rise / 14.4 + "%");
+    clock.style.setProperty("--set", set / 14.4 + "%");
+  }
   let zoom = 0,
     fromZoom = 0,
     zoomStart = 0;
@@ -1772,8 +1829,11 @@
   let paused = reduced.matches || saved("paused") === "true",
     currentTime,
     width = 1536;
+  let animation;
   function toggleMotion(on) {
     paused = !on;
+    cancelAnimationFrame(animation);
+    if (on) animation = requestAnimationFrame(frame);
     pause.title = paused
       ? tr("Play coast animation", "پخش حرکت ساحل")
       : tr("Pause coast animation", "توقف حرکت ساحل");
@@ -1783,7 +1843,6 @@
       (paused ? "M6 3L21 12 6 21Z" : "M5 4H10V20H5ZM14 4H19V20H14Z") +
       '"/></svg>';
   }
-  toggleMotion(!paused);
   pause.onclick = () => {
     toggleMotion(paused);
     remember("paused", String(paused));
@@ -1831,9 +1890,8 @@
         "coast-night",
         weather.light < 0.56,
       );
-    const label = [Math.floor(m / 60), m % 60]
-      .map((n) => String(n).padStart(2, "0"))
-      .join(":");
+    const label = timeLabel(m);
+    if (dialog.open) solarTimes();
     get("output").value = label;
     clock.setAttribute("aria-valuetext", label);
     get("strong").textContent =
@@ -1868,13 +1926,15 @@
     syncClock();
   }
   open.onclick = () => {
-    get(".shore-screen").append(stage);
+    screen.append(stage);
     dialog.showModal();
     zoomStart = seconds;
     now();
   };
   get(".shore-close").onclick = () => dialog.close();
   dialog.onclose = () => {
+    dialog.classList.remove("immersive");
+    describeScreen();
     view.append(stage);
     closeup.setAttribute("aria-pressed", "false");
     closeup.textContent = tr("Close-up", "نمای نزدیک");
@@ -1934,17 +1994,18 @@
   document.addEventListener("visibilitychange", tick);
   window.addEventListener("online", () => { retryAt = 0; tick(); });
   function frame(ts) {
-    requestAnimationFrame(frame);
-    if (paused || (!visible && !dialog.open)) {
+    animation = requestAnimationFrame(frame);
+    if ((!visible && !dialog.open) || document.hidden) {
       last = ts;
       return;
     }
-    if (busy || ts - last < (dialog.open ? 30 : 48)) return;
+    const interval = dialog.open ? 30 : strength.value === "88" ? 125 : 48;
+    if (busy || ts - last < interval) return;
     seconds += min(0.1, (ts - last) / 1000);
     last = ts;
     render(seconds);
   }
   refreshWeather();
   now();
-  requestAnimationFrame(frame);
+  toggleMotion(!paused);
 })().catch(console.error);
