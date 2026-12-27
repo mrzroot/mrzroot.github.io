@@ -49,3 +49,7 @@
   }
 }
 @media print{.coast-view,.shore-cinema,.shore-tools{display:none!important}}
+.shore-report{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff21;color:#dfecfb;font:500 13px/1.6 var(--sans,system-ui)}
+.shore-report a{color:#ffce90;text-decoration:underline;text-underline-offset:3px}
+.shore-cinema{width:min(96vw,calc(147dvh - 295px),1512px);min-width:min(96vw,540px);overflow:auto}
+@media(max-width:540px){.shore-report{font-size:12px}.shore-report a{margin-inline-start:auto}}

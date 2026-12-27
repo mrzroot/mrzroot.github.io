@@ -18,6 +18,35 @@
     month: "numeric",
     timeZone: "UTC",
   });
+  // Open-Meteo current values are 15-minute model estimates for Mashhad.
+  function conditions(v) {
+    if (!v || !Number.isInteger(v.time) || !Number.isInteger(v.weather_code)) return null;
+    for (const [key, low, high] of [
+      ["temperature_2m", -90, 65], ["precipitation", 0, 500], ["cloud_cover", 0, 100],
+      ["wind_speed_10m", 0, 500], ["wind_gusts_10m", 0, 500], ["wind_direction_10m", 0, 360],
+      ["visibility", 0, 500000], ["weather_code", 0, 99],
+    ]) {
+      if (!Number.isFinite(v[key]) || v[key] < low || v[key] > high) return null;
+    }
+    const code = v.weather_code;
+    const snow = [71, 73, 75, 77, 85, 86].includes(code);
+    const wet = snow || code >= 51 || v.precipitation > 0;
+    const fog = code === 45 || code === 48;
+    const wind = v.wind_speed_10m;
+    const gust = max(wind, v.wind_gusts_10m);
+    const clouds = v.cloud_cover / 100;
+    return {
+      time: v.time, temperature: v.temperature_2m, wind, snow,
+      front: max(clouds, fog ? 0.85 : wet ? 0.65 : 0),
+      mist: max(fog ? 0.8 : 0, smooth(1 - v.visibility / 5000)),
+      fall: wet ? clamp(0.18 + 0.54 * sqrt(v.precipitation) + (code >= 95 ? 0.25 : 0)) : 0,
+      drift: -sin(v.wind_direction_10m * rad) * min(1.6, wind / 28),
+      gust: clamp((gust - wind) / 30),
+      swell: clamp((wind + 0.25 * (gust - wind)) / 48),
+      kind: code >= 95 ? "storm" : snow ? "snow" : wet ? "rain" : fog ? "fog" :
+        clouds >= 0.8 ? "cloudy" : clouds > 0.2 ? "partly" : "clear",
+    };
+  }
   function sky(ms) {
     const year = new Date(ms).getUTCFullYear(),
       start = Date.UTC(year, 0);
@@ -157,23 +186,24 @@
       b.restore();
     }
 
-    function landscape(ms) {
-      const { alt, hour, phase, cold, light, dusk } = (weather = sky(ms));
+    function landscape(ms, live) {
+      weather = sky(ms);
+      if (live) weather.cold = smooth((20 - live.temperature) / 26);
+      const { alt, hour, phase, cold, light, dusk } = weather;
       season = Math.floor((Number(month.format(ms)) - 1) / 3);
       const b = base;
       b.drawImage(night, 0, 0);
       b.putImageData(clearSky, 521, 118);
       const d = ms / day;
       weather.starAngle = (d * 1.0027379) % 1;
-      weather.front = clamp(
-        0.41 +
-          0.29 * sin(d * 1.13) +
-          0.23 * cos(d * 0.47) +
-          0.19 * sin(d * 2.32) +
-          0.15 * cold,
-      );
-      if (climate !== "auto") weather.front = climate === "clear" ? 0 : climate === "fog" ? 0.66 : 0.98;
-      weather.snow = climate === "snow" || (climate === "auto" && season === 3);
+      const seasonal = clamp(0.41 + 0.29 * sin(d * 1.13) + 0.23 * cos(d * 0.47) +
+        0.19 * sin(d * 2.32) + 0.15 * cold);
+      const preview = climate === "auto" ? seasonal : climate === "clear" ? 0 : climate === "fog" ? 0.66 : 0.98;
+      weather.front = live?.front ?? preview;
+      weather.fall = live?.fall ?? smooth((preview - 0.67) / 0.27);
+      weather.snow = live?.snow ?? (climate === "snow" || (climate === "auto" && season === 3));
+      weather.mist = live?.mist ?? Number(climate === "fog");
+      weather.live = live;
       b.globalAlpha = light;
       b.drawImage(dayPlate.canvas, 0, 0);
       b.globalAlpha = 1;
@@ -189,7 +219,7 @@
         x = 415 + 292 * sin(hour),
         ridge = 645 - x * 0.116;
       const y = ridge - 515 * sin(alt * rad);
-      const haze = 1 - 0.72 * weather.front ** 3;
+      const haze = (1 - 0.96 * weather.front ** 3) * (1 - 0.72 * weather.mist);
       b.save();
       const skyColor = b.createLinearGradient(0, 0, 0, 720);
       skyColor.addColorStop(0, morning ? "#233f83" : "#402951");
@@ -899,7 +929,7 @@
         b.restore();
       }
       const bow =
-        light * max(0, 1 - abs(front - 0.68) * 12) * smooth((32 - alt) / 15);
+        light * weather.fall * max(0, 1 - abs(front - 0.68) * 12) * smooth((32 - alt) / 15);
       if (bow > 0.001) {
         b.beginPath();
         b.rect(0, 0, 952, 529);
@@ -925,6 +955,8 @@
       return { x, y, size: noise(i + 3300) ** 6, phase: noise(i + 47) * tau };
     }).filter((p) => p.y > 0 && p.y < 510);
     function skyMotion(t) {
+      const wind = weather.live ? weather.live.drift * 3.5 : 1;
+      const travel = (x, length) => ((x % length) + length) % length;
       const { front, light, moonX, moonY, moonlight, dusk } = weather;
       const dark =
         smooth((-weather.alt - 2.85) / 9.6) * (1 - 0.87 * front ** 3);
@@ -981,7 +1013,7 @@
       c.globalCompositeOperation = "source-over";
       for (let i = 0; i < 18; i++) {
         const x =
-          ((noise(i + 17) * 1830 + t * (1.4 + noise(i + 121) * 3)) % 1830) -
+          travel(noise(i + 17) * 1830 + wind * t * (1.4 + noise(i + 121) * 3), 1830) -
           145;
         const y = 242 + noise(i + 85) * 258 + 4 * sin(t * 0.11 + i);
         puff(
@@ -997,7 +1029,7 @@
         );
       }
       for (let i = 0; i < 7; i++) {
-        const x = ((t * (2 + i * 0.37) + 156 * i) % 1220) - 170;
+        const x = travel(wind * t * (2 + i * 0.37) + 156 * i, 1220) - 170;
         puff(
           x,
           666 + 27 * sin(i * 5.4 + t * 0.045),
@@ -1144,12 +1176,12 @@
           }
         }
       }
-      if (front > 0.67 && !weather.snow) {
+      if (weather.fall && !weather.snow) {
         c.strokeStyle = "#cce9f5";
         c.lineWidth = 0.84;
         for (let i = 0; i < 89; i++) {
           const u = (t * 1.64 + noise(i + 57)) % 1;
-          c.globalAlpha = (1 - u) * 0.48 * clamp((front - 0.67) / 0.21);
+          c.globalAlpha = (1 - u) * 0.48 * weather.fall;
           c.beginPath();
           c.ellipse(
             noise(i + 21) * 1536,
@@ -1176,7 +1208,7 @@
       ]) {
         for (let i = 0; i < 18; i++) {
           const u = (t * (x === 1176 ? 0.125 : 0.091) + i / 18) % 1;
-          const wind = (35 + 88 * breeze(t - u * 4)) * u * u;
+          const wind = ((weather.live ? 0 : 35) + 88 * breeze(t - u * 4)) * u * u;
           const px =
             x +
             wind +
@@ -1212,8 +1244,8 @@
         c.fillStyle = "#4a2e26";
         c.fillRect(1235 + sin(t * 1.8) * 2, 637, 4, 18);
       }
-      if (season === 3) {
-        const snow = cold * smooth((front - 0.49) / 0.38);
+      if (weather.snow && weather.fall) {
+        const snow = cold * weather.fall;
         for (let i = 0; i < 275; i++) {
           const f = noise(i + 44),
             x = 966 + f * 340;
@@ -1360,6 +1392,10 @@
       c.restore();
     }
     function breeze(t) {
+      if (weather.live) {
+        const { drift, gust } = weather.live;
+        return drift * (1 + 0.13 * sin(t * 0.61) + gust * sin(t * 1.42) * 0.55);
+      }
       return (
         (0.32 + 0.62 * weather.front) *
         (0.85 +
@@ -1406,10 +1442,10 @@
       c.restore();
     }
 
-    return ({ t, ms, state, skyMode, magnification, width }) => {
-      if (ms !== lastTime || climate !== skyMode) {
+    return ({ t, ms, state, skyMode, live, magnification, width }) => {
+      if (ms !== lastTime || climate !== skyMode || weather?.live?.time !== live?.time) {
         climate = skyMode;
-        landscape(ms);
+        landscape(ms, live);
         lastTime = ms;
       }
       if (stage.width !== width) {
@@ -1424,6 +1460,7 @@
           ? 0.31
           : state === "rough"
             ? 1.55
+            : live ? 0.32 + 1.21 * live.swell + 0.06 * sin(t * 0.31) + 0.08 * live.gust * cos(t * 0.7)
             : 0.38 +
               0.25 * cold +
               0.68 * weather.front +
@@ -1441,27 +1478,33 @@
       breakers(t, power);
       seaLife(t, power);
       coastLife(t);
-      if (climate === "fog") {
+      if (weather.mist) {
+        c.save();
+        c.globalAlpha = weather.mist;
         c.fillStyle = "rgba(170,192,206,0.14)";
         c.fillRect(0, 0, 1536, 1024);
         for (let i = 0; i < 16; i++) {
-          const x = ((i * 457 + t * (5 + i * 0.65)) % 2420) - 442;
+          const drift = (live ? 2 * live.drift : 1) * t * (5 + i * 0.65);
+          const x = ((i * 457 + drift) % 2420 + 2420) % 2420 - 442;
           const y = 430 + 310 * noise(i + 31) + 24 * sin(i + t * 0.09);
-          puff(x, y, 880, 170 + 65 * sin(i), 0.04 * cos(i), 0.33, i);
+          puff(x, y, 880, 170 + 65 * sin(i), 0.04 * cos(i), 0.33 * weather.mist, i);
         }
+        c.restore();
       }
       beacon(t);
       keeper(t);
-      if (weather.front > 0.67) {
+      if (weather.fall) {
         const air = breeze(t);
+        const drift = live ? live.drift : 1;
+        const wrap = x => ((x % 1536) + 1536) % 1536;
 
         // Nearby drops are longer and cross the frame faster than distant spray.
-        for (let i = 1; i < (weather.snow ? 300 : 480); i++) {
+        for (let i = 1; i < (weather.snow ? 300 : 480) * sqrt(weather.fall); i++) {
           const s = noise(i);
           c.globalAlpha =
-            (0.16 + s * 0.41) * smooth((weather.front - 0.67) / 0.27);
+            (0.16 + s * 0.41) * sqrt(weather.fall);
           if (!weather.snow) {
-            const x = (noise(i) * 1536 + t * (69 + 45 * s)) % 1536,
+            const x = wrap(noise(i) * 1536 + drift * t * (69 + 45 * s)),
               y = (noise(i + 3) * 1024 + t * (320 + 130 * s)) % 1024;
             line(
               "#d4e4ea",
@@ -1475,7 +1518,7 @@
           }
           disc(
             c,
-            (noise(i + 7) * 1536 + t * (6 + s * 15) + 11 * sin(i + t * (0.7 + s)) + 1536) % 1536,
+            wrap(noise(i + 7) * 1536 + drift * t * (6 + s * 15) + 11 * sin(i + t * (0.7 + s))),
             (noise(i + 2) * 1024 + t * (17 + 28 * s)) % 1024,
             0.45 + s,
             "#f8fcff",
@@ -1611,12 +1654,13 @@
 <div class="shore-fields"><input type="date" min="1900-01-01" max="2100-12-31" aria-label="${tr("Preview date", "تاریخ پیش‌نمایش")}">
 <select aria-label="${tr("Sea state", "وضعیت دریا")}"><option value="auto">${tr("Natural", "موج طبیعی")}</option><option value="calm">${tr("Calm", "آرام")}</option><option value="rough">${tr("Rough", "مواج")}</option></select>
 <select class="shore-weather" aria-label="${tr("Weather", "آب‌وهوا")}">
-<option value="auto">${tr("Seasonal", "فصلی")}</option><option value="clear">${tr("Clear", "صاف")}</option>
+<option value="auto">${tr("Mashhad", "هوای مشهد")}</option><option value="clear">${tr("Clear", "صاف")}</option>
 <option value="fog">${tr("Fog", "مه")}</option><option value="rain">${tr("Rain", "باران")}</option><option value="snow">${tr("Snow", "برف")}</option></select>
 <select class="shore-strength" aria-label="${tr("Page background", "پس‌زمینهٔ صفحات")}">
 <option value="73">${tr("Balanced", "متعادل")}</option><option value="60">${tr("Vivid", "پررنگ")}</option>
 <option value="88">${tr("Reading", "مطالعه")}</option></select>
-<button class="shore-now">${tr("Now", "اکنون")}</button><span class="shore-phase"></span></div></div>`;
+<button class="shore-now">${tr("Live now", "اکنون مشهد")}</button><span class="shore-phase"></span></div>
+<div class="shore-report"><span></span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" dir="ltr">Open-Meteo ↗</a></div></div>`;
   const pause = document.createElement("button");
   pause.className = "shore-open shore-toggle";
   pause.type = "button";
@@ -1656,12 +1700,75 @@
   function veil() {
     document.body.style.setProperty("--shore-veil", Number(strength.value) / 100);
   }
-  for (const [key, field] of [["sea", mode], ["weather", skyMode], ["veil", strength]]) {
+  for (const [key, field] of [["sea", mode], ["veil", strength]]) {
     const value = saved(key);
     if ([...field.options].some(o => o.value === value)) field.value = value;
     field.onchange = () => { remember(key, field.value); veil(); update(); };
   }
   veil();
+  const report = get(".shore-report span");
+  const localTime = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Tehran", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  });
+  const labels = {
+    clear: tr("Clear", "صاف"), partly: tr("Partly cloudy", "نیمه‌ابری"),
+    cloudy: tr("Overcast", "ابری"), fog: tr("Fog", "مه"),
+    rain: tr("Rain", "باران"), snow: tr("Snow", "برف"), storm: tr("Thunderstorm", "رعدوبرق"),
+  };
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=36.30&longitude=59.61&current=temperature_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility&timeformat=unixtime&timezone=Asia%2FTehran";
+  let sample = null, checking = false, retryAt = 0, following = true;
+  function usable(value) {
+    const age = Date.now() - value?.time * 1000;
+    return age >= -60000 && age < 3600000;
+  }
+  async function refreshWeather() {
+    if (checking || document.hidden || Date.now() < retryAt) return;
+    try {
+      const cached = conditions(JSON.parse(saved("mashhad")));
+      if (usable(cached)) sample = cached;
+    } catch {}
+    if (sample && Date.now() < sample.time * 1000 + 900000) return;
+    checking = true;
+    retryAt = Date.now() + 180000;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 9000);
+    try {
+      const response = await fetch(url, { signal: controller.signal, cache: "no-store", referrerPolicy: "no-referrer" });
+      if (!response.ok) throw Error("Weather unavailable");
+      const { current } = await response.json();
+      const next = conditions(current);
+      if (usable(next) && (!usable(sample) || next.time >= sample.time)) {
+        sample = next;
+        if (next.time * 1000 + 900000 > Date.now()) retryAt = 0;
+        remember("mashhad", JSON.stringify(current));
+      }
+    } catch { /* The last valid report expires after one hour. */ }
+    finally {
+      clearTimeout(timeout);
+      checking = false;
+      update();
+    }
+  }
+  function liveWeather() {
+    return following && skyMode.value === "auto" && usable(sample) ? sample : null;
+  }
+  function describeWeather() {
+    const live = liveWeather();
+    if (!following || skyMode.value !== "auto") {
+      report.textContent = tr("Simulated preview", "پیش‌نمایش شبیه‌سازی‌شده");
+    } else if (live) {
+      const stale = Date.now() - live.time * 1000 >= 900000;
+      report.textContent = [
+        stale ? tr("Last report", "آخرین داده") : tr("Mashhad", "مشهد"),
+        localTime.format(live.time * 1000), labels[live.kind],
+        "⁦" + live.temperature + " °C⁩", tr("Wind ", "باد ") + "⁦" + live.wind + " km/h⁩",
+      ].join(" · ");
+    } else {
+      report.textContent = checking ? tr("Updating weather…", "در حال دریافت هوا…") :
+        tr("Weather offline · simulated scene", "داده در دسترس نیست · هوای شبیه‌سازی‌شده");
+    }
+    open.title = open.getAttribute("aria-label") + " · " + report.textContent;
+  }
   let paused = reduced.matches || saved("paused") === "true",
     currentTime,
     width = 1536;
@@ -1691,6 +1798,7 @@
       ms: currentTime,
       state: mode.value,
       skyMode: skyMode.value,
+      live: liveWeather(),
       magnification: zoom,
       width,
     };
@@ -1715,6 +1823,7 @@
     const m = clock.valueAsNumber,
       ms = date.valueAsNumber + m * 60000;
     currentTime = ms;
+    describeWeather();
     const season = Math.floor((Number(month.format(ms)) - 1) / 3);
     const weather = sky(ms);
     if (!dialog.open)
@@ -1745,12 +1854,18 @@
     play.textContent = tr("▶ Day cycle", "▶ گردش روز");
     play.setAttribute("aria-pressed", "false");
   }
+  function syncClock() {
+    const instant = Date.now();
+    date.value = new Date(instant + offset).toISOString().slice(0, 10);
+    const [hours, minutes] = localTime.format(instant).split(":").map(Number);
+    clock.value = hours * 60 + minutes;
+    update();
+  }
   function now() {
     stop();
-    const d = new Date(Date.now() + offset);
-    date.value = d.toISOString().slice(0, 10);
-    clock.value = d.getUTCHours() * 60 + d.getUTCMinutes();
-    update();
+    following = true;
+    skyMode.value = "auto";
+    syncClock();
   }
   open.onclick = () => {
     get(".shore-screen").append(stage);
@@ -1766,8 +1881,18 @@
     zoom = fromZoom = 0;
     now();
   };
-  get(".shore-now").onclick = now;
+  get(".shore-now").onclick = () => {
+    mode.value = "auto";
+    remember("sea", "auto");
+    now();
+    refreshWeather();
+  };
+  skyMode.onchange = () => {
+    if (skyMode.value === "auto") now();
+    else update();
+  };
   clock.oninput = date.onchange = () => {
+    following = false;
     stop();
     update();
   };
@@ -1775,6 +1900,7 @@
   play.onclick = () => {
     if (timer) return stop();
     if (!date.value || !date.validity.valid) return date.reportValidity();
+    following = false;
     play.textContent = tr("Pause", "توقف");
     play.setAttribute("aria-pressed", "true");
     timer = setInterval(() => {
@@ -1793,12 +1919,20 @@
     visible = e.isIntersecting;
     if (visible && !dialog.open) render(seconds);
   }).observe(view);
-  setInterval(() => {
-    if (!dialog.open && !document.hidden) now();
-  }, 30000);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !dialog.open) now();
-  });
+  function tick() {
+    if (document.hidden) return;
+    refreshWeather();
+    if (following) syncClock();
+  }
+  function minuteTick() {
+    setTimeout(() => {
+      tick();
+      minuteTick();
+    }, 60000 - Date.now() % 60000);
+  }
+  minuteTick();
+  document.addEventListener("visibilitychange", tick);
+  window.addEventListener("online", () => { retryAt = 0; tick(); });
   function frame(ts) {
     requestAnimationFrame(frame);
     if (paused || (!visible && !dialog.open)) {
@@ -1810,6 +1944,7 @@
     last = ts;
     render(seconds);
   }
+  refreshWeather();
   now();
   requestAnimationFrame(frame);
 })().catch(console.error);
