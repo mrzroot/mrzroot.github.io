@@ -1385,6 +1385,14 @@
         smooth(abs(beam) * 3) *
         (0.86 + 0.14 * toward);
       c.drawImage(shaft, 0, -150);
+      // Wind carries thin banks of mist through the rotating light.
+      const density = c.globalAlpha * (0.27 + 0.65 * weather.front);
+      for (let i = 0; i < 6; i++) {
+        const drift = (t * (8 + i) + i * 139) % 820;
+        const x = beam > 0 ? drift : 820 - drift;
+        const haze = density * sin(PI * x / 820);
+        puff(x, sin(i + t * 0.34) * x * 0.025, 185, 15 + x * 0.13, 0.018, haze, i);
+      }
       c.restore();
       glow(c, beam * 11, 0, 112, "#ffad47", night * (0.19 + 0.39 * flash));
       glow(c, beam * 12, 0, 28, "#ffe596", night * (0.45 + 0.49 * flash));
@@ -1470,6 +1478,16 @@
     hero = document.querySelector(".coast");
   if (!view) return;
   const script = document.currentScript.src;
+  if (hero.classList.contains("coast-end") && window.IntersectionObserver) {
+    await new Promise(resolve => {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        resolve();
+      }, { rootMargin: "480px" });
+      observer.observe(hero);
+    });
+  }
   let stage = document.createElement("canvas");
   stage.width = 1536;
   stage.height = 1024;
@@ -1679,8 +1697,7 @@
   open.onclick = () => {
     get(".shore-screen").append(stage);
     dialog.showModal();
-    seconds = 0;
-    zoomStart = 0;
+    zoomStart = seconds;
     now();
   };
   get(".shore-close").onclick = () => dialog.close();
@@ -1703,6 +1720,7 @@
     play.textContent = tr("Pause", "توقف");
     play.setAttribute("aria-pressed", "true");
     timer = setInterval(() => {
+      if (document.hidden) return;
       let m = clock.valueAsNumber + 2;
       if (m >= 1440) {
         if (date.value === date.max) return stop();
