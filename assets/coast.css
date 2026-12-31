@@ -6,3 +6,60 @@
 @media(prefers-reduced-motion:no-preference){.coast-view:before{transition:opacity .45s}.coast-view .shore-stage{opacity:0;transition:opacity .45s}.coast-view.shore-live .shore-stage{opacity:1}}
 /* Keep the navigation filter stable as the header switches from opaque to translucent. */
 @media screen{body:has(.hero.coast) .nav:not(.is-s){backdrop-filter:blur(18px) saturate(1.45)}}
+/* Keep both actions legible over the moving coastline. */
+.coast .coast-resume {
+  padding-inline: 16px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 99px;
+  background: var(--coast-paper);
+}
+.coast .cta { gap: 10px }
+@media(max-width:420px) {
+  .coast .cta { gap: 6px }
+  .coast .cta a { padding-inline: 11px; gap: 6px }
+}
+#contact {
+  --ink: #fff8ea;
+  --ink2: #e3edf7;
+  --ink3: #ffda9a;
+  --rule2: #ffffff38;
+  --hot: #ffce84;
+  color: var(--ink);
+  background: #06172c !important;
+  padding-block: clamp(56px, 6vw, 96px);
+}
+#contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  display: block;
+  border-radius: 0;
+  opacity: 1;
+  mask: none;
+  animation: none;
+  transform: none;
+  background: linear-gradient(90deg,#041326f5, #041326bf 41%,transparent 72%),
+              linear-gradient(transparent 55%,#041326f5 90%),
+              url(harbour.webp) 80% center / cover no-repeat;
+}
+[dir=rtl] #contact::before { transform: scaleX(-1) }
+#contact::after { display: none }
+#contact h2 { font-size: clamp(2rem,4.6vw,4.7rem); line-height: 1.25; max-width: 17ch }
+#contact .sub { color: var(--ink2); max-width: min(47ch,55%) }
+#contact .btn { color: var(--ink); background: #081b32cc; border-color: #ffffff80 }
+#contact .btn.p { background: #ffd18a; color: #081b32; border-color: transparent }
+#contact .btn:hover { background: white; color: #081b32 }
+#contact .c-links { border-color: var(--rule2) }
+#contact .c-links a { color: var(--ink) }
+@media(max-width:760px) {
+  #contact { padding-block: 44vw 28px }
+  #contact::before {
+    background: linear-gradient(transparent 45%,#06172c), url(harbour.webp) 82% center / cover;
+    height: 52vw;
+  }
+  #contact .sub { max-width: 100% }
+  #contact .plate-h { margin-bottom: 16px }
+}
